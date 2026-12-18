@@ -1,5 +1,5 @@
 Phase D4 verification report
-time: 2026-12-17 23:01:08
+time: 2026-12-18 14:38:48
 gateway: http://127.0.0.1:18080
 seckill: http://127.0.0.1:8084
 order:   http://127.0.0.1:8083
@@ -10,17 +10,17 @@ rabbit_mgmt: http://127.0.0.1:15672
 == Results ==
 [PASS] D4-setup 创建临时秒杀 fixture（9001/9002/9003/9004/9006/9008） :: 9001_stock=10 9002_stock=5 9008_stock=0
 [PASS] D4-login 学生/管理员/商家账号经网关登录成功 :: tokens issued
-[PASS] S1/G10 正常秒杀：返回 orderId → tb_order(channel=2)+item+deduction 各 1 条 → DB/Redis 库存 10→9，tb_voucher_order 无新增 :: http=200 success=True orderId=672391170436890758 orderRow=[['2', '10', '1010', '1', '999', 'NULL']] itemRow=[['9001', 'D4-秒杀测试单人餐', '999', '1', '999']] dbStock=9 redisStock=9 voucherOrderDelta=0
+[PASS] S1/G10 正常秒杀：返回 orderId → tb_order(channel=2)+item+deduction 各 1 条 → DB/Redis 库存 10→9，tb_voucher_order 无新增 :: http=200 success=True orderId=672632813886898216 orderRow=[['2', '10', '1010', '1', '999', 'NULL']] itemRow=[['9001', 'D4-秒杀测试单人餐', '999', '1', '999']] dbStock=9 redisStock=9 voucherOrderDelta=0
 [PASS] S1-repeat 同一用户重复秒杀 → 返回“不能重复下单”，库存与订单数不变 :: http=200 errorMsg=不能重复下单 dbStock=9 redisStock=9
 [PASS] S1-meta 券不存在/已结束/未开始分别被拒绝（优惠券不存在 / 秒杀已结束 / 秒杀尚未开始） :: missing=优惠券不存在 ended=秒杀已结束 notStarted=秒杀尚未开始
 [PASS] S2 Lua 并发抢（8 用户并发抢 stock=5）：恰好 5 成功 3 库存不足、不超卖，一人一单重复返回“不能重复下单” :: success=5 soldOut=3 others=[] redisStock=0 dbStock=0 redisSetSize=5 dbOrders=5 deductions=5 repeatMsg=不能重复下单
 [PASS] S3-security 故障注入内部端点：直连无/错误 X-Internal-Token → 401；经网关 → 404 :: noToken=401 badToken=401 viaGateway=404
 [PASS] S3 模拟 MQ 发送失败（故障注入）：返回“系统繁忙，请稍后重试”，Redis 库存与 seckill:order 已回滚，无已扣无单 :: http=200 errorMsg=系统繁忙，请稍后重试 redisStock 9->9 faultUserInOrderSet=0 dbStock 9->9 deductions 1->1
-[PASS] S3-recover 关闭故障注入后同一用户重试成功落单并扣 DB 库存；补偿标记幂等 :: http=200 orderId=672391191911727250 redisStock=8 dbStock=8
-[PASS] S4/G11 同一 order.seckill.create 消息并发投递 3 次：tb_order 仅 1 行、明细 1 行、扣减 1 条、DB 库存只减 1 :: publish=[True, True, True] orderId=1797519675149393 orders=1 items=1 deductions=1 dbStock 8->7
+[PASS] S3-recover 关闭故障注入后同一用户重试成功落单并扣 DB 库存；补偿标记幂等 :: http=200 orderId=672632839656702004 redisStock=8 dbStock=8
+[PASS] S4/G11 同一 order.seckill.create 消息并发投递 3 次：tb_order 仅 1 行、明细 1 行、扣减 1 条、DB 库存只减 1 :: publish=[True, True, True] orderId=1797575937894618 orders=1 items=1 deductions=1 dbStock 8->7
 [PASS] S4-catalog-dup/G11 catalog 重复扣减事件并发 3 份 + 内部 HTTP 幂等重放：扣减记录仍 1 条、DB 库存不再减少（data=false） :: publish=[True, True, True] deductions=1 dbStock 7->7 httpDup=200 data=False
 [PASS] D4-catalog-reject catalog DB 库存为 0 时扣减被拒绝并回滚（fail 且不写 tb_seckill_deduction） :: http=200 errorMsg=秒杀 DB 库存不足或活动不存在：voucherId=9008 denyCount=0 dbStock=0
-[PASS] S6 死信队列重试：order.seckill.create.dlq 消费可落单并扣 DB 库存；重复投递同一条消息幂等跳过、不丢单 :: firstPublish=True orderId=1797519679405395 orders=1 deductions=1 stock 5->4->4 dlqQueueDrained=True dupPublish=True
+[PASS] S6 死信队列重试：order.seckill.create.dlq 消费可落单并扣 DB 库存；重复投递同一条消息幂等跳过、不丢单 :: firstPublish=True orderId=1797575942113620 orders=1 deductions=1 stock 5->4->4 dlqQueueDrained=True dupPublish=True
 [PASS] S5 seckill.lua / seckill_compensate.lua / legacy seckill.lua 不含 xadd 与 stream.orders；旧单体 VoucherOrderController、SeckillVoucherListener 已删除 :: seckill.lua=clean seckill_compensate.lua=clean seckill.lua=clean legacyDeleted=True
 [PASS] D4-unauth 未登录经网关秒杀 → 401 :: status=401
 [PASS] D4-role 商家角色经网关秒杀 → 403（@RequireRole(0) / 网关预检） :: status=403

@@ -1,5 +1,5 @@
 Phase D3 verification report
-time: 2026-12-17 22:59:35
+time: 2026-12-18 14:38:08
 gateway: http://127.0.0.1:18080
 order:   http://127.0.0.1:8083
 catalog: http://127.0.0.1:8082
@@ -12,24 +12,24 @@ remark: 测试订单保留在 campus_order.tb_order（remark 以 verify_d3 开�
 
 [PASS] D3-login 4 个角色账号经网关登录成功（user-service） :: tokens issued
 [PASS] D3-second-student 构造第二名普通学生会话 token（id=1001, role=0） :: status=200 id=1001
-[PASS] D3-setup 准备临时菜品（shop1/shop2，含下架菜品） :: dish_a=84 dish_b=85 dish_last=86 dish_off=87 dish_t=88 off=True
-[PASS] O1 正常下单：status=10 amount=200 明细快照正确且库存减 2 :: status=200 orderId=672390788184801380 orderStatus=10 amount=200 stock 100->98
-[PASS] O2 同 idempotencyKey 顺序重放：返回同一 orderId，库存只减一次 :: orderId=672390788184801380 same=True stock=98
-[PASS] O3 同 idempotencyKey 并发 10 次：全部返回同一 orderId，只建 1 单，库存只减 1 :: responses=10 success=10 distinct_orderIds=1 orders 35->36 stock 98->97
+[PASS] D3-setup 准备临时菜品（shop1/shop2，含下架菜品） :: dish_a=99 dish_b=100 dish_last=101 dish_off=102 dish_t=103 off=True
+[PASS] O1 正常下单：status=10 amount=200 明细快照正确且库存减 2 :: status=200 orderId=672632663563042842 orderStatus=10 amount=200 stock 100->98
+[PASS] O2 同 idempotencyKey 顺序重放：返回同一 orderId，库存只减一次 :: orderId=672632663563042842 same=True stock=98
+[PASS] O3 同 idempotencyKey 并发 10 次：全部返回同一 orderId，只建 1 单，库存只减 1 :: responses=10 success=10 distinct_orderIds=1 orders 55->56 stock 98->97
 [PASS] O8 取消非本人订单 -> 失败，订单状态保持 10 :: status=200 success=False orderStatus=10
-[PASS] O5 菜品跨档口（dish.shopId!=stallId）：拒绝下单且订单不落库、库存不变 :: status=200 errorMsg=菜品不属于当前档口 orders 36->36 stockB=10
-[PASS] O6 下架菜品/不存在菜品下单被拒绝，订单不落库 :: off_msg=菜品不存在或已下架 missing_msg=菜品不存在或已下架 orders 36->36
+[PASS] O5 菜品跨档口（dish.shopId!=stallId）：拒绝下单且订单不落库、库存不变 :: status=200 errorMsg=菜品不属于当前档口 orders 56->56 stockB=10
+[PASS] O6 下架菜品/不存在菜品下单被拒绝，订单不落库 :: off_msg=菜品不存在或已下架 missing_msg=菜品不存在或已下架 orders 56->56
 [PASS] O7 学生取消 status=10 订单：status→40，库存回补 2 :: status=200 orderStatus=40 stock 97->99
 [PASS] O10-cancelled 已取消订单再次 accept/complete/cancel -> 失败，状态仍 40 :: accept=False complete=False cancel=False orderStatus=40
 [PASS] D3-cancel-repeat 重复取消同一订单第二次失败，不重复回补库存 :: second_success=False
-[PASS] O4 并发抢最后 1 份库存：仅 1 单成功，另 1 单库存不足，库存为 0 不为负 :: results=[('s1', 'ea1298fa5b42454ab63dc71345769645', 200, {'success': False, 'errorMsg': '菜品「D3-LAST-81de2de7」库存不足或已下架', 'data': None, 'total': None}, '{"success":false,"errorMsg":"菜品「D3-LAST-81de2de7」库存不足或已下架","data":null,"total":null}'), ('s2', 'd3stu2-9c58b2dd25d54659aedfbbc6637e9f1b', 200, {'success': True, 'errorMsg': None, 'data': {'orderId': 672390801069703281, 'shopId': 1, 'channel': 1, 'status': 10, 'amount': 50, 'remark': 'verify_d3 O4 s2', 'cancelReason': None, 'items': [{'dishId': 86, 'voucherId': None, 'dishName': 'D3-LAST-81de2de7', 'price': 50, 'quantity': 1, 'subtotal': 50}], 'createTime': '2026-12-17T22:59:43'}, 'total': None}, '{"success":true,"errorMsg":null,"data":{"orderId":672390801069703281,"shopId":1,"channel":1,"status":10,"amount":50,"remark":"verify_d3 O4 s2","cancelReason":null,"items":[{"dishId":86,"voucherId":null,"dishName":"D3-LAST-81de2de7","price":50,"quantity":1,"subtotal":50}],"createTime":"2026-12-17T22:59:43"},"total":null}')] stock=0
+[PASS] O4 并发抢最后 1 份库存：仅 1 单成功，另 1 单库存不足，库存为 0 不为负 :: results=[('s2', 'd3stu2-35b630fed91e465996e7deabaeb2f9a2', 200, {'success': False, 'errorMsg': '菜品「D3-LAST-3ce3bdff」库存不足或已下架', 'data': None, 'total': None}, '{"success":false,"errorMsg":"菜品「D3-LAST-3ce3bdff」库存不足或已下架","data":null,"total":null}'), ('s1', '564923ab381140fb8e3dc8b85eafc059', 200, {'success': True, 'errorMsg': None, 'data': {'orderId': 672632680742912032, 'shopId': 1, 'channel': 1, 'status': 10, 'amount': 50, 'remark': 'verify_d3 O4 s1', 'cancelReason': None, 'items': [{'dishId': 101, 'voucherId': None, 'dishName': 'D3-LAST-3ce3bdff', 'price': 50, 'quantity': 1, 'subtotal': 50}], 'createTime': '2026-12-18T14:38:20'}, 'total': None}, '{"success":true,"errorMsg":null,"data":{"orderId":672632680742912032,"shopId":1,"channel":1,"status":10,"amount":50,"remark":"verify_d3 O4 s1","cancelReason":null,"items":[{"dishId":101,"voucherId":null,"dishName":"D3-LAST-3ce3bdff","price":50,"quantity":1,"subtotal":50}],"createTime":"2026-12-18T14:38:20"},"total":null}')] stock=0
 [PASS] O4-cleanup 抢到最后一份的订单取消后库存回补到 1 :: cancel=True stock=1
 [PASS] T9 商家 B 看不到/改不了商家 A 的订单；商家 A 列表/详情可见本档口订单（含明细） :: mb_list_contains=False mb_get=False mb_reject=False status_after_mb=10 ma_target=yes
 [PASS] O9 商家拒单：10→40，库存回补；别家商家拒单失败 :: status=200 orderStatus=40 stock 100->100
 [PASS] O9-flow 商家接单 10→20 → 完成 20→30；备餐中不可取消 :: accept=True accept2=False cancel_in_20=False complete=True final=30
 [PASS] O10-completed 已完成订单再次 accept/complete -> 失败，状态保持 30 :: complete2=False accept_after_30=False orderStatus=30
 [PASS] D3-role-admin 角色边界：商家/学生调 /admin/orders 403，学生调 /merchant/orders 403；管理员可见全平台订单 :: ma_admin=403 stu_admin=403 stu_mer=403 admin_has_orders=True
-[PASS] D3-D1 超时未接单自动取消：status 10→40 且库存回补（RabbitMQ 延迟队列 TTL+DLX 投递） :: orderId=672390805364670581 finalStatus=40 stock 10->9
+[PASS] D3-D1 超时未接单自动取消：status 10→40 且库存回补（RabbitMQ 延迟队列 TTL+DLX 投递） :: orderId=672632685037879332 finalStatus=40 stock 10->9
 [PASS] D3-D2 已接单订单超时不取消：status 20 保持，库存不回补 :: accept=True afterTimeoutStatus=20
 [PASS] D3-D3 重复释放同一订单（模拟重复 order.cancelled 消息）：幂等成功，库存只回补一次，预占 status=2 RELEASED :: release1=True release2=True stock 9->9 reservationStatus=2
 [PASS] D3-D4-concurrent 同一订单 8 个并发取消请求：仅 1 个成功，库存只回补一次（+2） :: success_count=1 stock 7->9
