@@ -1,0 +1,11 @@
+
+> campus-web@0.1.0 e2e
+> playwright test
+
+
+Running 2 tests using 1 worker
+
+  ok 1 e2e\smoke.spec.ts:75:3 › 校园食刻 P0 真实浏览器冒烟 › portal 静态托管、history 深链与登录页可用 (1.6s)
+  ok 2 e2e\smoke.spec.ts:95:3 › 校园食刻 P0 真实浏览器冒烟 › 三端核心闭环：学生下单 → 秒杀预览 → 商家接单完成 → 管理员看板/审计 (9.0s)
+
+  2 passed (12.4s)

@@ -1,0 +1,114 @@
+server:
+  port: ${GATEWAY_PORT:8080}
+
+spring:
+  application:
+    name: campus-gateway
+  main:
+    web-application-type: reactive
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    timeout: 2000ms
+  web:
+    resources:
+      static-locations: classpath:/static/
+  cloud:
+    nacos:
+      discovery:
+        # 默认关闭 Nacos：本地静态路由直连 8081/8082/8083/8090；启用方法见 README（NACOS_ENABLED=true + lb:// URI）
+        enabled: ${NACOS_ENABLED:false}
+        register-enabled: ${NACOS_ENABLED:false}
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:campus-dev}
+    gateway:
+      httpclient:
+        connect-timeout: 2000
+        response-timeout: 30s
+      routes:
+        # 路由匹配顺序：order 越小越先匹配；具体规则必须排在宽泛规则之前
+        # --- D2 新服务：agent 只读工具的精确路径（必须排在 legacy-agent-tools / agent-service 之前）---
+        - id: user-agent-sign
+          uri: ${USER_SERVICE_URI:http://127.0.0.1:8081}
+          order: -30
+          predicates:
+            - Path=/api/agent/tools/sign/**
+        - id: catalog-agent-tools
+          uri: ${CATALOG_SERVICE_URI:http://127.0.0.1:8082}
+          order: -30
+          predicates:
+            # 只迁移只读工具；秒杀审批/执行等写工具仍由下面的 legacy-agent-tools 处理
+            - Path=/api/agent/tools/stall/**,/api/agent/tools/stalls,/api/agent/tools/stalls/by-category,/api/agent/tools/meals,/api/agent/tools/seckill/preview
+        # 其余 Java 侧 agent 工具/审批接口仍在 legacy（D6 收口前保留）
+        - id: legacy-agent-tools
+          uri: ${LEGACY_URI:http://127.0.0.1:8090}
+          order: -20
+          predicates:
+            - Path=/api/agent/tools/**,/api/agent/approvals/**
+        # Python agent-service（chat/session 等）
+        - id: agent-service
+          uri: ${AGENT_SERVICE_URI:http://127.0.0.1:8000}
+          order: -10
+          predicates:
+            - Path=/api/agent/**
+        # --- D2 新服务：user-service（登录/登出/个人资料/签到/商家绑定）---
+        - id: user-service
+          uri: ${USER_SERVICE_URI:http://127.0.0.1:8081}
+          order: 0
+          predicates:
+            - Path=/user/**,/admin/merchants/**
+        # --- D2 新服务：catalog-service（档口/菜品/套餐/评价读 + 商家菜品 + 管理员菜品/分类）---
+        - id: catalog-service
+          uri: ${CATALOG_SERVICE_URI:http://127.0.0.1:8082}
+          order: 0
+          predicates:
+            - Path=/merchant/dishes/**,/merchant/dishes,/admin/dishes/**,/admin/dishes,/admin/categories/**,/admin/categories,/campus/categories,/campus/categories/**,/campus/stalls,/campus/stalls/**,/campus/stall/**,/campus/reviews/**,/campus/dish/**
+        # --- D3 新服务：order-service（学生下单/我的订单/取消 + 商家订单管理 + 管理员订单审计）---
+        # 必须排在 legacy-api（宽泛 /campus/**、/merchant/**、/admin/**）之前
+        - id: order-service
+          uri: ${ORDER_SERVICE_URI:http://127.0.0.1:8083}
+          order: 0
+          predicates:
+            - Path=/campus/orders,/campus/orders/**,/merchant/orders,/merchant/orders/**,/admin/orders,/admin/orders/**
+        # --- D4 新服务：seckill-service（学生秒杀下单 /voucher-order/seckill/{id}，Lua→MQ→order→catalog）---
+        # 必须排在 legacy-api（宽泛 /voucher-order/**）之前
+        - id: seckill-service
+          uri: ${SECKILL_SERVICE_URI:http://127.0.0.1:8084}
+          order: 0
+          predicates:
+            - Path=/voucher-order/seckill/**
+        # --- D5 新服务：admin-service（BFF 聚合看板 /admin/overview；P5 可选 /admin/ops/** 预留）---
+        # 必须排在 legacy-api（宽泛 /admin/**）之前
+        - id: admin-service
+          uri: ${ADMIN_SERVICE_URI:http://127.0.0.1:8085}
+          order: 0
+          predicates:
+            - Path=/admin/overview,/admin/overview/**,/admin/ops/**
+        # --- Phase D1 Strangler：尚未迁移的旧接口继续路由到过渡单体（campus-legacy :8090）---
+        # 例如 /admin/overview、/voucher-order/**、/shop/**、/voucher/**、/blog/** 等
+        - id: legacy-api
+          uri: ${LEGACY_URI:http://127.0.0.1:8090}
+          order: 10
+          predicates:
+            - Path=/user/**,/campus/**,/merchant/**,/admin/**,/voucher-order/**,/shop/**,/shop-type/**,/blog/**,/follow/**,/upload/**,/voucher/**
+
+campus:
+  gateway:
+    token: ${CAMPUS_GATEWAY_TOKEN:campus-dev-gateway-token-change-me}
+  cors:
+    allowed-origins: ${CAMPUS_CORS_ALLOWED_ORIGINS:http://127.0.0.1:8080,http://localhost:8080,http://127.0.0.1:18080,http://localhost:18080}
+  rate-limit:
+    enabled: ${CAMPUS_RATE_LIMIT_ENABLED:true}
+    code-limit: 5
+    code-window-seconds: 60
+    login-limit: 10
+    login-window-seconds: 60
+    seckill-limit: 5
+    seckill-window-seconds: 1
+    order-limit: 20
+    order-window-seconds: 60
+
+logging:
+  level:
+    com.hmdp: info
+    org.springframework.cloud.gateway: info

@@ -1,0 +1,51 @@
+server:
+  # 只绑定本机回环地址：外部流量必须经过网关，服务端口不直接对外暴露
+  port: ${USER_SERVICE_PORT:8081}
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: campus-user-service
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 只连自己的 schema：campus_user（绝不访问 campus_catalog/campus_db 的表）
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/campus_user?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&characterEncoding=utf8
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    timeout: 2000ms
+  cloud:
+    nacos:
+      discovery:
+        # 本地默认关闭 Nacos，静态路由直连即可启动；启动 Nacos 后设 NACOS_ENABLED=true 开启注册
+        enabled: ${NACOS_ENABLED:false}
+        register-enabled: ${NACOS_ENABLED:false}
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:campus-dev}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+campus:
+  # 网关共享密钥：校验请求来自 campus-gateway（env 注入，生产必须替换）
+  gateway-token: ${CAMPUS_GATEWAY_TOKEN:campus-dev-gateway-token-change-me}
+  # 服务间内部接口共享密钥（校验 X-Internal-Token）
+  internal-token: ${CAMPUS_INTERNAL_TOKEN:campus-dev-internal-token-change-me}
+  dev:
+    # dev 环境回显验证码（日志 + 响应 data）；生产必须设为 false
+    return-code: ${CAMPUS_DEV_RETURN_CODE:true}
+  catalog:
+    # 调用 catalog-service 内部接口的地址（绑定商家时校验档口是否存在）
+    uri: ${CATALOG_SERVICE_URI:http://127.0.0.1:8082}
+
+logging:
+  pattern:
+    # D5 全链日志：每行带 MDC requestId（由网关透传 / RequestIdFilter 生成）
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{requestId:-}] %logger{36} - %msg%n"
+  level:
+    com.hmdp: info

@@ -1,0 +1,62 @@
+server:
+  # 只绑定本机回环地址：外部流量必须经过网关，服务端口不直接对外暴露
+  port: ${CATALOG_SERVICE_PORT:8082}
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: campus-catalog-service
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 只连自己的 schema：campus_catalog（绝不访问 campus_user/campus_db 的表）
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/campus_catalog?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&characterEncoding=utf8
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    timeout: 2000ms
+  rabbitmq:
+    host: ${RABBITMQ_HOST:127.0.0.1}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+  cloud:
+    nacos:
+      discovery:
+        # 本地默认关闭 Nacos，静态路由直连即可启动；启动 Nacos 后设 NACOS_ENABLED=true 开启注册
+        enabled: ${NACOS_ENABLED:false}
+        register-enabled: ${NACOS_ENABLED:false}
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:campus-dev}
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/*.xml
+  type-aliases-package: com.hmdp.catalog.entity
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+campus:
+  # 网关共享密钥：校验请求来自 campus-gateway（env 注入，生产必须替换）
+  gateway-token: ${CAMPUS_GATEWAY_TOKEN:campus-dev-gateway-token-change-me}
+  # 服务间内部接口共享密钥（校验 X-Internal-Token）
+  internal-token: ${CAMPUS_INTERNAL_TOKEN:campus-dev-internal-token-change-me}
+  dish-cache:
+    # 菜品详情缓存开关（§8B.5），可设 false 旁路缓存做压测对比
+    enabled: ${CAMPUS_DISH_CACHE_ENABLED:true}
+  user-service:
+    # 调用 user-service 内部接口的地址（热门评价补作者信息）
+    uri: ${USER_SERVICE_URI:http://127.0.0.1:8081}
+  mq:
+    # D3：是否启用 RabbitMQ 消费 order.cancelled 释放库存；本机无 broker 时保持 false，
+    # order-service 会改为事务提交后直接调用 /internal/catalog/stock/release（同一套幂等逻辑）
+    enabled: ${CAMPUS_MQ_ENABLED:false}
+
+logging:
+  pattern:
+    # D5 全链日志：每行带 MDC requestId（由网关透传 / RequestIdFilter 生成）
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{requestId:-}] %logger{36} - %msg%n"
+  level:
+    com.hmdp: info

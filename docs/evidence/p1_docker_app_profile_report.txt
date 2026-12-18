@@ -1,0 +1,65 @@
+P1 Docker app profile verification report
+Generated: 2026-12-18 14:05:31
+
+== Base image note ==
+Default Dockerfile.app FROM: eclipse-temurin:8-jre (via BASE_IMAGE default).
+First build attempt could not pull eclipse-temurin:8-jre (auth.docker.io timeout in this network).
+Verification build used existing local base image via APP_BASE_IMAGE=eclipse-temurin:17-jre and GATEWAY_PORT=18080.
+Note: compose build context trimmed by root .dockerignore; runtime in containers is Temurin 17.0.21.1 in this verification.
+
+== compose ps ==
+NAME                     STATUS                   PORTS
+campus-admin-service     Up 5 minutes             8080/tcp
+campus-catalog-service   Up 5 minutes             8080/tcp
+campus-gateway           Up 5 minutes             0.0.0.0:18080->8080/tcp, [::]:18080->8080/tcp
+campus-legacy            Up 44 seconds            8080/tcp
+campus-mysql             Up 5 minutes (healthy)   0.0.0.0:13306->3306/tcp, [::]:13306->3306/tcp
+campus-order-service     Up 5 minutes             8080/tcp
+campus-rabbitmq          Up 5 minutes (healthy)   0.0.0.0:5672->5672/tcp, [::]:5672->5672/tcp, 0.0.0.0:15672->15672/tcp, [::]:15672->15672/tcp
+campus-redis             Up 5 minutes (healthy)   0.0.0.0:16379->6379/tcp, [::]:16379->6379/tcp
+campus-seckill-service   Up 5 minutes             8080/tcp
+campus-user-service      Up 5 minutes             8080/tcp
+
+== app images ==
+infra-legacy:latest 521MB
+infra-order-service:latest 532MB
+infra-user-service:latest 529MB
+infra-seckill-service:latest 521MB
+infra-gateway:latest 511MB
+infra-catalog-service:latest 533MB
+infra-admin-service:latest 498MB
+
+== runtime in gateway container ==
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+
+== gateway smoke ==
+HTTP/1.1 302 Found
+Location: /portal/index.html
+portal_index=200
+portal_deep_link=200
+user_code=200
+
+== legacy container fix verification ==
+- Initial app profile run: campus-legacy restart loop because fresh MySQL campus_db had no tb_seckill_voucher and RedissonConfig hardcoded 127.0.0.1:6379.
+- Fixed legacy preload to tolerate missing old tables, RedissonConfig to use spring.redis.host/port (REDIS_HOST/REDIS_PORT), compose legacy LEGACY_DB_NAME=campus_catalog for fresh DB read compatibility.
+legacy_log_tail:
+2026-12-18 06:04:50.761  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : Started HmDianPingApplication in 3.221 seconds (JVM running for 3.593)
+2026-12-18 06:05:19.995  INFO 1 --- [0.0-8090-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-18 06:05:19.995  INFO 1 --- [0.0-8090-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-18 06:05:20.002  INFO 1 --- [0.0-8090-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 7 ms
+legacy GET /voucher/list/1 via gateway -> HTTP 200 success=true (read from campus_catalog seed)
+
+== browser E2E against Docker gateway ==
+
+> campus-web@0.1.0 e2e
+> playwright test
+
+
+Running 2 tests using 1 worker
+
+  ok 1 e2e\smoke.spec.ts:75:3 › 校园食刻 P0 真实浏览器冒烟 › portal 静态托管、history 深链与登录页可用 (1.6s)
+  ok 2 e2e\smoke.spec.ts:95:3 › 校园食刻 P0 真实浏览器冒烟 › 三端核心闭环：学生下单 → 秒杀预览 → 商家接单完成 → 管理员看板/审计 (9.0s)
+
+  2 passed (12.4s)

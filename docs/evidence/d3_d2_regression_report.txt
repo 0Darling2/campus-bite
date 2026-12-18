@@ -1,0 +1,49 @@
+Phase D2 verification report
+time: 2026-12-17 15:04:37
+gateway: http://127.0.0.1:18080
+user:    http://127.0.0.1:8081
+catalog: http://127.0.0.1:8082
+
+summary: PASS=38 FAIL=0 SKIP=3 TOTAL=41
+
+[PASS] D2-login 4 个角色账号经网关验证码登录成功（user-service） :: tokens issued
+[PASS] D2-user-me GET /user/me 经网关由 user-service 返回 id=1010 role=0 :: status=200 id=1010 role=0
+[PASS] D2-user-anon 匿名 GET /user/me -> 401 Result 包络 :: status=401
+[PASS] D2-admin-merchants 管理员 GET /admin/merchants 返回商家列表且 stall_name 已补齐（user->catalog 内部调用） :: status=200 rows=16 has_stall_name=True
+[PASS] D2-admin-merchants-403 商家 token GET /admin/merchants -> 403 :: status=403
+[PASS] D2-campus-categories GET /campus/categories 经网关匿名可读（catalog-service） :: status=200
+[PASS] D2-campus-stalls GET /campus/stalls 匿名返回档口分页 :: status=200 count=4
+[PASS] D2-stall-dishes GET /campus/stall/1/dishes 返回本档口在售菜品且仅 status=1 :: status=200 count=3
+[PASS] D2-dish-detail-vo GET /campus/dish/1 返回 DishDetailVO（dishId/stallId/数组字段） :: status=200 dishId=1 stallId=1 keys=['allergens', 'categoryId', 'description', 'dishId', 'ingredients', 'isHalal']
+[PASS] D2-reviews-author GET /campus/reviews/hot 作者昵称已补齐（catalog->user 内部调用） :: status=200 rows=7 has_author=True
+[PASS] T7 管理员 GET /admin/dishes 返回 48 道全量菜品且每行带 shop_id :: status=200 rows=48 contains_shop1_2=(True, True)
+[PASS] T1 商家 A GET /merchant/dishes 仅返回自己档口 3 道菜 (shopId=1) :: status=200 count=3
+[PASS] T2 商家 A GET /merchant/dishes/4(商家B) -> success=false 菜品不存在 :: status=200 body={"success":false,"errorMsg":"菜品不存在或不属于当前档口","data":null,"total":null}
+[PASS] T3 商家 A PUT/DELETE /merchant/dishes/4(商家B) 失败且 DB 未变化 :: put_success=False del_success=False unchanged=True
+[PASS] T5 学生 token 调 /merchant/dishes -> 403 :: status=403
+[PASS] T6 商家 token 调 /admin/dishes、/admin/merchants/bind -> 403 :: dishes=403 bind=403
+[PASS] T4 商家 A POST /merchant/dishes 带 shopId=2 被强制覆盖为 shop_id=1 :: id=61 shopId=1
+[PASS] C1-cache-fill 首次 GET /campus/dish/{id} miss 回源并回填 cache:dish:{id}（有 TTL） :: status=200 price=111 cache_exists=True ttl=1991
+[PASS] C1-cache-hit 再次 GET /campus/dish/{id} 命中缓存，allergens/mealPeriod 转为数组 :: status=200 price=111 allergens=['花生', '芝麻'] mealPeriod=['lunch', 'dinner']
+[PASS] C1-cache-evict 商家 PUT 改价 111->222 后缓存失效：立即读到新价且无旧值残留（延迟双删） :: put_status=200 immediate_price=222 cache_after_delay=absent later_price=222
+[PASS] C1-off-shelf 商家下架菜品后学生 GET /campus/dish/{id} 返回不存在或已下架 :: status=200 body={"success":false,"errorMsg":"菜品不存在或已下架","data":null,"total":null}
+[PASS] C2-negative-cache 不存在菜品写入空值缓存 cache:dish:{id}="" 且 TTL<=2min（防穿透） :: status=200 cache_val_empty=True ttl=120
+[PASS] D2-admin-categories 管理员 GET /admin/categories 由 catalog-service 返回 :: status=200
+[PASS] D2-admin-categories-403 学生 token GET /admin/categories -> 403 :: status=403
+[PASS] D2-agent-stalls 学生 GET /api/agent/tools/stalls 经网关到 catalog-service :: status=200
+[PASS] D2-agent-meals 学生 GET /api/agent/tools/meals?stallId=1 经网关到 catalog-service :: status=200
+[PASS] D2-agent-sign 学生 GET /api/agent/tools/sign/count 经网关到 user-service 返回数字 :: status=200 data=0
+[PASS] D2-agent-sign-anon 匿名 GET /api/agent/tools/sign/count -> 401 :: status=401
+[PASS] D2-bind-nonexistent 管理员绑定不存在的档口 999999 -> 失败（user-service 调 catalog 内部接口校验） :: status=200 body={"success":false,"errorMsg":"档口不存在","data":null,"total":null}
+[PASS] D2-bind-flow 管理员绑定 student 到 shop1 后，该 token 可访问 /merchant/dishes 仅见 shop1 菜品（含 1/2/3） :: bind=ok dishes_status=200 count=4
+[PASS] D2-unbind-flow 管理员解绑后 student 下一请求 /merchant/dishes 立即 403，/user/me 恢复 role=0 shopId=null :: unbind=200 after_status=403 role=0 shopId=None
+[PASS] T11 旧 token(无 role) 按学生处理：/merchant、/admin -> 403 :: me=200 merchant=403 admin=403
+[PASS] D2-downstream-gateway-token 直连 8081/8082 非法请求：无/错误 X-Gateway-Token 或伪造 X-User-* -> 401 :: user_forged_no_token=401 user_wrong_gw_token=401 catalog_no_gw_token=401
+[PASS] D2-downstream-role-and-tenant 直连 8082 模拟网关头：学生角色调 /merchant/dishes -> 403；商家身份 -> 200 仅见自己档口菜品 :: student_status=403 merchant_status=200 count=4
+[PASS] G4 经网关伪造 X-User-*/X-Gateway-Token/X-Internal-Token：按真实身份处理不提权 :: me_id=1010 me_role=0 admin_dishes=403 merchant=403 admin_merchants_anon=401
+[PASS] D2-internal-via-gateway 经网关访问 /internal/user/**、/internal/catalog/** -> 404 JSON :: user=404 catalog=404
+[PASS] D2-internal-unauthorized 直连 /internal/** 无 X-Internal-Token（或错误/仅网关头）-> 401 :: user_none=401 user_wrong=401 catalog_none=401 user_only_gw=401
+[PASS] D2-internal-authorized 带正确 X-Internal-Token 直连内部接口：批量用户脱敏返回、档口存在性 true/false 正确 :: batch_status=200 batch_ids=[1010, 1011] no_phone_password=True exists_1=True exists_999999=False
+[SKIP] T10 TenantContext=NONE 访问租户表抛 TenantContextMissingException :: 由 JUnit 单测 MybatisConfigTest.tenantTableFailsClosedWhenContextNone 覆盖
+[SKIP] T9 商家 GET /merchant/orders 仅见自己档口订单 :: 订单域拆分在 D3/P2，D2 无订单服务
+[SKIP] NACOS Nacos 注册发现 + lb:// 路由 :: Nacos starter 已接入但默认 NACOS_ENABLED=false（静态 URI 路由）；需要本机 Nacos 时手工开启验证

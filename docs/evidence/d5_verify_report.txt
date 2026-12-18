@@ -1,0 +1,22 @@
+Phase D5 verification report
+time: 2026-12-18 13:44:13
+mode: full
+gateway: http://127.0.0.1:18080
+admin:   http://127.0.0.1:8085
+user:    http://127.0.0.1:8081
+catalog: http://127.0.0.1:8082
+order:   http://127.0.0.1:8083
+seckill: http://127.0.0.1:8084
+
+== Results ==
+[PASS] D5-login 学生/管理员/商家A/商家B 经网关验证码登录成功 :: tokens issued
+[PASS] D5-portal 新前端 portal（Vue 3 生产构建，/portal/ 基路径）经网关同源托管；含学生/商家/管理员三端入口；无旧端口直连/旧 AI 写工具/旧审批路径残留，仓库根 portal 同步 :: http=200 files=27 size=2006463 badTokens=[] rootPortalSynced=True
+[PASS] D5-role-smoke 三角色经网关冒烟：学生 me/orders 正常；商家 A 只见档口1菜品、商家 B 只见档口2菜品，无交叉 :: me=200 myOrders=200 maDishes=3 mbDishes=3 overlap=0
+[PASS] D5-admin-auth 权限边界：未登录 /admin/overview → 401；学生/商家 → 403（网关预检 + @RequireRole(2)） :: unauth=401 student=403 merchant=403
+[PASS] D5-internal-stats user/catalog/order /internal/{domain}/stats：无/错 token 401，经网关 404，正确 token 200；统计值与 MySQL 实表一致 :: user(noToken=401,badToken=401,ok=200,viaGateway=404) catalog(noToken=401,badToken=401,ok=200,viaGateway=404) order(noToken=401,badToken=401,ok=200,viaGateway=404) dbMatch(user=True,catalog=True,order=True) expected={'students': 1006, 'merchants': 16, 'admins': 1, 'stalls': 16, 'dishes': 48, 'onSaleDishes': 48, 'vouchers': 16, 'seckillVouchers': 3, 'orders': 48, 'normalOrders': 48, 'seckillOrders': 0, 'waitingAccept': 1, 'completed': 12, 'cancelled': 35, 'completedAmount': 3050}
+[PASS] D5-overview admin-service BFF /admin/overview：并行聚合三域统计与 MySQL 实表一致，degraded=false，成功结果短 TTL 缓存（MISS→HIT） :: http=200 elapsedMs=26 degraded=False cache=MISS->HIT mismatch=[] generatedAt=2026-12-18 13:44:15
+[PASS] D5-request-id 全链 RequestId：合法值经网关透传并回写响应头；非法值由网关替换为 UUID；user/catalog/order/seckill/admin 公共 RequestIdFilter 均回写相同 X-Request-Id :: gatewayEcho=True badReplaced=True user:True(http=200) catalog:True(http=200) order:True(http=200) admin:True(http=200) seckill:True(http=200)
+[PASS] D5-admin-security 绕过网关直连 admin-service 伪造 X-User-*(管理员) 无/错网关头 → 401 :: noGatewayToken=401 wrongGatewayToken=401
+
+SUMMARY: PASS=8 FAIL=0 SKIP=0 TOTAL=8
+CLEANUP: read-only DB stats checks; only rate:gw:* and script-created login:token:* removed; no FLUSH, no fixture rows created.

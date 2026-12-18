@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校园食刻 · 统一门户（学生 / 商家 / 管理员）</title>
+<style>
+  :root{--bg:#f6f7fb;--card:#fff;--primary:#5b6bf5;--primary-d:#4453db;--text:#1f2333;--muted:#8a90a6;--line:#e8eaf2;--ok:#22a06b;--warn:#e8912d;--danger:#e05252}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text)}
+  .app{max-width:1100px;margin:0 auto;padding:18px}
+  header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+  h1{font-size:20px;margin:0}
+  h1 span{color:var(--primary)}
+  .badge{font-size:12px;color:var(--muted);background:#eef0f8;padding:4px 10px;border-radius:20px}
+  .loginbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+  .loginbar input{border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px;width:130px}
+  .loginbar input.code{width:90px}
+  .loginbar .state{font-size:12px;color:var(--muted)}
+  .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:#fff;color:var(--muted);padding:9px 18px;border-radius:10px;cursor:pointer;font-size:14px}
+  .tab.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  .panel{display:none}
+  .panel.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 12px rgba(30,40,90,.04);padding:14px;margin-bottom:12px}
+  .card h3{font-size:15px;margin:0 0 10px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+  button{border:0;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;background:var(--primary);color:#fff}
+  button.ghost{background:#eef0f8;color:#4a5480}
+  button.ok{background:var(--ok)} button.warn{background:var(--warn)} button.danger{background:var(--danger)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  input,select{border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:500;white-space:nowrap}
+  .tip{font-size:12px;color:var(--muted);line-height:1.6}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafbff}
+  .stat .num{font-size:22px;font-weight:600;color:var(--primary-d)}
+  .stat .lbl{font-size:12px;color:var(--muted);margin-top:4px}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;background:#eef0f8;color:var(--muted)}
+  .pill.ok{background:#e6f7ef;color:var(--ok)} .pill.warn{background:#fff3e4;color:var(--warn)} .pill.bad{background:#fdeaea;color:var(--danger)}
+  .msg{font-size:12px;color:var(--muted);margin-top:6px;word-break:break-all}
+  .loginbox{border:1px dashed var(--primary);border-radius:10px;padding:10px;font-size:12px;color:#4a5480;background:#f7f8ff;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>🍚 校园食刻 <span>统一门户</span></h1>
+    <span class="badge">网关同源 :8080 · 学生 / 商家 / 管理员三端</span>
+  </header>
+
+  <!-- 统一登录（所有请求只访问当前网关的相对路径，不直连任何服务端口/不访问 AI 写工具） -->
+  <div class="loginbar">
+    <input id="phone" placeholder="手机号" value="13800138002">
+    <input id="code" class="code" placeholder="验证码">
+    <button class="ghost" onclick="sendCode()">发送验证码</button>
+    <button onclick="doLogin()">登录</button>
+    <button class="ghost" onclick="doLogout()">退出</button>
+    <span class="state" id="loginState">未登录</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="student" onclick="switchTab('student')">学生 · 点餐 / 秒杀</button>
+    <button class="tab" data-tab="merchant" onclick="switchTab('merchant')">商家 · 菜品 / 订单</button>
+    <button class="tab" data-tab="admin" onclick="switchTab('admin')">管理员 · 看板 / 主数据</button>
+  </div>
+
+  <!-- ================= 学生 ================= -->
+  <div class="panel active" id="panel-student">
+    <div class="card">
+      <h3>档口列表 <button class="ghost" onclick="loadStalls()">刷新</button></h3>
+      <div class="row"><span class="tip">分类 ID：</span><input id="catId" value="1" style="width:70px"><button class="ghost" onclick="loadStalls()">查档口</button></div>
+      <div id="stalls"></div>
+      <div class="msg" id="stallMsg"></div>
+    </div>
+    <div class="card">
+      <h3>档口菜品 <span class="tip" id="dishTitle">先在上方选择档口查看菜品</span></h3>
+      <div id="dishes"></div>
+      <div class="msg" id="dishesMsg"></div>
+    </div>
+    <div class="card">
+      <h3>秒杀下单 <span class="tip">POST /voucher-order/seckill/{id}（Lua 预检 → MQ → order → catalog）</span></h3>
+      <div class="row"><input id="seckillId" value="1" style="width:90px"><button class="danger" onclick="doSeckill()">立即秒杀</button><span class="tip">种子秒杀券 1/3/11 可演示（时间窗 2020–2035）</span></div>
+      <div class="msg" id="seckillMsg"></div>
+    </div>
+    <div class="card">
+      <h3>我的订单 <button class="ghost" onclick="loadMyOrders()">刷新</button></h3>
+      <div id="myOrders"></div>
+      <div class="msg" id="myOrdersMsg"></div>
+    </div>
+  </div>
+
+  <!-- ================= 商家 ================= -->
+  <div class="panel" id="panel-merchant">
+    <div class="loginbox">商家账号示例：13900000001（档口 1） / 13900000002（档口 2）；接口由租户插件按登录身份自动隔离，不接受前端传 shopId。</div>
+    <div class="card">
+      <h3>我的菜品 <button class="ghost" onclick="loadMerchantDishes()">刷新</button></h3>
+      <div id="merchantDishes"></div>
+      <div class="row" style="margin-top:10px">
+        <input id="newDishName" placeholder="菜名">
+        <input id="newDishPrice" placeholder="价格(分)" style="width:100px">
+        <input id="newDishStock" placeholder="库存" style="width:80px">
+        <input id="newDishCat" placeholder="分类ID" value="1" style="width:80px">
+        <button onclick="addDish()">新增菜品</button>
+      </div>
+      <div class="msg" id="merchantDishesMsg"></div>
+    </div>
+    <div class="card">
+      <h3>本档口订单 <button class="ghost" onclick="loadMerchantOrders()">刷新</button></h3>
+      <div id="merchantOrders"></div>
+      <div class="msg" id="merchantOrdersMsg"></div>
+    </div>
+  </div>
+
+  <!-- ================= 管理员 ================= -->
+  <div class="panel" id="panel-admin">
+    <div class="loginbox">管理员账号示例：13900000000。看板由 admin-service BFF 经内部接口并行聚合 user/catalog/order 统计，下游不可用时返回 degraded=true 降级数据。</div>
+    <div class="card">
+      <h3>平台看板 /admin/overview <button class="ghost" onclick="loadOverview(true)">强制刷新</button></h3>
+      <div class="stats" id="overviewStats"></div>
+      <div class="msg" id="overviewMsg"></div>
+    </div>
+    <div class="card">
+      <h3>商家绑定 <button class="ghost" onclick="loadMerchants()">刷新</button></h3>
+      <div class="row"><input id="bindPhone" placeholder="账号手机号"><input id="bindShop" placeholder="档口 ID" style="width:90px"><button onclick="bindMerchant()">绑定为商家</button></div>
+      <div id="merchants"></div>
+      <div class="msg" id="merchantsMsg"></div>
+    </div>
+    <div class="card">
+      <h3>全平台菜品审计 <button class="ghost" onclick="loadAdminDishes()">刷新</button></h3>
+      <div id="adminDishes"></div>
+      <div class="msg" id="adminDishesMsg"></div>
+    </div>
+    <div class="card">
+      <h3>全平台订单审计 <button class="ghost" onclick="loadAdminOrders()">刷新</button></h3>
+      <div id="adminOrders"></div>
+      <div class="msg" id="adminOrdersMsg"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// D5：前端只访问统一网关同源相对路径（由网关托管 /portal/），不出现任何直连服务端口
+const API = location.protocol === 'file:' ? 'http://127.0.0.1:8080' : '';
+let token = localStorage.getItem('campus_token') || '';
+let currentUser = null;
+
+function esc(s){const d=document.createElement('div');d.textContent=(s===null||s===undefined)?'':String(s);return d.innerHTML}
+function money(v){return (Number(v||0)/100).toFixed(2)}
+function authHeaders(extra){
+  const h = Object.assign({'Content-Type':'application/json'}, extra || {});
+  if(token) h['authorization'] = token;
+  return h;
+}
+async function api(method, path, body){
+  const r = await fetch(API + path, {method, headers: authHeaders(), body: body===undefined?undefined:JSON.stringify(body)});
+  let d = null;
+  try{ d = await r.json(); }catch(e){ d = {success:false, errorMsg:'HTTP '+r.status}; }
+  if(d && d.requestId === undefined) d._httpStatus = r.status;
+  return {status:r.status, body:d};
+}
+function showMsg(id, text){ document.getElementById(id).textContent = text || ''; }
+function setState(text){ document.getElementById('loginState').textContent = text; }
+
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+  if(name === 'student') loadStalls();
+  if(name === 'merchant'){ loadMerchantDishes(); loadMerchantOrders(); }
+  if(name === 'admin'){ loadOverview(false); loadMerchants(); loadAdminDishes(); loadAdminOrders(); }
+}
+
+async function sendCode(){
+  const phone = document.getElementById('phone').value.trim();
+  const r = await api('POST', '/user/code?phone=' + encodeURIComponent(phone));
+  if(r.body && r.body.success){
+    document.getElementById('code').value = r.body.data || '';
+    showMsg('loginState', '验证码已发送（开发环境已自动回填）');
+  } else { alert((r.body && r.body.errorMsg) || '发送失败'); }
+}
+
+async function doLogin(){
+  const phone = document.getElementById('phone').value.trim();
+  const code = document.getElementById('code').value.trim();
+  if(!code){ alert('请先获取验证码'); return; }
+  const r = await api('POST', '/user/login', {phone, code});
+  if(r.body && r.body.success && r.body.data){
+    token = r.body.data; localStorage.setItem('campus_token', token);
+    await loadMe();
+    switchTab(document.querySelector('.tab.active').dataset.tab);
+  } else { alert((r.body && r.body.errorMsg) || '登录失败'); }
+}
+
+async function loadMe(){
+  if(!token){ setState('未登录'); currentUser = null; return; }
+  const r = await api('GET', '/user/me');
+  if(r.body && r.body.success && r.body.data){
+    currentUser = r.body.data;
+    const roleName = currentUser.role === 2 ? '管理员' : (currentUser.role === 1 ? '商家@档口' + (currentUser.shopId||'') : '学生');
+    setState(`已登录：${currentUser.nickName || currentUser.id}（${roleName}）`);
+  } else { token=''; localStorage.removeItem('campus_token'); currentUser=null; setState('未登录或登录已过期'); }
+}
+
+async function doLogout(){
+  if(token) await api('POST', '/user/logout');
+  token=''; localStorage.removeItem('campus_token'); currentUser=null; setState('未登录');
+  showMsg('stalls',''); showMsg('myOrdersMsg',''); showMsg('overviewMsg','');
+}
+
+function table(cols, rows, actions){
+  if(!rows || !rows.length) return '<div class="tip">暂无数据</div>';
+  let html = '<table><thead><tr>' + cols.map(c=>`<th>${esc(c.title)}</th>`).join('') + (actions?'<th>操作</th>':'') + '</tr></thead><tbody>';
+  rows.forEach(row => {
+    html += '<tr>' + cols.map(c => `<td>${c.render ? c.render(row) : esc(row[c.key])}</td>`).join('');
+    if(actions) html += `<td>${actions(row)}</td>`;
+    html += '</tr>';
+  });
+  return html + '</tbody></table>';
+}
+
+// ---------------- 学生 ----------------
+async function loadStalls(){
+  const cat = document.getElementById('catId').value || '1';
+  const r = await api('GET', `/campus/stalls?categoryId=${encodeURIComponent(cat)}&current=1`);
+  showMsg('stallMsg', r.body && r.body.success ? '' : ((r.body && r.body.errorMsg) || '加载失败'));
+  const data = r.body && r.body.success ? r.body.data : null;
+  const rows = data && data.records ? data.records : (Array.isArray(data) ? data : []);
+  document.getElementById('stalls').innerHTML = table(
+    [{title:'ID',key:'id'},{title:'档口',key:'name'},{title:'区域',key:'area'},{title:'地址',key:'address'}],
+    rows, row => `<button class="ghost" onclick="loadStallDishes(${row.id})">看菜品</button>`);
+}
+
+async function loadStallDishes(stallId){
+  document.getElementById('dishTitle').textContent = `档口 ${stallId} 在售菜品`;
+  const r = await api('GET', `/campus/stall/${stallId}/dishes?current=1&size=20`);
+  showMsg('dishesMsg', r.body && r.body.success ? '' : ((r.body && r.body.errorMsg) || '加载失败'));
+  const data = r.body && r.body.success ? r.body.data : null;
+  const rows = data && data.records ? data.records : (Array.isArray(data) ? data : []);
+  document.getElementById('dishes').innerHTML = table(
+    [{title:'ID',key:'id'},{title:'菜品',key:'name'},{title:'价格',render:d=>'¥'+money(d.price)},{title:'库存',key:'stock'}],
+    rows, row => `<button onclick="orderDish(${stallId},${row.id})">下单 1 份</button>`);
+}
+
+async function orderDish(stallId, dishId){
+  const idem = 'portal-' + Date.now() + '-' + Math.random().toString(36).slice(2,8);
+  const r = await api('POST', '/campus/orders', {stallId, items:[{dishId, quantity:1}], idempotencyKey: idem, remark:'portal 学生下单'});
+  if(r.body && r.body.success){ showMsg('dishesMsg', '下单成功，订单号：' + r.body.data.orderId + '，状态：' + r.body.data.status); loadMyOrders(); }
+  else showMsg('dishesMsg', '下单失败：' + ((r.body && r.body.errorMsg) || r.status));
+}
+
+async function doSeckill(){
+  const id = document.getElementById('seckillId').value.trim();
+  const r = await api('POST', `/voucher-order/seckill/${encodeURIComponent(id)}`);
+  if(r.body && r.body.success){ showMsg('seckillMsg', '秒杀资格通过，订单号：' + r.body.data + '（订单异步落库，稍后在“我的订单”查看）'); loadMyOrders(); }
+  else showMsg('seckillMsg', '秒杀失败：' + ((r.body && r.body.errorMsg) || ('HTTP ' + r.status)));
+}
+
+async function loadMyOrders(){
+  if(!token){ document.getElementById('myOrders').innerHTML = '<div class="tip">请先登录</div>'; return; }
+  const r = await api('GET', '/campus/orders/my?current=1&size=10');
+  showMsg('myOrdersMsg', r.body && r.body.success ? '' : ((r.body && r.body.errorMsg) || '加载失败'));
+  const rows = r.body && r.body.success && r.body.data ? (r.body.data.records || []) : [];
+  const st = s => s===10?'待接单':(s===20?'备餐中':(s===30?'已完成':(s===40?'已取消':'处理中')));
+  document.getElementById('myOrders').innerHTML = table(
+    [{title:'订单号',key:'orderId'},{title:'档口',key:'shopId'},{title:'渠道',render:o=>o.channel===2?'秒杀':'普通'},{title:'金额',render:o=>'¥'+money(o.amount)},{title:'状态',render:o=>esc(st(o.status))}],
+    rows, o => (o.status===10 && o.channel===1) ? `<button class="warn" onclick="cancelOrder(${o.orderId})">取消</button>` : '');
+}
+
+async function cancelOrder(orderId){
+  const r = await api('POST', `/campus/orders/${orderId}/cancel`);
+  showMsg('myOrdersMsg', r.body && r.body.success ? '已取消订单 ' + orderId : ('取消失败：' + ((r.body && r.body.errorMsg) || r.status)));
+  loadMyOrders();
+}
+
+// ---------------- 商家 ----------------
+async function loadMerchantDishes(){
+  const r = await api('GET', '/merchant/dishes?current=1&size=50');
+  showMsg('merchantDishesMsg', r.body && r.body.success ? '' : ((r.body && r.body.errorMsg) || ('加载失败 HTTP ' + r.status)));
+  const rows = r.body && r.body.success && r.body.data ? (r.body.data.records || []) : [];
+  document.getElementById('merchantDishes').innerHTML = table(
+    [{title:'ID',key:'id'},{title:'菜品',key:'name'},{title:'价格',render:d=>'¥'+money(d.price)},{title:'库存',key:'stock'},{title:'状态',render:d=>d.status===1?'<span class="pill ok">在售</span>':'<span class="pill">下架</span>'}],
+    rows, d => `<button class="ghost" onclick="toggleDish(${d.id},${d.status===1?0:1})">${d.status===1?'下架':'上架'}</button>`);
+}
+
+async function addDish(){
+  const name = document.getElementById('newDishName').value.trim();
+  const price = Number(document.getElementById('newDishPrice').value);
+  const stock = Number(document.getElementById('newDishStock').value || 0);
+  const categoryId = Number(document.getElementById('newDishCat').value || 1);
+  if(!name || !price){ alert('菜名和价格必填'); return; }
+  const r = await api('POST', '/merchant/dishes', {name, price, stock, categoryId, status:1});
+  showMsg('merchantDishesMsg', r.body && r.body.success ? '新增成功，菜品 ID：' + r.body.data : ('新增失败：' + ((r.body && r.body.errorMsg) || r.status)));
+  if(r.body && r.body.success){ document.getElementById('newDishName').value=''; document.getElementById('newDishPrice').value=''; loadMerchantDishes(); }
+}
+
+async function toggleDish(id, status){
+  const r = await api('PUT', `/merchant/dishes/${id}`, {status});
+  showMsg('merchantDishesMsg', r.body && r.body.success ? '菜品状态已更新' : ('更新失败：' + ((r.body && r.body.errorMsg) || r.status)));
+  loadMerchantDishes();
+}
+
+async function loadMerchantOrders(){
+  const r = await api('GET', '/merchant/orders?current=1&size=20');
+  showMsg('merchantOrdersMsg', r.body && r.body.success ? '' : ((r.body && r.body.errorMsg) || ('加载失败 HTTP ' + r.status)));
+  const rows = r.body && r.body.success && r.body.data ? (r.body.data.records || []) : [];
+  const st = s => s===10?'待接单':(s===20?'备餐中':(s===30?'已完成':(s===40?'已取消':String(s))));
+  document.getElementById('merchantOrders').innerHTML = table(
+    [{title:'订单号',key:'orderId'},{title:'用户',key:'userId'},{title:'渠道',render:o=>o.channel===2?'秒杀':'普通'},{title:'金额',render:o=>'¥'+money(o.amount)},{title:'状态',render:o=>esc(st(o.status))}],
+    rows, o => {
+      if(o.status===10) return `<button class="ok" onclick="merchantAction(${o.orderId},'accept')">接单</button> <button class="danger" onclick="merchantAction(${o.orderId},'reject')">拒单</button>`;
+      if(o.status===20) return `<button class="ok" onclick="merchantAction(${o.orderId},'complete')">完成</button>`;
+      return '';
+    });
+}
+
+async function merchantAction(orderId, action){
+  const r = await api('POST', `/merchant/orders/${orderId}/${action}`, action==='reject'?{reason:'商家拒单'}:undefined);
+  showMsg('merchantOrdersMsg', r.body && r.body.success ? '操作成功' : ('操作失败：' + ((r.body && r.body.errorMsg) || r.status)));
+  loadMerchantOrders();
+}
+
+// ---------------- 管理员 ----------------
+async function loadOverview(refresh){
+  const r = await api('GET', '/admin/overview' + (refresh ? '?refresh=true' : ''));
+  if(!(r.body && r.body.success)){
+    showMsg('overviewMsg', '加载失败：' + ((r.body && r.body.errorMsg) || ('HTTP ' + r.status)));
+    document.getElementById('overviewStats').innerHTML = '';
+    return;
+  }
+  const d = r.body.data || {};
+  const items = [
+    ['学生数', d.students], ['商家数', d.merchants], ['管理员数', d.admins],
+    ['档口数', d.stalls], ['菜品数', d.dishes], ['在售菜品', d.onSaleDishes],
+    ['套餐数', d.vouchers], ['秒杀活动', d.seckillVouchers],
+    ['订单总数', d.orders], ['普通订单', d.normalOrders], ['秒杀订单', d.seckillOrders],
+    ['待接单', d.waitingAccept], ['备餐中', d.preparing], ['已完成', d.completed], ['已取消', d.cancelled],
+    ['完成金额(元)', d.completedAmount===undefined?undefined:money(d.completedAmount)]
+  ];
+  document.getElementById('overviewStats').innerHTML = items.map(([lbl,val]) =>
+    `<div class="stat"><div class="num">${val===undefined?'—':esc(typeof val==='number'?val:val)}</div><div class="lbl">${esc(lbl)}</div></div>`).join('');
+  showMsg('overviewMsg', `聚合时间：${d.generatedAt || '-'}；缓存：${d.cache || '-'}；降级：${d.degraded ? '是（不可用域：' + (d.unavailable||[]).join(',') + '）' : '否'}`);
+}
+
+async function loadMerchants(){
+  const r = await api('GET', '/admin/merchants');
+  showMsg('merchantsMsg', r.body && r.body.success ? '' : ((r.body && r.body.errorMsg) || '加载失败'));
+  const rows = r.body && r.body.success ? (r.body.data || []) : [];
+  document.getElementById('merchants').innerHTML = table(
+    [{title:'用户ID',key:'id'},{title:'手机号',key:'phone'},{title:'昵称',key:'nick_name'},{title:'档口ID',key:'shop_id'},{title:'档口名',key:'stall_name'}],
+    rows, u => `<button class="danger" onclick="unbindMerchant(${u.id})">解绑</button>`);
+}
+
+async function bindMerchant(){
+  const phone = document.getElementById('bindPhone').value.trim();
+  const shopId = Number(document.getElementById('bindShop').value);
+  if(!phone || !shopId){ alert('请输入手机号与档口 ID'); return; }
+  const r = await api('POST', '/admin/merchants/bind', {phone, shopId});
+  showMsg('merchantsMsg', r.body && r.body.success ? '绑定成功，该账号已同步为新商家身份' : ('绑定失败：' + ((r.body && r.body.errorMsg) || r.status)));
+  if(r.body && r.body.success) loadMerchants();
+}
+
+async function unbindMerchant(userId){
+  const r = await api('POST', `/admin/merchants/${userId}/unbind`);
+  showMsg('merchantsMsg', r.body && r.body.success ? '已解绑为普通学生' : ('解绑失败：' + ((r.body && r.body.errorMsg) || r.status)));
+  loadMerchants();
+}
+
+async function loadAdminDishes(){
+  const r = await api('GET', '/admin/dishes');
+  showMsg('adminDishesMsg', r.body && r.body.success ? '' : ((r.body && r.body.errorMsg) || '加载失败'));
+  const rows = r.body && r.body.success ? (r.body.data || []) : [];
+  document.getElementById('adminDishes').innerHTML = table(
+    [{title:'ID',key:'id'},{title:'档口',key:'shop_id'},{title:'档口名',key:'stall_name'},{title:'菜品',key:'name'},{title:'价格',render:d=>'¥'+money(d.price)},{title:'状态',key:'status'}],
+    rows);
+}
+
+async function loadAdminOrders(){
+  const r = await api('GET', '/admin/orders?current=1&size=10');
+  showMsg('adminOrdersMsg', r.body && r.body.success ? '' : ((r.body && r.body.errorMsg) || '加载失败'));
+  const rows = r.body && r.body.success && r.body.data ? (r.body.data.records || []) : [];
+  document.getElementById('adminOrders').innerHTML = table(
+    [{title:'订单号',key:'orderId'},{title:'档口',key:'shopId'},{title:'用户',key:'userId'},{title:'渠道',render:o=>o.channel===2?'秒杀':'普通'},{title:'金额',render:o=>'¥'+money(o.amount)},{title:'状态',key:'status'}],
+    rows);
+}
+
+// 初始化：恢复登录态（失败静默为未登录），学生页默认加载档口
+(async function init(){
+  await loadMe();
+  switchTab('student');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+Phase D1 verification report
+time: 2026-12-17 15:04:46
+gateway: http://127.0.0.1:18080
+legacy:  http://127.0.0.1:8090
+
+summary: PASS=36 FAIL=0 SKIP=2 TOTAL=38
+
+[PASS] G1-portal-root GET / 302 -> /portal/index.html :: status=302 location=/portal/index.html
+[PASS] G1-portal-slash GET /portal/ 302 -> /portal/index.html :: status=302 location=/portal/index.html
+[PASS] G1-portal-index GET /portal/index.html 200 :: status=200 len=9985
+[PASS] G1-login 4 个角色账号经网关验证码登录成功 :: tokens issued
+[PASS] G1-request-id 网关响应包含 X-Request-Id :: status=200 X-Request-Id=6aed5be1-2f47-4235-a21c-f5bf3f85a4bb
+[PASS] G1-route-campus GET /campus/categories 经网关匿名可读且透传合法 X-Request-Id :: status=200 reqId=req-d1-custom-0001
+[PASS] G1-route-user GET /user/me (student token) 返回 id=1010 :: status=200 data={'success': True, 'errorMsg': None, 'data': {'id': 1010, 'nickName': 'user_d9kpoozs01', 'icon': '', 'role': 0, 'shopId': None}, 'total': None}
+[PASS] G1-route-voucher GET /voucher/list/1 经网关匿名可读 :: status=200
+[PASS] G1-route-agent-tools GET /api/agent/tools/stalls 经网关到 legacy agent 工具 :: status=200
+[PASS] G2-401 无 token GET /merchant/dishes -> 401 Result 包络 :: status=401 body={"success":false,"errorMsg":"未登录或登录已过期","data":null,"total":null}
+[PASS] G2-401 无 token GET /admin/dishes -> 401 Result 包络 :: status=401 body={"success":false,"errorMsg":"未登录或登录已过期","data":null,"total":null}
+[PASS] G2-401 无 token GET /campus/orders -> 401 Result 包络 :: status=401 body={"success":false,"errorMsg":"未登录或登录已过期","data":null,"total":null}
+[PASS] G2-401 无 token POST /campus/orders -> 401 Result 包络 :: status=401 body={"success":false,"errorMsg":"未登录或登录已过期","data":null,"total":null}
+[PASS] G2-401 无 token GET /user/me -> 401 Result 包络 :: status=401 body={"success":false,"errorMsg":"未登录或登录已过期","data":null,"total":null}
+[PASS] G2-401-badtoken 伪造 token GET /user/me -> 401 :: status=401
+[PASS] G2-logout logout 后旧 token 下一请求立即 401 :: me=200 logout=200 me-after=401
+[PASS] T7 管理员 GET /admin/dishes 返回 48 道全量菜品且每行带 shop_id :: status=200 rows=48 shop_ids_contains_1_2=(True, True)
+[PASS] T1 商家 A GET /merchant/dishes 仅返回自己档口 3 道菜 (shopId=1) :: status=200 count=3 shopIds=[1, 1, 1]
+[PASS] T2 商家 A GET /merchant/dishes/4(商家B) -> success=false 菜品不存在 :: status=200 body={"success":false,"errorMsg":"菜品不存在或不属于当前档口","data":null,"total":null}
+[PASS] T3 商家 A PUT/DELETE /merchant/dishes/4(商家B) 失败且 DB 未变化 :: put_status=200 put={'success': False, 'errorMsg': '菜品不存在或无权修改', 'data': None, 'total': None} del_status=200 del={'success': False, 'errorMsg': '菜品不存在或无权删除', 'data': None, 'total': None} unchanged=True
+[PASS] T4 商家 A POST /merchant/dishes 带 shopId=2 被强制覆盖为 shop_id=1 :: id=62 shopId=1
+[PASS] T5 学生 token 调 /merchant/dishes -> 403 :: status=403 body={"success":false,"errorMsg":"当前账号无权访问该接口","data":null,"total":null}
+[PASS] T6 商家 token 调 /admin/dishes、/admin/merchants/bind -> 403 :: dishes=403 bind=403
+[PASS] T11 旧 token(无 role) 按学生处理：/merchant、/admin -> 403 :: me=200 merchant=403 admin=403 orders=405
+[PASS] G3-downstream-role 绕过网关直连 legacy：学生 token 调 /merchant/dishes -> 403（下游 @RoleAuth 兜底） :: status=403 body={"success":false,"errorMsg":"仅已绑定档口的商家可访问","data":null,"total":null}
+[PASS] G3-downstream-admin 绕过网关直连 legacy：商家 token 调 /admin/dishes -> 403 :: status=403
+[PASS] G4 伪造 X-User-*/X-Gateway-Token：按真实 Redis 身份处理，不提权 :: me_status=200 id=1010 role=0 merchant_with_student=403 anon_with_forged_headers=401
+[PASS] G5-internal 经网关访问 /internal/catalog/test -> 404 JSON :: status=404 body={"success":false,"errorMsg":"接口不存在","data":null,"total":null}
+[PASS] G5-direct-legacy 绕过网关直连 legacy 带伪造 X-User-* 无 token -> 401 :: status=401
+[PASS] G6-rate-code 验证码限流 5/60s：前 5 次 200，第 6 次 429 + Retry-After :: statuses=[200, 200, 200, 200, 200, 429] retry_after=60
+[PASS] G6-rate-login 登录限流 10/60s：前 10 次非 429，第 11 次 429 + Retry-After :: statuses=[200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429] retry_after=60
+[PASS] G6-rate-seckill 秒杀限流 5/1s/用户：第 6 次 429 + Retry-After :: statuses=[200, 200, 200, 200, 200, 429] retry_after=1
+[PASS] G6-rate-order 下单限流 20/60s/用户：第 21 次 429 + Retry-After :: statuses=[200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429] retry_after=60
+[PASS] G6-cors-allow CORS 预检：允许 http://localhost:8080 且 Allow-Credentials=true :: status=200 ACAO=http://localhost:8080 ACAC=true
+[PASS] G6-cors-deny CORS 预检：非白名单 Origin 不返回 Access-Control-Allow-Origin :: status=403 ACAO=None
+[PASS] D1-error-envelope 参数错误响应保持 Result 包络且不泄露堆栈 :: status=200 body={"success":false,"errorMsg":"手机号格式错误","data":null,"total":null}
+[SKIP] T10 TenantContext=NONE 访问租户表抛 TenantContextMissingException :: 由 JUnit 单测 MybatisConfigTest.tenantTableFailsClosedWhenContextNone 覆盖（无外部触发入口）
+[SKIP] T9 商家 GET /merchant/orders 仅见自己档口订单 :: P2/D2 引入，D1 无该接口

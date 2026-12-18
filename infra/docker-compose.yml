@@ -1,0 +1,299 @@
+# 校园食刻 本地基础设施（D1 骨架）
+# 用法：
+#   cd infra && docker compose up -d
+# 注意：
+#   - 本机开发环境（legacy 单体）默认仍连接本机 3306/6379/5672；compose 默认映射 13306/16379/15672 避免与已有实例冲突，
+#     如需让 compose 实例直接替代本机服务，可覆盖 MYSQL_PORT/REDIS_PORT/RABBITMQ_PORT 环境变量。
+#   - 数据库 root 密码通过环境变量注入，不要把真实密码提交到仓库。
+#   - Nacos 为可选 profile：docker compose --profile nacos up -d（D2 引入注册中心后再启用）。
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: campus-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-campus_dev_password}
+      TZ: Asia/Shanghai
+    ports:
+      - "${MYSQL_PORT:-13306}:3306"
+    volumes:
+      - campus_mysql_data:/var/lib/mysql
+      - ./mysql/init:/docker-entrypoint-initdb.d:ro
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:6.2
+    container_name: campus-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-16379}:6379"
+    volumes:
+      - campus_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3.9-management
+    container_name: campus-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-campus}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-campus_dev_password}
+      TZ: Asia/Shanghai
+    ports:
+      - "${RABBITMQ_PORT:-5672}:5672"
+      - "${RABBITMQ_MGMT_PORT:-15672}:15672"
+    volumes:
+      - campus_rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
+  nacos:
+    image: nacos/nacos-server:2.0.4
+    container_name: campus-nacos
+    profiles: ["nacos"]
+    restart: unless-stopped
+    environment:
+      MODE: standalone
+      PREFER_HOST_MODE: hostname
+      TZ: Asia/Shanghai
+    ports:
+      - "${NACOS_PORT:-8848}:8848"
+      - "9848:9848"
+    volumes:
+      - campus_nacos_data:/home/nacos/data
+
+  # ===================== D5 应用服务全套（app profile） =====================
+  # 用法：先在仓库根执行 mvn -o -DskipTests package，再执行
+  #   docker compose --profile app up -d --build
+  # 已在本机实测（GATEWAY_PORT=18080，Docker Desktop）：本机网络无法拉取默认的 eclipse-temurin:8-jre，
+  # 通过 APP_BASE_IMAGE=eclipse-temurin:17-jre 使用本地已有的 JRE17 基镜像完成 7 个应用容器构建与启动；
+  # 当 Docker Hub 可访问时可直接使用默认 BASE_IMAGE=eclipse-temurin:8-jre。
+  # 所有服务在容器网络内监听 0.0.0.0（SERVER_ADDRESS 覆盖默认的 127.0.0.1），仅网关发布到宿主机（默认 8080）。
+  # 令牌默认值仅用于本机演示，生产必须通过环境变量替换。
+  user-service:
+    profiles: ["app"]
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.app
+      args:
+        BASE_IMAGE: ${APP_BASE_IMAGE:-eclipse-temurin:8-jre}
+        JAR_FILE: campus-user-service/target/campus-user-service-0.0.1-SNAPSHOT.jar
+    container_name: campus-user-service
+    restart: unless-stopped
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD:-campus_dev_password}
+      REDIS_HOST: redis
+      CATALOG_SERVICE_URI: http://catalog-service:8082
+      CAMPUS_GATEWAY_TOKEN: ${CAMPUS_GATEWAY_TOKEN:-campus-dev-gateway-token-change-me}
+      CAMPUS_INTERNAL_TOKEN: ${CAMPUS_INTERNAL_TOKEN:-campus-dev-internal-token-change-me}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  catalog-service:
+    profiles: ["app"]
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.app
+      args:
+        BASE_IMAGE: ${APP_BASE_IMAGE:-eclipse-temurin:8-jre}
+        JAR_FILE: campus-catalog-service/target/campus-catalog-service-0.0.1-SNAPSHOT.jar
+    container_name: campus-catalog-service
+    restart: unless-stopped
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD:-campus_dev_password}
+      REDIS_HOST: redis
+      CAMPUS_MQ_ENABLED: "true"
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-campus}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-campus_dev_password}
+      USER_SERVICE_URI: http://user-service:8081
+      CAMPUS_GATEWAY_TOKEN: ${CAMPUS_GATEWAY_TOKEN:-campus-dev-gateway-token-change-me}
+      CAMPUS_INTERNAL_TOKEN: ${CAMPUS_INTERNAL_TOKEN:-campus-dev-internal-token-change-me}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  order-service:
+    profiles: ["app"]
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.app
+      args:
+        BASE_IMAGE: ${APP_BASE_IMAGE:-eclipse-temurin:8-jre}
+        JAR_FILE: campus-order-service/target/campus-order-service-0.0.1-SNAPSHOT.jar
+    container_name: campus-order-service
+    restart: unless-stopped
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD:-campus_dev_password}
+      REDIS_HOST: redis
+      CAMPUS_MQ_ENABLED: "true"
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-campus}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-campus_dev_password}
+      CATALOG_SERVICE_URI: http://catalog-service:8082
+      CAMPUS_GATEWAY_TOKEN: ${CAMPUS_GATEWAY_TOKEN:-campus-dev-gateway-token-change-me}
+      CAMPUS_INTERNAL_TOKEN: ${CAMPUS_INTERNAL_TOKEN:-campus-dev-internal-token-change-me}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  seckill-service:
+    profiles: ["app"]
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.app
+      args:
+        BASE_IMAGE: ${APP_BASE_IMAGE:-eclipse-temurin:8-jre}
+        JAR_FILE: campus-seckill-service/target/campus-seckill-service-0.0.1-SNAPSHOT.jar
+    container_name: campus-seckill-service
+    restart: unless-stopped
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      REDIS_HOST: redis
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-campus}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-campus_dev_password}
+      CATALOG_SERVICE_URI: http://catalog-service:8082
+      CAMPUS_SECKILL_TEST_ENDPOINT_ENABLED: "false"
+      CAMPUS_GATEWAY_TOKEN: ${CAMPUS_GATEWAY_TOKEN:-campus-dev-gateway-token-change-me}
+      CAMPUS_INTERNAL_TOKEN: ${CAMPUS_INTERNAL_TOKEN:-campus-dev-internal-token-change-me}
+    depends_on:
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  admin-service:
+    profiles: ["app"]
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.app
+      args:
+        BASE_IMAGE: ${APP_BASE_IMAGE:-eclipse-temurin:8-jre}
+        JAR_FILE: campus-admin-service/target/campus-admin-service-0.0.1-SNAPSHOT.jar
+    container_name: campus-admin-service
+    restart: unless-stopped
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      USER_SERVICE_URI: http://user-service:8081
+      CATALOG_SERVICE_URI: http://catalog-service:8082
+      ORDER_SERVICE_URI: http://order-service:8083
+      CAMPUS_GATEWAY_TOKEN: ${CAMPUS_GATEWAY_TOKEN:-campus-dev-gateway-token-change-me}
+      CAMPUS_INTERNAL_TOKEN: ${CAMPUS_INTERNAL_TOKEN:-campus-dev-internal-token-change-me}
+    depends_on:
+      - user-service
+      - catalog-service
+      - order-service
+
+  legacy:
+    profiles: ["app"]
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.app
+      args:
+        BASE_IMAGE: ${APP_BASE_IMAGE:-eclipse-temurin:8-jre}
+        JAR_FILE: campus-legacy/target/campus-legacy-0.0.1-SNAPSHOT.jar
+    container_name: campus-legacy
+    restart: unless-stopped
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD:-campus_dev_password}
+      # Docker 全新初始化没有旧 campus_db 业务数据；legacy 过渡读接口复用已迁移的 campus_catalog 种子表
+      LEGACY_DB_NAME: campus_catalog
+      REDIS_HOST: redis
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-campus}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-campus_dev_password}
+      CAMPUS_GATEWAY_TOKEN: ${CAMPUS_GATEWAY_TOKEN:-campus-dev-gateway-token-change-me}
+      CAMPUS_INTERNAL_TOKEN: ${CAMPUS_INTERNAL_TOKEN:-campus-dev-internal-token-change-me}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  gateway:
+    profiles: ["app"]
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.app
+      args:
+        BASE_IMAGE: ${APP_BASE_IMAGE:-eclipse-temurin:8-jre}
+        JAR_FILE: campus-gateway/target/campus-gateway-0.0.1-SNAPSHOT.jar
+    container_name: campus-gateway
+    restart: unless-stopped
+    ports:
+      - "${GATEWAY_PORT:-8080}:8080"
+    environment:
+      REDIS_HOST: redis
+      USER_SERVICE_URI: http://user-service:8081
+      CATALOG_SERVICE_URI: http://catalog-service:8082
+      ORDER_SERVICE_URI: http://order-service:8083
+      SECKILL_SERVICE_URI: http://seckill-service:8084
+      ADMIN_SERVICE_URI: http://admin-service:8085
+      LEGACY_URI: http://legacy:8090
+      AGENT_SERVICE_URI: ${AGENT_SERVICE_URI:-http://host.docker.internal:8000}
+      CAMPUS_GATEWAY_TOKEN: ${CAMPUS_GATEWAY_TOKEN:-campus-dev-gateway-token-change-me}
+    depends_on:
+      redis:
+        condition: service_healthy
+      user-service:
+        condition: service_started
+      catalog-service:
+        condition: service_started
+      order-service:
+        condition: service_started
+      seckill-service:
+        condition: service_started
+      admin-service:
+        condition: service_started
+      legacy:
+        condition: service_started
+
+volumes:
+  campus_mysql_data:
+  campus_redis_data:
+  campus_rabbitmq_data:
+  campus_nacos_data:

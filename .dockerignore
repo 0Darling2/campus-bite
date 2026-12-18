@@ -1,0 +1,19 @@
+# Docker 构建上下文裁剪：app profile 的 Dockerfile.app 只需要各模块可执行 jar
+.git
+.gitignore
+.idea
+.vscode
+logs
+docs
+portal
+benchmark
+scripts
+agent-service
+campus-web
+infra/docker-compose.yml
+*.bat
+*.md
+
+# 忽略各模块 target 下的编译中间产物，仅保留 Spring Boot 可执行 jar
+**/target/*
+!campus-*/target/*.jar

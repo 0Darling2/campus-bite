@@ -1,0 +1,43 @@
+server:
+  # D1 Strangler：旧单体暂时保留 8090，由 campus-gateway :8080 统一对外；后续按域拆分后下线
+  port: ${LEGACY_PORT:8090}
+  # 本机开发默认只绑定回环；容器部署由 compose 注入 SERVER_ADDRESS=0.0.0.0
+  address: ${SERVER_ADDRESS:127.0.0.1}
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${LEGACY_DB_NAME:campus_db}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&characterEncoding=utf8
+    username: root
+    password: ${DB_PASSWORD}
+  rabbitmq:
+    host: ${RABBITMQ_HOST:127.0.0.1}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    virtual-host: /
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/*.xml
+  type-aliases-package: com.hmdp.entity
+
+logging:
+  level:
+    com.hmdp: info
+
+# 网关内部信任密钥（D2 拆分后下游服务校验 X-Gateway-Token；过渡单体暂不使用，先占位）
+campus:
+  gateway-token: ${CAMPUS_GATEWAY_TOKEN:campus-dev-gateway-token-change-me}
+  internal-token: ${CAMPUS_INTERNAL_TOKEN:campus-dev-internal-token-change-me}
+  dev:
+    return-code: ${CAMPUS_DEV_RETURN_CODE:true}
+
+# AI 助手审批配置：审批密钥从环境变量注入，不进代码、不进模型上下文
+hmdp:
+  agent:
+    approval:
+      key: ${AGENT_APPROVAL_KEY:campus-dev-approval-key-change-me}
+      ttl-seconds: 300

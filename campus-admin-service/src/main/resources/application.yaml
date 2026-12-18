@@ -1,0 +1,39 @@
+server:
+  # 只绑定本机回环地址：外部流量必须经过网关，服务端口不直接对外暴露
+  port: ${ADMIN_SERVICE_PORT:8085}
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: campus-admin-service
+  cloud:
+    nacos:
+      discovery:
+        # 本地默认关闭 Nacos，静态路由直连即可启动；启动 Nacos 后设 NACOS_ENABLED=true 开启注册
+        enabled: ${NACOS_ENABLED:false}
+        register-enabled: ${NACOS_ENABLED:false}
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:campus-dev}
+
+campus:
+  # 网关共享密钥：校验请求来自 campus-gateway（env 注入，生产必须替换）
+  gateway-token: ${CAMPUS_GATEWAY_TOKEN:campus-dev-gateway-token-change-me}
+  # 服务间内部密钥：调各服务 /internal/** 统计接口必须带上 X-Internal-Token
+  internal-token: ${CAMPUS_INTERNAL_TOKEN:campus-dev-internal-token-change-me}
+  admin:
+    # 三个数据属主服务地址（BFF 只通过内部接口取聚合数字，不直连任何业务数据库）
+    user-uri: ${USER_SERVICE_URI:http://127.0.0.1:8081}
+    catalog-uri: ${CATALOG_SERVICE_URI:http://127.0.0.1:8082}
+    order-uri: ${ORDER_SERVICE_URI:http://127.0.0.1:8083}
+    # 聚合看板短缓存 TTL（秒）：看板是最终一致聚合，非实时强一致统计
+    overview-cache-seconds: ${CAMPUS_ADMIN_OVERVIEW_CACHE_SECONDS:10}
+    # 单个下游统计调用超时（毫秒）：超时即降级，不拖垮整个看板
+    stats-connect-timeout-ms: ${CAMPUS_ADMIN_STATS_CONNECT_TIMEOUT_MS:400}
+    stats-read-timeout-ms: ${CAMPUS_ADMIN_STATS_READ_TIMEOUT_MS:1200}
+
+logging:
+  pattern:
+    # D5 全链日志：每行带 MDC requestId（由网关透传 / RequestIdFilter 生成）
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{requestId:-}] %logger{36} - %msg%n"
+  level:
+    com.hmdp: info

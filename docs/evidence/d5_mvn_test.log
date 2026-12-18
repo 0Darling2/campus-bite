@@ -1,0 +1,799 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] campus-bite                                                        [pom]
+[INFO] campus-common                                                      [jar]
+[INFO] campus-gateway                                                     [jar]
+[INFO] campus-user-service                                                [jar]
+[INFO] campus-catalog-service                                             [jar]
+[INFO] campus-order-service                                               [jar]
+[INFO] campus-seckill-service                                             [jar]
+[INFO] campus-admin-service                                               [jar]
+[INFO] campus-legacy                                                      [jar]
+[INFO] 
+[INFO] ------------------------< com.hmdp:campus-bite >------------------------
+[INFO] Building campus-bite 0.0.1-SNAPSHOT                                [1/9]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -----------------------< com.hmdp:campus-common >-----------------------
+[INFO] Building campus-common 0.0.1-SNAPSHOT                              [2/9]
+[INFO]   from campus-common\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.1.0:resources (default-resources) @ campus-common ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory F:\develop\校园食刻\campus-bite\campus-common\src\main\resources
+[INFO] skip non existing resourceDirectory F:\develop\校园食刻\campus-bite\campus-common\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ campus-common ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.1.0:testResources (default-testResources) @ campus-common ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory F:\develop\校园食刻\campus-bite\campus-common\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ campus-common ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 3 source files to F:\develop\校园食刻\campus-bite\campus-common\target\test-classes
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ campus-common ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hmdp.common.web.GatewayIdentityInterceptorTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.124 s - in com.hmdp.common.web.GatewayIdentityInterceptorTest
+[INFO] Running com.hmdp.common.web.InternalTokenInterceptorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s - in com.hmdp.common.web.InternalTokenInterceptorTest
+[INFO] Running com.hmdp.common.web.RequestIdFilterTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.629 s - in com.hmdp.common.web.RequestIdFilterTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] ----------------------< com.hmdp:campus-gateway >-----------------------
+[INFO] Building campus-gateway 0.0.1-SNAPSHOT                             [3/9]
+[INFO]   from campus-gateway\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.1.0:resources (default-resources) @ campus-gateway ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] Copying 2 resources
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ campus-gateway ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.1.0:testResources (default-testResources) @ campus-gateway ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory F:\develop\校园食刻\campus-bite\campus-gateway\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ campus-gateway ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ campus-gateway ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hmdp.gateway.support.AuthRulesTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s - in com.hmdp.gateway.support.AuthRulesTest
+[INFO] Running com.hmdp.gateway.support.RateLimitRuleTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s - in com.hmdp.gateway.support.RateLimitRuleTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --------------------< com.hmdp:campus-user-service >--------------------
+[INFO] Building campus-user-service 0.0.1-SNAPSHOT                        [4/9]
+[INFO]   from campus-user-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.1.0:resources (default-resources) @ campus-user-service ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] Copying 0 resource
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ campus-user-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.1.0:testResources (default-testResources) @ campus-user-service ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory F:\develop\校园食刻\campus-bite\campus-user-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ campus-user-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ campus-user-service ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hmdp.user.UserServiceImplTest
+22:48:53.028 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@1b28f282] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
+22:48:53.032 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@1b28f282] or target class [class com.hmdp.user.service.UserServiceImpl] to value [false]
+22:48:53.043 [main] INFO com.hmdp.user.service.UserServiceImpl - 短信验证码已发送（验证码不落日志）
+22:48:53.063 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@3deb2326] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
+22:48:53.067 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@21362712] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
+22:48:53.067 [main] INFO com.hmdp.user.service.UserServiceImpl - 短信验证码发送成功（dev 回显）：945741
+22:48:53.070 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@34abdee4] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
+22:48:53.071 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@71a9b4c7] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
+22:48:53.793 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@7bdf6bb7] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
+22:48:53.795 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@1bc53649] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
+22:48:53.797 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@47d93e0d] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
+22:48:53.798 [main] INFO com.hmdp.user.service.UserServiceImpl - logout 删除登录态 token: true
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.555 s - in com.hmdp.user.UserServiceImplTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] ------------------< com.hmdp:campus-catalog-service >-------------------
+[INFO] Building campus-catalog-service 0.0.1-SNAPSHOT                     [5/9]
+[INFO]   from campus-catalog-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.1.0:resources (default-resources) @ campus-catalog-service ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] Copying 1 resource
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ campus-catalog-service ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 51 source files to F:\develop\校园食刻\campus-bite\campus-catalog-service\target\classes
+[INFO] 
+[INFO] --- resources:3.1.0:testResources (default-testResources) @ campus-catalog-service ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory F:\develop\校园食刻\campus-bite\campus-catalog-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ campus-catalog-service ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 4 source files to F:\develop\校园食刻\campus-bite\campus-catalog-service\target\test-classes
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ campus-catalog-service ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hmdp.catalog.config.MybatisConfigTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s - in com.hmdp.catalog.config.MybatisConfigTest
+[INFO] Running com.hmdp.catalog.service.DishCacheServiceTest
+22:49:13.144 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@72a85671] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
+22:49:13.156 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@ab7a938] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
+22:49:13.156 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@ab7a938] or target class [class com.hmdp.catalog.service.DishCacheService] to value [false]
+22:49:13.165 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@4fad94a7] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
+22:49:13.208 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@285d851a] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
+22:49:13.209 [main] WARN com.hmdp.catalog.service.DishCacheService - 读取菜品缓存失败，降级回源 DB key=cache:dish:3: java.lang.RuntimeException: redis down
+22:49:13.212 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@4985cbcb] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
+22:49:13.213 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@72f46e16] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
+22:49:13.215 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@3c9168dc] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
+22:49:13.216 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@332a7fce] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.833 s - in com.hmdp.catalog.service.DishCacheServiceTest
+[INFO] Running com.hmdp.catalog.service.SeckillDeductionServiceTest
+22:49:13.310 [main] DEBUG org.springframework.transaction.support.TransactionTemplate - Initiating transaction rollback on application exception
+com.hmdp.catalog.service.SeckillDeductionService$DeductRejectedException: 秒杀 DB 库存不足或活动不存在：voucherId=9001
+	at com.hmdp.catalog.service.SeckillDeductionService.doDeduct(SeckillDeductionService.java:90)
+	at com.hmdp.catalog.service.SeckillDeductionService.lambda$null$0(SeckillDeductionService.java:62)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at com.hmdp.catalog.service.SeckillDeductionService.lambda$deduct$1(SeckillDeductionService.java:62)
+	at com.hmdp.common.tenant.TenantContext.runAsPlatform(TenantContext.java:47)
+	at com.hmdp.catalog.service.SeckillDeductionService.deduct(SeckillDeductionService.java:61)
+	at com.hmdp.catalog.service.SeckillDeductionServiceTest.deductRejectsWhenDbStockIsZeroAndRollsBack(SeckillDeductionServiceTest.java:80)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:686)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:149)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:140)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:84)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(ExecutableInvoker.java:115)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.lambda$invoke$0(ExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.invoke(ExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.invoke(ExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$6(TestMethodTestDescriptor.java:212)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:208)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:71)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:135)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:32)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:51)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:220)
+	at org.junit.platform.launcher.core.DefaultLauncher.lambda$execute$6(DefaultLauncher.java:188)
+	at org.junit.platform.launcher.core.DefaultLauncher.withInterceptedStreams(DefaultLauncher.java:202)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:181)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:128)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:150)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:124)
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
+22:49:13.310 [main] ERROR com.hmdp.catalog.service.SeckillDeductionService - 秒杀 DB 库存扣减被拒绝 orderId=7003 voucherId=9001: 秒杀 DB 库存不足或活动不存在：voucherId=9001
+22:49:13.312 [main] INFO com.hmdp.catalog.service.SeckillDeductionService - 秒杀 DB 库存扣减成功 orderId=7001 voucherId=9001
+22:49:13.314 [main] INFO com.hmdp.catalog.service.SeckillDeductionService - 秒杀扣减幂等命中，跳过重复消息 orderId=7002 voucherId=9001
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.067 s - in com.hmdp.catalog.service.SeckillDeductionServiceTest
+[INFO] Running com.hmdp.catalog.service.StockReservationServiceTest
+22:49:13.363 [main] INFO com.hmdp.catalog.service.StockReservationService - 释放预占：已释放，幂等跳过 orderId=2002
+22:49:13.369 [main] INFO com.hmdp.catalog.service.StockReservationService - 释放预占成功 orderId=2001 回补菜品数=1
+22:49:13.374 [main] DEBUG org.springframework.transaction.support.TransactionTemplate - Initiating transaction rollback on application exception
+com.hmdp.catalog.service.StockReservationService$ReserveRejectedException: 菜品「菜品1」库存不足或已下架
+	at com.hmdp.catalog.service.StockReservationService.doReserve(StockReservationService.java:159)
+	at com.hmdp.catalog.service.StockReservationService.lambda$null$0(StockReservationService.java:72)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at com.hmdp.catalog.service.StockReservationService.lambda$reserve$1(StockReservationService.java:72)
+	at com.hmdp.common.tenant.TenantContext.runAsPlatform(TenantContext.java:47)
+	at com.hmdp.catalog.service.StockReservationService.reserve(StockReservationService.java:72)
+	at com.hmdp.catalog.service.StockReservationServiceTest.reserveRejectsWhenStockDeductAffectsZeroRows(StockReservationServiceTest.java:117)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:686)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:149)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:140)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:84)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(ExecutableInvoker.java:115)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.lambda$invoke$0(ExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.invoke(ExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.invoke(ExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$6(TestMethodTestDescriptor.java:212)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:208)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:71)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:135)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:32)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:51)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:220)
+	at org.junit.platform.launcher.core.DefaultLauncher.lambda$execute$6(DefaultLauncher.java:188)
+	at org.junit.platform.launcher.core.DefaultLauncher.withInterceptedStreams(DefaultLauncher.java:202)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:181)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:128)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:150)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:124)
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
+22:49:13.374 [main] INFO com.hmdp.catalog.service.StockReservationService - 库存预占被拒绝 orderId=1003: 菜品「菜品1」库存不足或已下架
+22:49:13.376 [main] INFO com.hmdp.catalog.service.StockReservationService - 释放预占：状态已被并发修改，跳过回补 orderId=2003
+22:49:13.378 [main] DEBUG org.springframework.transaction.support.TransactionTemplate - Initiating transaction rollback on application exception
+com.hmdp.catalog.service.StockReservationService$ReserveRejectedException: 菜品不属于当前档口
+	at com.hmdp.catalog.service.StockReservationService.doReserve(StockReservationService.java:147)
+	at com.hmdp.catalog.service.StockReservationService.lambda$null$0(StockReservationService.java:72)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at com.hmdp.catalog.service.StockReservationService.lambda$reserve$1(StockReservationService.java:72)
+	at com.hmdp.common.tenant.TenantContext.runAsPlatform(TenantContext.java:47)
+	at com.hmdp.catalog.service.StockReservationService.reserve(StockReservationService.java:72)
+	at com.hmdp.catalog.service.StockReservationServiceTest.reserveRejectsDishFromAnotherStall(StockReservationServiceTest.java:103)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:686)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:149)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:140)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:84)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(ExecutableInvoker.java:115)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.lambda$invoke$0(ExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.invoke(ExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.invoke(ExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$6(TestMethodTestDescriptor.java:212)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:208)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:71)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:135)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:32)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:51)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:220)
+	at org.junit.platform.launcher.core.DefaultLauncher.lambda$execute$6(DefaultLauncher.java:188)
+	at org.junit.platform.launcher.core.DefaultLauncher.withInterceptedStreams(DefaultLauncher.java:202)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:181)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:128)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:150)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:124)
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
+22:49:13.378 [main] INFO com.hmdp.catalog.service.StockReservationService - 库存预占被拒绝 orderId=1002: 菜品不属于当前档口
+22:49:13.380 [main] INFO com.hmdp.catalog.service.StockReservationService - 库存预占幂等命中 orderId=1004
+22:49:13.385 [main] DEBUG org.springframework.transaction.support.TransactionTemplate - Initiating transaction rollback on application exception
+com.hmdp.catalog.service.StockReservationService$ReserveRejectedException: 预占已释放，不能重复使用该订单号
+	at com.hmdp.catalog.service.StockReservationService.doReserve(StockReservationService.java:110)
+	at com.hmdp.catalog.service.StockReservationService.lambda$null$0(StockReservationService.java:72)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at com.hmdp.catalog.service.StockReservationService.lambda$reserve$1(StockReservationService.java:72)
+	at com.hmdp.common.tenant.TenantContext.runAsPlatform(TenantContext.java:47)
+	at com.hmdp.catalog.service.StockReservationService.reserve(StockReservationService.java:72)
+	at com.hmdp.catalog.service.StockReservationServiceTest.reserveRejectsWhenReservationWasReleased(StockReservationServiceTest.java:156)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:686)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:149)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:140)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:84)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(ExecutableInvoker.java:115)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.lambda$invoke$0(ExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.invoke(ExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.invoke(ExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$6(TestMethodTestDescriptor.java:212)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:208)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:71)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:135)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:32)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:51)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:220)
+	at org.junit.platform.launcher.core.DefaultLauncher.lambda$execute$6(DefaultLauncher.java:188)
+	at org.junit.platform.launcher.core.DefaultLauncher.withInterceptedStreams(DefaultLauncher.java:202)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:181)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:128)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:150)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:124)
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
+22:49:13.386 [main] INFO com.hmdp.catalog.service.StockReservationService - 库存预占被拒绝 orderId=1005: 预占已释放，不能重复使用该订单号
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s - in com.hmdp.catalog.service.StockReservationServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] -------------------< com.hmdp:campus-order-service >--------------------
+[INFO] Building campus-order-service 0.0.1-SNAPSHOT                       [6/9]
+[INFO]   from campus-order-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.1.0:resources (default-resources) @ campus-order-service ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] Copying 0 resource
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ campus-order-service ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 23 source files to F:\develop\校园食刻\campus-bite\campus-order-service\target\classes
+[INFO] 
+[INFO] --- resources:3.1.0:testResources (default-testResources) @ campus-order-service ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory F:\develop\校园食刻\campus-bite\campus-order-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ campus-order-service ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 3 source files to F:\develop\校园食刻\campus-bite\campus-order-service\target\test-classes
+[INFO] /F:/develop/校园食刻/campus-bite/campus-order-service/src/test/java/com/hmdp/order/OrderServiceTest.java: F:\develop\校园食刻\campus-bite\campus-order-service\src\test\java\com\hmdp\order\OrderServiceTest.java使用了未经检查或不安全的操作。
+[INFO] /F:/develop/校园食刻/campus-bite/campus-order-service/src/test/java/com/hmdp/order/OrderServiceTest.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ campus-order-service ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hmdp.order.config.MybatisConfigTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s - in com.hmdp.order.config.MybatisConfigTest
+[INFO] Running com.hmdp.order.OrderServiceTest
+22:49:30.581 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@7c541c15] or target class [class com.hmdp.order.service.OrderService] to value [900]
+22:49:30.583 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@7c541c15] or target class [class com.hmdp.order.service.OrderService] to value [60]
+22:49:30.599 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@42f48531] or target class [class com.hmdp.order.service.OrderService] to value [900]
+22:49:30.599 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@42f48531] or target class [class com.hmdp.order.service.OrderService] to value [60]
+22:49:30.604 [main] WARN com.hmdp.order.service.OrderService - 库存预占结果未知，订单保留 status=0 等待对账 orderId=1003: timeout
+22:49:30.606 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@56bca85b] or target class [class com.hmdp.order.service.OrderService] to value [900]
+22:49:30.607 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@56bca85b] or target class [class com.hmdp.order.service.OrderService] to value [60]
+22:49:30.607 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@75d0911a] or target class [class com.hmdp.order.service.OrderService] to value [900]
+22:49:30.607 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@75d0911a] or target class [class com.hmdp.order.service.OrderService] to value [60]
+22:49:30.625 [main] WARN com.hmdp.order.service.OrderService - 对账补全 status=0 订单 orderId=1008 amount=300
+22:49:30.628 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@6f8f9349] or target class [class com.hmdp.order.service.OrderService] to value [900]
+22:49:30.629 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@6f8f9349] or target class [class com.hmdp.order.service.OrderService] to value [60]
+22:49:30.630 [main] WARN com.hmdp.order.service.OrderService - 对账查询 catalog 失败，跳过本轮 orderId=1010
+22:49:30.632 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@5c3b6c6e] or target class [class com.hmdp.order.service.OrderService] to value [900]
+22:49:30.633 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@5c3b6c6e] or target class [class com.hmdp.order.service.OrderService] to value [60]
+22:49:30.637 [main] WARN com.hmdp.order.service.OrderService - 对账取消未完成预占的临时订单 orderId=1009
+22:49:30.638 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@58ebfd03] or target class [class com.hmdp.order.service.OrderService] to value [900]
+22:49:30.638 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@58ebfd03] or target class [class com.hmdp.order.service.OrderService] to value [60]
+22:49:30.639 [main] INFO com.hmdp.order.service.OrderService - 库存预占被拒绝，清理临时订单 orderId=1002 deleted=1 reason=库存不足
+22:49:30.641 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@1fdfafd2] or target class [class com.hmdp.order.service.OrderService] to value [900]
+22:49:30.641 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@1fdfafd2] or target class [class com.hmdp.order.service.OrderService] to value [60]
+22:49:30.642 [main] INFO com.hmdp.order.service.OrderService - 超时自动取消订单 orderId=1011
+22:49:30.646 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@7a791b66] or target class [class com.hmdp.order.service.OrderService] to value [900]
+22:49:30.646 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@7a791b66] or target class [class com.hmdp.order.service.OrderService] to value [60]
+22:49:30.649 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@6b9ce1bf] or target class [class com.hmdp.order.service.OrderService] to value [900]
+22:49:30.649 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@6b9ce1bf] or target class [class com.hmdp.order.service.OrderService] to value [60]
+22:49:30.652 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@75ed9710] or target class [class com.hmdp.order.service.OrderService] to value [900]
+22:49:30.652 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@75ed9710] or target class [class com.hmdp.order.service.OrderService] to value [60]
+22:49:30.653 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@435871cb] or target class [class com.hmdp.order.service.OrderService] to value [900]
+22:49:30.653 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@435871cb] or target class [class com.hmdp.order.service.OrderService] to value [60]
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.797 s - in com.hmdp.order.OrderServiceTest
+[INFO] Running com.hmdp.order.SeckillOrderServiceTest
+22:49:30.657 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@609640d5] or target class [class com.hmdp.order.service.OrderService] to value [900]
+22:49:30.657 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@609640d5] or target class [class com.hmdp.order.service.OrderService] to value [60]
+22:49:30.658 [main] INFO com.hmdp.order.service.OrderService - 秒杀订单已存在，幂等跳过落库 orderId=666002 status=10
+22:49:30.659 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@192d74fb] or target class [class com.hmdp.order.service.OrderService] to value [900]
+22:49:30.659 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@192d74fb] or target class [class com.hmdp.order.service.OrderService] to value [60]
+22:49:30.663 [main] DEBUG org.springframework.transaction.support.TransactionTemplate - Initiating transaction rollback on application exception
+org.springframework.dao.DuplicateKeyException: duplicate
+	at com.hmdp.order.service.OrderService.lambda$null$15(OrderService.java:566)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at com.hmdp.order.service.OrderService.lambda$createSeckillOrder$16(OrderService.java:555)
+	at com.hmdp.common.tenant.TenantContext.runAsPlatform(TenantContext.java:47)
+	at com.hmdp.order.service.OrderService.createSeckillOrder(OrderService.java:548)
+	at com.hmdp.order.SeckillOrderServiceTest.concurrentDuplicateKeyIsTreatedAsIdempotentAndRepublishesDeductEvent(SeckillOrderServiceTest.java:104)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:686)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:149)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:140)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:84)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(ExecutableInvoker.java:115)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.lambda$invoke$0(ExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.invoke(ExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.invoke(ExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$6(TestMethodTestDescriptor.java:212)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:208)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:71)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:135)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:32)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:51)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:220)
+	at org.junit.platform.launcher.core.DefaultLauncher.lambda$execute$6(DefaultLauncher.java:188)
+	at org.junit.platform.launcher.core.DefaultLauncher.withInterceptedStreams(DefaultLauncher.java:202)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:181)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:128)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:150)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:124)
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
+22:49:30.664 [main] INFO com.hmdp.order.service.OrderService - 秒杀订单并发重复，按幂等跳过 orderId=666003
+22:49:30.666 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@3dddefd8] or target class [class com.hmdp.order.service.OrderService] to value [900]
+22:49:30.666 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@3dddefd8] or target class [class com.hmdp.order.service.OrderService] to value [60]
+22:49:30.669 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@618c5d94] or target class [class com.hmdp.order.service.OrderService] to value [900]
+22:49:30.670 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@618c5d94] or target class [class com.hmdp.order.service.OrderService] to value [60]
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s - in com.hmdp.order.SeckillOrderServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] ------------------< com.hmdp:campus-seckill-service >-------------------
+[INFO] Building campus-seckill-service 0.0.1-SNAPSHOT                     [7/9]
+[INFO]   from campus-seckill-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.1.0:resources (default-resources) @ campus-seckill-service ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] Copying 2 resources
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ campus-seckill-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.1.0:testResources (default-testResources) @ campus-seckill-service ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory F:\develop\校园食刻\campus-bite\campus-seckill-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ campus-seckill-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ campus-seckill-service ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hmdp.seckill.service.SeckillServiceTest
+22:49:33.541 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@4b85880b] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+22:49:33.567 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@32232e55] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+22:49:33.568 [main] INFO com.hmdp.seckill.service.SeckillService - 秒杀库存预热完成：共 2 个活动，实际写入 1 个（已存在的不覆盖）
+22:49:33.570 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@1fc0053e] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+22:49:33.571 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@290b1b2e] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+22:49:33.594 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@f9b7332] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+22:49:33.596 [main] WARN com.hmdp.seckill.service.SeckillService - 秒杀发送失败补偿成功：Redis 库存已回补并移除下单用户 voucherId=9001 userId=1010 orderId=555004
+22:49:33.599 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@6b5176f2] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+22:49:33.600 [main] INFO com.hmdp.seckill.service.SeckillService - 秒杀库存懒预热 voucherId=9001 stock=10 set=true
+22:49:33.600 [main] INFO com.hmdp.seckill.service.SeckillService - 秒杀预扣成功并已投递消息 voucherId=9001 userId=1010 orderId=555005
+22:49:33.602 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@ec0c838] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+22:49:33.603 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@6e46d9f4] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+22:49:33.606 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@5cc69cfe] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+22:49:33.606 [main] INFO com.hmdp.seckill.service.SeckillService - 秒杀预扣成功并已投递消息 voucherId=9001 userId=1010 orderId=555001
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.923 s - in com.hmdp.seckill.service.SeckillServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] -------------------< com.hmdp:campus-admin-service >--------------------
+[INFO] Building campus-admin-service 0.0.1-SNAPSHOT                       [8/9]
+[INFO]   from campus-admin-service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.1.0:resources (default-resources) @ campus-admin-service ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] Copying 0 resource
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ campus-admin-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.1.0:testResources (default-testResources) @ campus-admin-service ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory F:\develop\校园食刻\campus-bite\campus-admin-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ campus-admin-service ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ campus-admin-service ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hmdp.admin.service.OverviewServiceTest
+22:49:35.945 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheSeconds' of type [null] on target object [com.hmdp.admin.service.OverviewService@4816278d] or target class [class com.hmdp.admin.service.OverviewService] to value [10]
+22:49:35.949 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'aggregateTimeoutMs' of type [null] on target object [com.hmdp.admin.service.OverviewService@4816278d] or target class [class com.hmdp.admin.service.OverviewService] to value [1000]
+22:49:35.975 [main] WARN com.hmdp.admin.service.OverviewService - 管理看板聚合下游失败 domain=order: ConnectException: refused
+22:49:35.995 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheSeconds' of type [null] on target object [com.hmdp.admin.service.OverviewService@c7ba306] or target class [class com.hmdp.admin.service.OverviewService] to value [10]
+22:49:35.995 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'aggregateTimeoutMs' of type [null] on target object [com.hmdp.admin.service.OverviewService@c7ba306] or target class [class com.hmdp.admin.service.OverviewService] to value [1000]
+22:49:35.996 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'aggregateTimeoutMs' of type [null] on target object [com.hmdp.admin.service.OverviewService@c7ba306] or target class [class com.hmdp.admin.service.OverviewService] to value [150]
+22:49:36.162 [main] WARN com.hmdp.admin.service.OverviewService - 管理看板聚合下游超时 domain=user timeoutMs=150
+22:49:36.165 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheSeconds' of type [null] on target object [com.hmdp.admin.service.OverviewService@19c65cdc] or target class [class com.hmdp.admin.service.OverviewService] to value [10]
+22:49:36.165 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'aggregateTimeoutMs' of type [null] on target object [com.hmdp.admin.service.OverviewService@19c65cdc] or target class [class com.hmdp.admin.service.OverviewService] to value [1000]
+22:49:36.192 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheSeconds' of type [null] on target object [com.hmdp.admin.service.OverviewService@7c8c9a05] or target class [class com.hmdp.admin.service.OverviewService] to value [10]
+22:49:36.193 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'aggregateTimeoutMs' of type [null] on target object [com.hmdp.admin.service.OverviewService@7c8c9a05] or target class [class com.hmdp.admin.service.OverviewService] to value [1000]
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.773 s - in com.hmdp.admin.service.OverviewServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] -----------------------< com.hmdp:campus-legacy >-----------------------
+[INFO] Building campus-legacy 0.0.1-SNAPSHOT                              [9/9]
+[INFO]   from campus-legacy\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.1.0:resources (default-resources) @ campus-legacy ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] Copying 7 resources
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ campus-legacy ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.1.0:testResources (default-testResources) @ campus-legacy ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory F:\develop\校园食刻\campus-bite\campus-legacy\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ campus-legacy ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ campus-legacy ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hmdp.config.MybatisConfigTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s - in com.hmdp.config.MybatisConfigTest
+[INFO] Running com.hmdp.config.TenantContextTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s - in com.hmdp.config.TenantContextTest
+[INFO] Running com.hmdp.HmDianPingApplicationTests
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s - in com.hmdp.HmDianPingApplicationTests
+[INFO] Running com.hmdp.interceptor.RoleAuthInterceptorTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.113 s - in com.hmdp.interceptor.RoleAuthInterceptorTest
+[INFO] Running com.hmdp.ShopCacheTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s - in com.hmdp.ShopCacheTest
+[INFO] Running com.hmdp.VoucherOrderControllerTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s - in com.hmdp.VoucherOrderControllerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[WARNING] Tests run: 20, Failures: 0, Errors: 0, Skipped: 3
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for campus-bite 0.0.1-SNAPSHOT:
+[INFO] 
+[INFO] campus-bite ........................................ SUCCESS [  0.005 s]
+[INFO] campus-common ...................................... SUCCESS [  6.506 s]
+[INFO] campus-gateway ..................................... SUCCESS [  2.549 s]
+[INFO] campus-user-service ................................ SUCCESS [  3.870 s]
+[INFO] campus-catalog-service ............................. SUCCESS [ 19.596 s]
+[INFO] campus-order-service ............................... SUCCESS [ 17.280 s]
+[INFO] campus-seckill-service ............................. SUCCESS [  2.949 s]
+[INFO] campus-admin-service ............................... SUCCESS [  2.578 s]
+[INFO] campus-legacy ...................................... SUCCESS [  2.426 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  58.753 s
+[INFO] Finished at: 2026-12-17T22:49:39+08:00
+[INFO] ------------------------------------------------------------------------

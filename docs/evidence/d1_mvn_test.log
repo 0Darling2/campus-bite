@@ -1,0 +1,128 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] campus-bite                                                        [pom]
+[INFO] campus-common                                                      [jar]
+[INFO] campus-gateway                                                     [jar]
+[INFO] campus-legacy                                                      [jar]
+[INFO] 
+[INFO] ------------------------< com.hmdp:campus-bite >------------------------
+[INFO] Building campus-bite 0.0.1-SNAPSHOT                                [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -----------------------< com.hmdp:campus-common >-----------------------
+[INFO] Building campus-common 0.0.1-SNAPSHOT                              [2/4]
+[INFO]   from campus-common\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.1.0:resources (default-resources) @ campus-common ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory F:\develop\校园食刻\campus-bite\campus-common\src\main\resources
+[INFO] skip non existing resourceDirectory F:\develop\校园食刻\campus-bite\campus-common\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ campus-common ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.1.0:testResources (default-testResources) @ campus-common ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory F:\develop\校园食刻\campus-bite\campus-common\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ campus-common ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ campus-common ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ----------------------< com.hmdp:campus-gateway >-----------------------
+[INFO] Building campus-gateway 0.0.1-SNAPSHOT                             [3/4]
+[INFO]   from campus-gateway\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.1.0:resources (default-resources) @ campus-gateway ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] Copying 2 resources
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ campus-gateway ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.1.0:testResources (default-testResources) @ campus-gateway ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory F:\develop\校园食刻\campus-bite\campus-gateway\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ campus-gateway ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ campus-gateway ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hmdp.gateway.support.AuthRulesTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s - in com.hmdp.gateway.support.AuthRulesTest
+[INFO] Running com.hmdp.gateway.support.RateLimitRuleTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s - in com.hmdp.gateway.support.RateLimitRuleTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] -----------------------< com.hmdp:campus-legacy >-----------------------
+[INFO] Building campus-legacy 0.0.1-SNAPSHOT                              [4/4]
+[INFO]   from campus-legacy\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.1.0:resources (default-resources) @ campus-legacy ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] Copying 7 resources
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ campus-legacy ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.1.0:testResources (default-testResources) @ campus-legacy ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory F:\develop\校园食刻\campus-bite\campus-legacy\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ campus-legacy ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 6 source files to F:\develop\校园食刻\campus-bite\campus-legacy\target\test-classes
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ campus-legacy ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hmdp.config.MybatisConfigTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s - in com.hmdp.config.MybatisConfigTest
+[INFO] Running com.hmdp.config.TenantContextTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s - in com.hmdp.config.TenantContextTest
+[INFO] Running com.hmdp.HmDianPingApplicationTests
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.001 s - in com.hmdp.HmDianPingApplicationTests
+[INFO] Running com.hmdp.interceptor.RoleAuthInterceptorTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.181 s - in com.hmdp.interceptor.RoleAuthInterceptorTest
+[INFO] Running com.hmdp.ShopCacheTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s - in com.hmdp.ShopCacheTest
+[INFO] Running com.hmdp.VoucherOrderControllerTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s - in com.hmdp.VoucherOrderControllerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[WARNING] Tests run: 20, Failures: 0, Errors: 0, Skipped: 3
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for campus-bite 0.0.1-SNAPSHOT:
+[INFO] 
+[INFO] campus-bite ........................................ SUCCESS [  0.008 s]
+[INFO] campus-common ...................................... SUCCESS [  1.914 s]
+[INFO] campus-gateway ..................................... SUCCESS [  2.755 s]
+[INFO] campus-legacy ...................................... SUCCESS [  7.134 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.873 s
+[INFO] Finished at: 2026-12-17T13:34:23+08:00
+[INFO] ------------------------------------------------------------------------

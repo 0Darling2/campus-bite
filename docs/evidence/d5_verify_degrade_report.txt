@@ -1,0 +1,16 @@
+Phase D5 verification report
+time: 2026-12-17 22:52:39
+mode: degraded (outage domain: catalog)
+gateway: http://127.0.0.1:18080
+admin:   http://127.0.0.1:8085
+user:    http://127.0.0.1:8081
+catalog: http://127.0.0.1:8082
+order:   http://127.0.0.1:8083
+seckill: http://127.0.0.1:8084
+
+== Results ==
+[PASS] D5-degrade-catalog 下游 catalog 宕机/不可达时 /admin/overview 部分降级：success=true + degraded=true + unavailable=[catalog]，其余域数据正常返回、缺失域不伪造、errors 标注原因 :: http=200 degraded=True unavailable=['catalog'] errors={'catalog': 'ResourceAccessException: I/O error on GET request for "http://127.0.0.1:8082/internal/catalog/stats": connect timed out; nested exception is java.net.SocketTime'} user/order fields present, catalog fields absent
+[PASS] D5-degrade-not-cached 降级结果不写入短 TTL 缓存（连续两次请求均为 cache=MISS 且 degraded=true），下游恢复后下一次请求可立即恢复完整数据 :: http=200 cache=MISS unavailable=['catalog']
+
+SUMMARY: PASS=2 FAIL=0 SKIP=0 TOTAL=2
+CLEANUP: read-only DB stats checks; only rate:gw:* and script-created login:token:* removed; no FLUSH, no fixture rows created.

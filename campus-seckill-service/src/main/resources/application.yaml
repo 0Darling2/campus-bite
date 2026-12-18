@@ -1,0 +1,55 @@
+server:
+  # 只绑定本机回环地址：外部流量必须经过网关，服务端口不直接对外暴露
+  port: ${SECKILL_SERVICE_PORT:8084}
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: campus-seckill-service
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    timeout: 2000ms
+  rabbitmq:
+    host: ${RABBITMQ_HOST:127.0.0.1}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    # D4 可靠投递：开启 Publisher Confirm（correlated，按 CorrelationData 回调）与 Return（mandatory）
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+  cloud:
+    nacos:
+      discovery:
+        # 本地默认关闭 Nacos，静态路由直连即可启动；启动 Nacos 后设 NACOS_ENABLED=true 开启注册
+        enabled: ${NACOS_ENABLED:false}
+        register-enabled: ${NACOS_ENABLED:false}
+        server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:campus-dev}
+
+campus:
+  # 网关共享密钥：校验请求来自 campus-gateway（env 注入，生产必须替换）
+  gateway-token: ${CAMPUS_GATEWAY_TOKEN:campus-dev-gateway-token-change-me}
+  # 服务间内部密钥：调 catalog /internal/** 必须带上 X-Internal-Token；/internal/** 自身入口也校验它
+  internal-token: ${CAMPUS_INTERNAL_TOKEN:campus-dev-internal-token-change-me}
+  catalog:
+    # 秒杀活动元数据（catalog-service 内部接口地址）
+    uri: ${CATALOG_SERVICE_URI:http://127.0.0.1:8082}
+  seckill:
+    # 活动元数据短缓存 TTL（秒）；改时间窗/标题最多延迟这么久生效
+    meta-cache-seconds: ${CAMPUS_SECKILL_META_CACHE_SECONDS:45}
+    # 等待 RabbitMQ Publisher Confirm/Return 的最长时间（毫秒）
+    confirm-timeout-ms: ${CAMPUS_SECKILL_CONFIRM_TIMEOUT_MS:3000}
+    # 补偿幂等标记 seckill:compensated:{orderId} 的 TTL（秒），默认 7 天
+    compensate-marker-ttl-seconds: ${CAMPUS_SECKILL_COMPENSATE_MARKER_TTL_SECONDS:604800}
+    # 验收用故障注入测试端点开关（仅 /internal/** + X-Internal-Token 可访问；生产关闭）
+    test-endpoint-enabled: ${CAMPUS_SECKILL_TEST_ENDPOINT_ENABLED:false}
+
+logging:
+  pattern:
+    # D5 全链日志：每行带 MDC requestId（由网关透传 / RequestIdFilter 生成）
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{requestId:-}] %logger{36} - %msg%n"
+  level:
+    com.hmdp: info

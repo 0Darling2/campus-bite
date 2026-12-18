@@ -35,3 +35,15 @@ build/
 ### JVM crash logs ###
 hs_err_pid*.log
 replay_pid*.log
+
+### AI Agent 敏感配置与运行产物 ###
+agent-service/.env
+agent-service/__pycache__/
+agent-service/**/__pycache__/
+agent-service/.venv/
+*.pyc
+agent-service/eval/reports/*.jsonl
+erl_crash.dump
+
+### 本地启动脚本运行日志与 PID 记录 ###
+logs/
