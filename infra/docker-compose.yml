@@ -77,11 +77,10 @@ services:
       - campus_nacos_data:/home/nacos/data
 
   # ===================== D5 应用服务全套（app profile） =====================
-  # 用法：先在仓库根执行 mvn -o -DskipTests package，再执行
+  # 用法：先在仓库根执行 .\mvnw.cmd -DskipTests package（或 ./mvnw -DskipTests package），再执行
   #   docker compose --profile app up -d --build
-  # 已在本机实测（GATEWAY_PORT=18080，Docker Desktop）：本机网络无法拉取默认的 eclipse-temurin:8-jre，
-  # 通过 APP_BASE_IMAGE=eclipse-temurin:17-jre 使用本地已有的 JRE17 基镜像完成 7 个应用容器构建与启动；
-  # 当 Docker Hub 可访问时可直接使用默认 BASE_IMAGE=eclipse-temurin:8-jre。
+  # 已在本机实测（GATEWAY_PORT=18080，Docker Desktop）：默认基镜像 eclipse-temurin:8-jre 已复测通过；
+  # 离线环境也可通过 APP_BASE_IMAGE 覆盖为本地已有的其他 JRE 镜像。
   # 所有服务在容器网络内监听 0.0.0.0（SERVER_ADDRESS 覆盖默认的 127.0.0.1），仅网关发布到宿主机（默认 8080）。
   # 令牌默认值仅用于本机演示，生产必须通过环境变量替换。
   user-service:

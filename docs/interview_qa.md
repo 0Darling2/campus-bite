@@ -165,11 +165,11 @@ RabbitMQ 持久化队列的队列级 `x-message-ttl` 不能原地修改。开发
 | 接口回归 | D1–D5 经网关脚本共 128 PASS / 0 FAIL / 7 SKIP | `docs/evidence/d5_d*_report.txt`、`d5_verify_report.txt` |
 | 浏览器 E2E | Playwright + 本机 Edge 冒烟 2 用例，覆盖深链刷新、学生下单/秒杀预览、商家接单完成、管理员看板/审计 | `docs/evidence/p0_e2e_smoke_report.txt` |
 | 压测 | 并发 10 × 100 请求，3 场景 0 错误：缓存命中约 295 QPS、列表 DB 分页约 246 QPS、秒杀预览约 318 QPS（P95 40–55ms） | `docs/evidence/d5_benchmark_report.txt` |
-| 部署实测 | Docker Compose `app` profile 10 容器，E2E 2/2 通过 | `docs/evidence/p1_docker_*_report.txt` |
+| 部署实测 | Docker Compose `app` profile 10 容器，默认 JRE8 与本地 JRE17 均实测，E2E 2/2 通过 | `docs/evidence/p1_docker_*_report.txt` |
 | CI | GitHub Actions：Java 8 `mvn test` + Node 20 `npm ci && npm run build` | `.github/workflows/ci.yml` |
 
 - 验收脚本只清理自己创建的限流键/临时 fixture，不 `FLUSH` Redis，不触碰种子秒杀券和旧 stream。
-- **如实说明**：压测是小规模演示采样，不代表生产容量上限；E2E 是冒烟级，不是全量 UI 回归；Docker 实测本机用 JRE17 基镜像替代默认 `eclipse-temurin:8-jre`，默认 JRE8 镜像未在本机验证。
+- **如实说明**：压测是小规模演示采样，不代表生产容量上限；E2E 是冒烟级，不是全量 UI 回归。Docker 实测先以本地 JRE17 基镜像完成 10 容器验证，随后拉取默认 `eclipse-temurin:8-jre` 复测通过（容器内 OpenJDK 1.8.0_514，E2E 2/2），证据见 `docs/evidence/p1_docker_jre8_report.txt`。
 
 ---
 
@@ -179,10 +179,9 @@ RabbitMQ 持久化队列的队列级 `x-message-ttl` 不能原地修改。开发
 
 1. **订单 Outbox 本地消息表**：解决“改库成功但 MQ 发送失败”的事务一致缺口；配合定时投递/去重。
 2. **接口文档**：接入 Swagger/Knife4j 或 OpenAPI，便于面试官直接查看接口与模型。
-3. **默认 JRE8 Docker 基镜像验证**：在可访问 Docker Hub 的环境跑一次 `app` profile，补上当前证据缺口。
-4. **对账补全**：增加“catalog 有 RESERVED 但订单不存在”的孤儿扫描与报表。
-5. **可观测性**：目前 RequestId 已贯穿日志，下一步可加指标（Micrometer）和告警；Prometheus/Grafana 不必一开始就堆。
-6. **缓存/秒杀一致性**：评估秒杀取消、outbox、DLQ 告警或定时校准 Redis/DB 库存。
+3. **对账补全**：增加“catalog 有 RESERVED 但订单不存在”的孤儿扫描与报表。
+4. **可观测性**：目前 RequestId 已贯穿日志，下一步可加指标（Micrometer）和告警；Prometheus/Grafana 不必一开始就堆。
+5. **缓存/秒杀一致性**：评估秒杀取消、outbox、DLQ 告警或定时校准 Redis/DB 库存。
 
 **明确不做的方向**：为了简历堆 Nacos/K8s/全套监控而缺少实测证据；或者把未经验证的“高并发强一致”写成结论。
 

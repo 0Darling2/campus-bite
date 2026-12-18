@@ -1,0 +1,39 @@
+P1 补充验证：Docker Compose app profile 默认 JRE8 基镜像实测
+日期：2026-12-18
+环境：Windows 11 + Docker Desktop（Linux 容器）
+
+1. 基础镜像
+   docker pull eclipse-temurin:8-jre
+   - digest: sha256:cba57bb506447fab0e462a01b9ef71b511a0c5cd182c5b05834702daa23cebff
+   - size:   390,032,846 bytes（约 390MB）
+
+2. 构建与启动（未覆盖 APP_BASE_IMAGE，使用 Dockerfile.app 默认 eclipse-temurin:8-jre）
+   cd infra
+   GATEWAY_PORT=18080 docker compose --profile app up -d --build
+   - 7 个应用镜像构建成功：infra-user-service / infra-catalog-service / infra-order-service /
+     infra-seckill-service / infra-admin-service / infra-legacy / infra-gateway
+   - 10 个容器启动成功：7 个应用 + campus-mysql / campus-redis / campus-rabbitmq
+   - 容器状态（docker ps）：全部 Up；campus-mysql、campus-redis、campus-rabbitmq 为 healthy
+   - 端口：gateway 18080->8080，mysql 13306->3306，redis 16379->6379，rabbitmq 5672->5672、15672->15672
+
+3. 运行时 Java 版本验证
+   docker exec campus-gateway java -version
+   - openjdk version "1.8.0_514"
+   - OpenJDK Runtime Environment (Temurin)(build 1.8.0_514-b01)
+   - OpenJDK 64-Bit Server VM (Temurin)(build 25.514-b01, mixed mode)
+
+4. 网关与门户检查
+   GET http://127.0.0.1:18080/portal/index.html           -> HTTP 200
+   GET http://127.0.0.1:18080/portal/admin/overview       -> HTTP 200（history 深链回退）
+   GET http://127.0.0.1:18080/campus/categories           -> success=true，返回分类数据
+
+5. Playwright 浏览器 E2E 冒烟（访问 JRE8 Docker 栈）
+   cd campus-web
+   E2E_BASE_URL=http://127.0.0.1:18080 npm.cmd run e2e
+   - ok 1 e2e\smoke.spec.ts:75:3 › portal 静态托管、history 深链与登录页可用 (1.2s)
+   - ok 2 e2e\smoke.spec.ts:95:3 › 三端核心闭环：学生下单 → 秒杀预览 → 商家接单完成 → 管理员看板/审计 (13.9s)
+   - 2 passed (17.0s)
+
+结论：默认 eclipse-temurin:8-jre 基镜像下，Docker Compose app profile 10 容器启动正常，
+容器内运行时为 Temurin OpenJDK 1.8.0_514，网关门户/深链/接口与三端 E2E 冒烟全部通过。
+未加 APP_BASE_IMAGE 覆盖，也不依赖本机 JDK 运行服务（构建镜像时使用已有 jar）。

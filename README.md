@@ -179,9 +179,10 @@ POST /voucher-order/seckill/{id}
 
 ### 7. 工程化与 Docker
 
-- `start-dev.bat` / `stop-dev.bat`（调用 `scripts/start-dev.ps1` / `stop-dev.ps1`）：检查 JDK 8/MySQL/Redis/端口占用，自动启动 RabbitMQ、7 个后端服务与 Vite 前端，日志写入 `logs/`，PID 写入 `logs/pids.json`；8080 被占用时自动改用 18080。
+- `start-dev.bat` / `stop-dev.bat`（调用 `scripts/start-dev.ps1` / `stop-dev.ps1`）：检查 JDK 8/MySQL/Redis/端口占用，自动复用或启动 RabbitMQ、7 个后端服务与 Vite 前端，日志写入 `logs/`，PID 写入 `logs/pids.json`；8080 被占用时自动改用 18080。脚本支持 `-JavaHome`、`-RabbitHome`、`-Offline` 等参数与环境变量覆盖，不依赖固定绝对路径。
+- 仓库自带 Maven Wrapper（`mvnw` / `mvnw.cmd`，Maven 3.9.9），首次构建可自动下载 Maven，不要求系统预装。
 - 验收脚本使用 Python 标准库（D4/D5 额外调用 mysql CLI；D4 创建并在 finally 清理 `900*` 临时 fixture），不 FLUSH Redis，只清理自建限流键/令牌键/临时菜品与 D4 临时 fixture；种子秒杀券 `1/3/11` 与旧 `stream.orders` 不触碰。
-- Docker Compose `app` profile：7 个应用镜像 + MySQL/Redis/RabbitMQ 共 10 容器；`Dockerfile.app` 默认 `eclipse-temurin:8-jre`，本机因 Docker Hub 拉取超时改用 `APP_BASE_IMAGE=eclipse-temurin:17-jre` 完成实测（**默认 JRE8 镜像未在本机实际验证**）。
+- Docker Compose `app` profile：7 个应用镜像 + MySQL/Redis/RabbitMQ 共 10 容器；`Dockerfile.app` 默认 `eclipse-temurin:8-jre`。首次实测因 Docker Hub 拉取超时改用 `APP_BASE_IMAGE=eclipse-temurin:17-jre`；随后拉取 `eclipse-temurin:8-jre` 并**按默认配置复测通过**（容器内 OpenJDK 1.8.0_514，E2E 2/2）。
 - 实测修复：legacy 启动时预热容错（全新旧库缺表不阻塞启动）、legacy `RedissonConfig` 读取 `spring.redis.host/port` 适配容器网络、compose legacy 使用 `campus_catalog` 兼容全新初始化。
 
 ---
@@ -201,7 +202,7 @@ POST /voucher-order/seckill/{id}
 | D5 下游宕机部分降级（停 catalog） | **2 PASS / 0 FAIL / 0 SKIP** | `docs/evidence/d5_verify_degrade_report.txt` |
 | P0 Playwright 真实浏览器 E2E 冒烟 | **2 PASS / 0 FAIL** | `docs/evidence/p0_e2e_smoke_report.txt` |
 | 经网关压测（并发 10 × 100 请求，3 场景） | 档口详情缓存命中 **294.7 QPS / P95 46.6ms**；档口列表 DB 分页 **245.7 QPS / P95 54.2ms**；秒杀只读预览 **318.2 QPS / P95 40.8ms**；**0 错误** | `docs/evidence/d5_benchmark_report.txt` |
-| P1 Docker `app` profile 实测 | 10 容器启动，网关 portal/深链/登录、legacy 读接口、浏览器 E2E 2/2 通过（使用本地 **JRE17** 基镜像替代） | `docs/evidence/p1_docker_app_profile_report.txt`、`docs/evidence/p1_docker_e2e_report.txt` |
+| P1 Docker `app` profile 实测 | 10 容器启动，网关 portal/深链/登录、legacy 读接口、浏览器 E2E 2/2 通过（初次使用本地 **JRE17** 替代；默认 **JRE8** 镜像已补测通过） | `docs/evidence/p1_docker_app_profile_report.txt`、`docs/evidence/p1_docker_e2e_report.txt`、`docs/evidence/p1_docker_jre8_report.txt` |
 
 - D1–D5 网关验收合计：**128 PASS / 0 FAIL / 7 SKIP**（SKIP 为复用单测覆盖或当前阶段不适用项，报告内有说明）。
 - 压测为短时小规模演示采样，受本机资源与其他进程影响，仅用于证明经网关执行链路可用，不代表容量上限。
@@ -210,26 +211,60 @@ POST /voucher-order/seckill/{id}
 
 ## 快速开始
 
-### 前置条件
+> 仓库提供两条启动路线：**方式 A（推荐给外部使用者，Windows / macOS / Linux 通用）** 只依赖 Docker 与 JDK 8；**方式 B（Windows 本地开发脚本）** 适合本机调试，需要本机 MySQL/Redis/RabbitMQ，所有路径都可通过参数或环境变量覆盖。仓库自带 Maven Wrapper（`mvnw` / `mvnw.cmd`），**不需要系统预装 Maven**。
 
-- JDK 8（脚本优先使用 `C:\Program Files\Java\jdk1.8.0_181`，也可通过 `-JavaHome` 指定；即使 `JAVA_HOME` 是高版本也优先 JDK 8）
-- Maven、Node.js（含 `npm.cmd`）
-- 本机 MySQL(3306)、Redis(6379) 已启动；便携版 RabbitMQ 位于 `F:\develop\RabbitMQ`
-- 环境变量 `DB_PASSWORD` 可提前设置；未设置时脚本会安全提示输入一次，**只在内存中使用，不写文件、不打印明文**
+### 方式 A：Docker Compose 一键启动（推荐，跨平台）
 
-### 一键启动/停止（Windows，推荐）
+**前置条件**：已安装 Docker Desktop / Docker Engine（含 Compose v2）与 JDK 8。不需要本机安装或启动 MySQL、Redis、RabbitMQ，也不需要 Node.js（前端生产构建已随仓库 `portal/` 提供）。
+
+```powershell
+# 1) 在仓库根目录生成 7 个服务 jar（首次运行会下载 Maven 与项目依赖，保持联网）
+.\mvnw.cmd -DskipTests package          # Windows PowerShell / CMD
+
+# macOS / Linux 使用：
+# ./mvnw -DskipTests package
+
+# 2) 启动全套：7 个应用 + MySQL + Redis + RabbitMQ（共 10 个容器）
+cd infra
+docker compose --profile app up -d --build
+```
+
+等待容器启动完成（约 30–60 秒）后访问：
+
+| 入口 | 地址 |
+|---|---|
+| 统一门户（学生 H5 / 商家工作台 / 管理员后台） | `http://127.0.0.1:8080/portal/index.html` |
+| RabbitMQ 管理界面 | `http://127.0.0.1:15672`（默认 `campus` / `campus_dev_password`） |
+
+- 8080 被占用时：PowerShell 执行 `$env:GATEWAY_PORT = '18080'; docker compose --profile app up -d --build`，访问 `http://127.0.0.1:18080/portal/index.html`；Linux/macOS 用 `GATEWAY_PORT=18080 docker compose --profile app up -d --build`。
+- 首次构建会拉取基础镜像（默认 `eclipse-temurin:8-jre`、`mysql:8.0`、`redis:6.2`、`rabbitmq:3.9-management`）；Docker Hub 访问慢时请先配置镜像加速或代理。
+- MySQL 初始化脚本 `infra/mysql/init/*.sql` 会在 MySQL 容器首次启动时自动执行，无需手动导入。
+- compose 将 MySQL/Redis/RabbitMQ 映射到宿主机 `13306/16379/5672/15672`；若本机已有 RabbitMQ 占用 5672，请先停止本机 RabbitMQ。
+- 停止：`cd infra && docker compose --profile app down`（**不要加 `-v`**，避免删除数据库/Redis/RabbitMQ 数据卷）。
+
+### 方式 B：Windows 本地开发脚本（日常调试）
+
+适合已在 Windows 安装 JDK 8、Node.js、MySQL、Redis、RabbitMQ 的开发者；脚本按顺序拉起后端服务与 Vite 开发服务器。
+
+**前置条件**（路径均支持覆盖，不要求固定目录）：
+
+- JDK 8：脚本按 `-JavaHome` → `CAMPUS_JAVA_HOME` → `JAVA_HOME` → `C:\Program Files\Java\jdk1.8.0_181` 顺序查找
+- Node.js（含 `npm.cmd`）；Maven 可不装（脚本优先使用仓库自带 `mvnw.cmd`）
+- MySQL(3306) 与 Redis(6379) 已启动，且已导入 `infra/mysql/init/*.sql`（首次初始化命令见下方「手动启动」第 1 步）
+- RabbitMQ：优先**复用已监听 5672 的本机实例**；否则用 `-RabbitHome` 或环境变量 `CAMPUS_RABBIT_HOME` 指定便携版目录（需包含 `start-rabbitmq.bat`、`erl-*` 和 `erts-*/bin/epmd.exe`）
+- 环境变量 `DB_PASSWORD` 可提前设置；未设置时脚本会安全提示输入一次，**只在当前进程内存中使用，不写文件、不打印明文**
 
 ```powershell
 # 项目根目录执行（或直接双击 start-dev.bat）
 .\start-dev.bat
 
-# 停止脚本启动的全部服务（只按 logs\pids.json 记录停止，不碰 8080 等无关进程）
+# 停止脚本启动的全部服务（只按 logs\pids.json 记录停止，不碰已有 RabbitMQ 等非脚本启动的进程）
 .\stop-dev.bat
 ```
 
-脚本流程：检查环境 → jar 缺失时自动 `mvn.cmd -o -DskipTests package` → `campus-web/node_modules` 缺失时自动 `npm.cmd install` → 后台启动 RabbitMQ → catalog/order（`CAMPUS_MQ_ENABLED=true`）→ user/seckill/admin/legacy/gateway → Vite 前端 → 等待端口就绪。
+脚本流程：检查 JDK/MySQL/Redis/端口 → 缺失 jar 时自动执行 `mvnw.cmd -DskipTests package`（默认在线；加 `-Offline` 才使用 `-o` 离线模式）→ `campus-web/node_modules` 缺失时自动 `npm.cmd install` → 复用或启动 RabbitMQ → catalog/order（`CAMPUS_MQ_ENABLED=true`）→ user/seckill/admin/legacy/gateway → Vite 前端 → 等待端口就绪。
 
-可选参数：`-SkipRabbit`、`-SkipFrontend`、`-GatewayPort 18080`、`-JavaHome "D:\jdk8"`。
+可选参数：`-SkipRabbit`、`-SkipFrontend`、`-GatewayPort 18080`、`-JavaHome "D:\jdk8"`、`-RabbitHome "D:\RabbitMQ"`、`-Offline`。
 
 启动后入口：
 
@@ -237,9 +272,9 @@ POST /voucher-order/seckill/{id}
 |---|---|
 | 统一门户（网关托管生产构建，三端） | `http://127.0.0.1:18080/portal/index.html`（网关为 8080 时用 8080） |
 | 开发前端（Vite HMR） | `http://127.0.0.1:5173/login` |
-| RabbitMQ 管理界面 | `http://127.0.0.1:15672`（guest/guest） |
+| RabbitMQ 管理界面 | `http://127.0.0.1:15672`（默认 guest/guest，或使用本机已有 RabbitMQ 的账号） |
 
-**演示账号**（种子数据）：
+**演示账号**（种子数据，Docker 与本地启动通用）：
 
 - 学生：`13800138002`
 - 商家 A（档口 1）：`13900000001`；商家 B（档口 2）：`13900000002`
@@ -258,9 +293,10 @@ mysql -u root -p --default-character-set=utf8mb4 < infra/mysql/init/25_campus_ca
 mysql -u root -p --default-character-set=utf8mb4 < infra/mysql/init/26_campus_catalog_seckill_deduction.sql
 mysql -u root -p --default-character-set=utf8mb4 < infra/mysql/init/30_campus_order.sql
 
-# 2) 构建并运行单测（离线）
-mvn -o test
-mvn -o -DskipTests package
+# 2) 构建并运行单测（首次联网下载依赖；依赖已缓存后可加 -o 离线运行）
+mvn test
+mvn -DskipTests package
+# 未安装 Maven 时可用仓库自带 Wrapper：.\mvnw.cmd test（Windows）或 ./mvnw test（macOS/Linux）
 
 # 3) 启动服务（默认仅监听 127.0.0.1；JDK 8 无需 --add-opens）
 java -jar campus-user-service/target/campus-user-service-0.0.1-SNAPSHOT.jar
@@ -313,33 +349,31 @@ python scripts/verify_d1.py --gateway http://127.0.0.1:18080 --legacy http://127
 # 经网关压测（先登录取学生 token）
 python benchmark/bench.py --base http://127.0.0.1:18080 --concurrency 10 --requests 100 --token <学生token>
 
-# Playwright 浏览器 E2E 冒烟（默认访问网关 18080，可用 E2E_BASE_URL 覆盖）
+# Playwright 浏览器 E2E 冒烟（默认访问网关 18080，可用 E2E_BASE_URL 覆盖，如 http://127.0.0.1:8080）
 cd campus-web
 npm.cmd run e2e
 ```
 
-> 说明：D3 验收订单会保留在 `campus_order.tb_order`（`remark` 以 `verify_d3` 开头）作为审计记录；D4 临时秒杀券 `9001/9002/9003/9004/9006/9008` 及测试数据在脚本 finally 中清理；E2E 会保留 `remark` 以 `e2e-smoke-` 开头的测试订单。
+> 说明：上述脚本默认网关是 `18080`（作者本机 8080 被占用）；如果你用方式 A 的默认 8080，请把 `--gateway` 和 `E2E_BASE_URL` 改为 `8080`。验收脚本除 Python 标准库外，D4/D5 的部分检查还会调用本机 `mysql` CLI；D3 验收订单会保留在 `campus_order.tb_order`（`remark` 以 `verify_d3` 开头）作为审计记录；D4 临时秒杀券 `9001/9002/9003/9004/9006/9008` 及测试数据在脚本 finally 中清理；E2E 会保留 `remark` 以 `e2e-smoke-` 开头的测试订单。
 
-### Docker Compose 部署
+### Docker Compose 细节
 
 ```powershell
-# 先确保已执行 mvn.cmd -o -DskipTests package 生成各服务 jar
 cd infra
 
 # 仅中间件（MySQL 13306 / Redis 16379 / RabbitMQ 5672+15672）
 docker compose up -d
 
 # 全套应用 profile（7 个应用 + 3 个中间件；默认 JRE8 基镜像）
-$env:GATEWAY_PORT = '18080'
 docker compose --profile app up -d --build
 
-# 停止（不要加 -v，避免删除数据卷）
-docker compose --profile app down
+# 只重新构建应用镜像（仓库根目录先打包 jar）
+docker compose --profile app build
 ```
 
-- 本机实测使用 `APP_BASE_IMAGE=eclipse-temurin:17-jre`（本机已有镜像；默认 `eclipse-temurin:8-jre` 因 Docker Hub 拉取超时未实际验证）。
-- compose 中间件映射为 `13306/16379/5672/15672`，与本机 MySQL/Redis 不冲突；RabbitMQ `5672` 会与本机便携版冲突，启动 Docker 栈前先停本地 RabbitMQ。
-- 实测记录：`docs/evidence/p1_docker_app_profile_report.txt`、`docs/evidence/p1_docker_e2e_report.txt`。
+- 默认基镜像为 `eclipse-temurin:8-jre`（已实测通过，见 `docs/evidence/p1_docker_jre8_report.txt`）；如需在离线机器上使用已有其他 JRE 镜像，可在构建前设置 `APP_BASE_IMAGE`（例如 `$env:APP_BASE_IMAGE = 'eclipse-temurin:17-jre'`）。
+- compose 中间件映射为 `13306/16379/5672/15672`，与本机 MySQL/Redis 不冲突；RabbitMQ `5672` 会与本机 RabbitMQ 冲突，启动 Docker 栈前先停本地 RabbitMQ。
+- 实测记录：`docs/evidence/p1_docker_app_profile_report.txt`、`docs/evidence/p1_docker_e2e_report.txt`、`docs/evidence/p1_docker_jre8_report.txt`（默认 JRE8 基镜像复测：10 容器启动、网关开放端口/深链、E2E 2/2 通过）。
 
 ### 常用环境变量
 
@@ -359,6 +393,7 @@ docker compose --profile app down
 ```text
 campus-bite/
 ├─ pom.xml                     父 POM：Spring Boot 2.3.12 / Spring Cloud Hoxton.SR12 / Java 8
+├─ mvnw / mvnw.cmd / .mvn/     Maven Wrapper（Maven 3.9.9，无需系统预装 Maven）
 ├─ campus-common/              Result、UserHolder、TenantContext、鉴权/角色/内部 token 拦截器、RequestIdFilter、全局异常
 ├─ campus-gateway/             统一入口、全局过滤器链、路由、静态 portal 与 EdgeWebFilter
 ├─ campus-user-service/        账号/登录/签到/绑定商家/用户统计（campus_user）
@@ -401,7 +436,6 @@ campus-bite/
 - 秒杀极端窗口（Redis 已扣但 DLQ 仍失败、补偿 Lua 失败、DB 库存为 0 进 DLQ 后 Redis/DB 漂移）不做强一致宣称，需要告警/人工核对；
 - 未实现 `tb_order_outbox` 本地消息表；D3 对账未做“catalog 有 RESERVED 但订单不存在”的孤儿扫描；跨服务宕机注入由 Mock 单测覆盖，在线脚本未做真实停服注入；
 - admin overview 缓存为单实例进程内缓存，多实例不共享；
-- Docker 默认 `eclipse-temurin:8-jre` 镜像未在本机验证，实测使用本地 JRE17 基镜像；
 - dev 验证码回显默认开启，生产必须关闭；E2E 为冒烟级而非全量回归。
 
 ---

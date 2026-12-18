@@ -6,18 +6,24 @@
   - 所有服务在后台启动，日志写入 <repo>/logs/<service>.log 与 .err.log，PID 记录在 logs/pids.json。
   - 若环境变量 DB_PASSWORD 未设置，会以安全方式提示输入一次（仅当前进程内存使用，不写文件）。
   - 端口冲突检测：8080 被占用时网关自动改用 18080；其它端口冲突会中止并提示先运行 stop-dev。
-  - jar 不存在时自动执行 mvn.cmd -o -DskipTests package；campus-web/node_modules 不存在时自动 npm.cmd install。
-  - 可选参数：-SkipRabbit、-SkipFrontend、-GatewayPort <端口>（强制指定网关端口）。
+  - jar 不存在时自动用 Maven Wrapper（mvnw.cmd，缺失时回退系统 mvn.cmd）执行 package；
+    默认在线下载依赖；依赖已缓存时可加 -Offline 走离线构建（-o）。
+  - RabbitMQ：优先复用已监听 5672 的实例；否则读取 -RabbitHome / CAMPUS_RABBIT_HOME 指定的便携版目录
+    （本机存在 F:\develop\RabbitMQ 时兼容回退），找不到则给出明确提示。
+  - 可选参数：-SkipRabbit、-SkipFrontend、-GatewayPort <端口>、-JavaHome <路径>、
+    -RabbitHome <便携版RabbitMQ目录>、-Offline。
 .EXAMPLE
   .\start-dev.bat
-  powershell -ExecutionPolicy Bypass -File .\scripts\start-dev.ps1
-  powershell -ExecutionPolicy Bypass -File .\scripts\start-dev.ps1 -SkipFrontend
+  .\start-dev.bat -SkipFrontend
+  .\scripts\start-dev.ps1 -JavaHome "D:\jdk8" -RabbitHome "D:\RabbitMQ" -Offline
 #>
 param(
   [switch]$SkipRabbit,
   [switch]$SkipFrontend,
   [int]$GatewayPort = 0,
-  [string]$JavaHome = ''
+  [string]$JavaHome = '',
+  [string]$RabbitHome = '',
+  [switch]$Offline
 )
 
 $ErrorActionPreference = 'Stop'
@@ -26,7 +32,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $logsDir = Join-Path $root 'logs'
 $pidsFile = Join-Path $logsDir 'pids.json'
 $webDir = Join-Path $root 'campus-web'
-$rabbitHome = 'F:\develop\RabbitMQ'
+$rabbitHome = ''
 $records = New-Object System.Collections.ArrayList
 
 function Write-Step([string]$msg) { Write-Host "`n==> $msg" -ForegroundColor Cyan }
@@ -93,13 +99,14 @@ function Start-ServiceProcess {
 # ---------------- 1. 基础检查 ----------------
 Write-Step '检查 JDK 8 与数据库/Redis'
 
-# 本项目基于 Spring Boot 2.3 / Java 8 编译，优先使用本机 JDK 8；
-# 可用 -JavaHome 指定，找不到 JDK 8 时再回退到环境变量 JAVA_HOME。
+# 本项目基于 Spring Boot 2.3 / Java 8 编译，优先使用 JDK 8；
+# 查找顺序：-JavaHome → CAMPUS_JAVA_HOME → JAVA_HOME → 常见默认路径。
 $defaultJdk8 = 'C:\Program Files\Java\jdk1.8.0_181'
 $candidateHomes = @()
 if (-not [string]::IsNullOrWhiteSpace($JavaHome)) { $candidateHomes += $JavaHome }
-$candidateHomes += $defaultJdk8
+if (-not [string]::IsNullOrWhiteSpace($env:CAMPUS_JAVA_HOME)) { $candidateHomes += $env:CAMPUS_JAVA_HOME }
 if (-not [string]::IsNullOrWhiteSpace($env:JAVA_HOME)) { $candidateHomes += $env:JAVA_HOME }
+$candidateHomes += $defaultJdk8
 $javaHome = ''
 foreach ($h in $candidateHomes) {
   if ((Test-Path (Join-Path $h 'bin\java.exe')) -and (Test-Path (Join-Path $h 'jre\lib\rt.jar'))) {
@@ -114,7 +121,7 @@ if ([string]::IsNullOrWhiteSpace($javaHome)) {
 }
 $javaExe = if ($javaHome) { Join-Path $javaHome 'bin\java.exe' } else { '' }
 if (-not $javaHome -or -not (Test-Path $javaExe)) {
-  Write-Err2 '未找到可用的 JDK 8：请安装 JDK 8（默认 C:\Program Files\Java\jdk1.8.0_181）或设置 $env:JAVA_HOME / 传入 -JavaHome。'
+  Write-Err2 '未找到可用的 JDK 8：请安装 JDK 8，或设置 CAMPUS_JAVA_HOME / JAVA_HOME，或传入 -JavaHome。'
   exit 1
 }
 if (-not (Test-Path (Join-Path $javaHome 'jre\lib\rt.jar'))) {
@@ -149,6 +156,22 @@ if (-not (Test-TcpQuick -Port 6379)) {
 }
 Write-Ok 'MySQL(3306) 与 Redis(6379) 均在运行'
 
+# RabbitMQ 便携目录解析：-RabbitHome → CAMPUS_RABBIT_HOME → 本机兼容路径（仅当目录存在）
+$rabbitCandidates = @()
+if (-not [string]::IsNullOrWhiteSpace($RabbitHome)) { $rabbitCandidates += $RabbitHome }
+if (-not [string]::IsNullOrWhiteSpace($env:CAMPUS_RABBIT_HOME)) { $rabbitCandidates += $env:CAMPUS_RABBIT_HOME }
+if ($rabbitCandidates.Count -eq 0) { $rabbitCandidates += 'F:\develop\RabbitMQ' }
+foreach ($h in $rabbitCandidates) {
+  if (-not [string]::IsNullOrWhiteSpace($h) -and (Test-Path (Join-Path $h 'start-rabbitmq.bat'))) {
+    $rabbitHome = $h
+    break
+  }
+}
+$reuseExistingRabbit = $false
+if (-not $SkipRabbit -and (Test-PortInUse 5672)) {
+  $reuseExistingRabbit = $true
+}
+
 Write-Step '检查端口占用'
 $conflictPorts = @()
 $servicePorts = @(8081, 8082, 8083, 8084, 8085, 8090)
@@ -158,9 +181,8 @@ foreach ($port in $servicePorts) {
     $conflictPorts += "端口 $port 已被 PID $owner 占用"
   }
 }
-if (-not $SkipRabbit -and (Test-PortInUse 5672)) {
-  $owner = Get-PortOwner 5672
-  $conflictPorts += "RabbitMQ 端口 5672 已被 PID $owner 占用"
+if ($reuseExistingRabbit) {
+  Write-Ok '检测到 RabbitMQ 端口 5672 已被监听，将复用已有实例（stop-dev 不会停止它）'
 }
 if (-not $SkipFrontend -and (Test-PortInUse 5173)) {
   $owner = Get-PortOwner 5173
@@ -201,15 +223,27 @@ foreach ($rel in $requiredJars) {
   if (-not (Test-Path (Join-Path $root $rel))) { $missingJars += $rel }
 }
 if ($missingJars.Count -gt 0) {
-  Write-Warn2 '检测到缺失 jar，自动执行 mvn.cmd -o -DskipTests package ...'
-  $mvnCmd = Get-Command mvn.cmd -ErrorAction SilentlyContinue
-  if (-not $mvnCmd) {
-    Write-Err2 '未找到 mvn.cmd，请先将 Maven 加入 PATH 后重试。'
+  $wrapperCmd = Join-Path $root 'mvnw.cmd'
+  $mvnExec = ''
+  if (Test-Path $wrapperCmd) {
+    $mvnExec = $wrapperCmd
+  } else {
+    $mvnCmd = Get-Command mvn.cmd -ErrorAction SilentlyContinue
+    if ($mvnCmd) { $mvnExec = $mvnCmd.Source }
+  }
+  if ([string]::IsNullOrWhiteSpace($mvnExec)) {
+    Write-Err2 '未找到 mvnw.cmd 或系统 mvn.cmd，请安装 Maven 并加入 PATH 后重试。'
     exit 1
   }
+  $offlineFlag = if ($Offline) { '-o ' } else { '' }
+  Write-Warn2 "检测到缺失 jar，自动执行 $(Split-Path -Leaf $mvnExec) ${offlineFlag}-DskipTests package ..."
+  $mvnArgs = @()
+  if ($Offline) { $mvnArgs += '-o' }
+  $mvnArgs += '-DskipTests'
+  $mvnArgs += 'package'
   Push-Location $root
   try {
-    & $mvnCmd.Source -o '-DskipTests' package
+    & $mvnExec @mvnArgs
     if ($LASTEXITCODE -ne 0) { throw 'Maven 打包失败' }
   } finally {
     Pop-Location
@@ -224,13 +258,30 @@ if (-not (Test-Path $logsDir)) { New-Item -ItemType Directory -Path $logsDir | O
 if (Test-Path $pidsFile) { Remove-Item $pidsFile -Force }
 
 # ---------------- 3. 启动 RabbitMQ ----------------
-if (-not $SkipRabbit) {
+if ($SkipRabbit) {
+  Write-Warn2 '已跳过 RabbitMQ（-SkipRabbit），catalog/order 的 MQ 监听与秒杀投递将不可用'
+} elseif ($reuseExistingRabbit) {
+  $owner = Get-PortOwner 5672
+  Write-Ok "复用已监听的 RabbitMQ（5672，PID=$owner）；管理界面 http://127.0.0.1:15672"
+} else {
   Write-Step '启动 RabbitMQ（便携版）'
-  $erlangHome = Join-Path $rabbitHome 'erl-26.2.5.2'
-  $epmd = Join-Path $erlangHome 'erts-14.2.5.2\bin\epmd.exe'
+  if ([string]::IsNullOrWhiteSpace($rabbitHome)) {
+    Write-Err2 '未找到可用 RabbitMQ：请先启动本机 RabbitMQ 服务（监听 5672），或用 -RabbitHome / CAMPUS_RABBIT_HOME 指定便携版目录（需包含 start-rabbitmq.bat），或改用 README 中的 Docker Compose 路线；临时跳过可加 -SkipRabbit。'
+    exit 1
+  }
   $rabbitBat = Join-Path $rabbitHome 'start-rabbitmq.bat'
-  if (-not (Test-Path $rabbitBat) -or -not (Test-Path $epmd)) {
-    Write-Err2 "未找到便携版 RabbitMQ：$rabbitHome"
+  $erlangDir = Get-ChildItem -Path $rabbitHome -Directory -Filter 'erl-*' -ErrorAction SilentlyContinue | Select-Object -First 1
+  $erlangHome = if ($erlangDir) { $erlangDir.FullName } else { '' }
+  $epmd = ''
+  if (-not [string]::IsNullOrWhiteSpace($erlangHome)) {
+    $ertsDir = Get-ChildItem -Path $erlangHome -Directory -Filter 'erts-*' -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($ertsDir) {
+      $epmdPath = Join-Path $ertsDir.FullName 'bin\epmd.exe'
+      if (Test-Path $epmdPath) { $epmd = $epmdPath }
+    }
+  }
+  if (-not (Test-Path $rabbitBat) -or [string]::IsNullOrWhiteSpace($erlangHome) -or [string]::IsNullOrWhiteSpace($epmd)) {
+    Write-Err2 "RabbitMQ 便携版目录不完整：$rabbitHome（需要 start-rabbitmq.bat、erl-*/ 与 erts-*/bin/epmd.exe）"
     exit 1
   }
   $env:ERLANG_HOME = $erlangHome
@@ -257,8 +308,6 @@ if (-not $SkipRabbit) {
   if (-not $brokerPid) { $brokerPid = [int]$rabbitProc.Id }
   [void]$records.Add([pscustomobject]@{ name = 'rabbitmq'; pid = [int]$brokerPid; port = 5672; log = $rabbitOut; errLog = $rabbitErr })
   Write-Ok 'RabbitMQ 已监听 5672（管理界面 http://127.0.0.1:15672 ，默认 guest/guest）'
-} else {
-  Write-Warn2 '已跳过 RabbitMQ（-SkipRabbit），catalog/order 的 MQ 监听与秒杀投递将不可用'
 }
 
 # ---------------- 4. 启动后端服务 ----------------
