@@ -30,7 +30,12 @@ public class RoleAuthInterceptor implements HandlerInterceptor {
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws IOException {
-        String path = request.getRequestURI();
+        // 统一规范化原始 URI：含矩阵参数/编码分隔符/点段等无法安全归类的路径直接 400，
+        // 与网关使用同一套规则，杜绝“网关按原始路径预检、Spring 按去分号路径路由”的错位。
+        String path = RequestPaths.normalize(request.getRequestURI());
+        if (path == null) {
+            return reject(response, 400, "非法请求路径");
+        }
         boolean merchantPath = matchesPrefix(path, "/merchant");
         boolean adminPath = matchesPrefix(path, "/admin");
         boolean studentOnlyPath = matchesPrefix(path, "/campus/orders")

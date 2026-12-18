@@ -24,8 +24,8 @@ import static org.mockito.Mockito.*;
 
 /**
  * D4 秒杀核心逻辑单测（不启动 Spring / Redis，Mock 全部依赖）：
- * 成功扣减并投递消息、库存不足、重复下单、发送失败补偿、懒预热重试、时间窗/不存在校验、
- * 以及 S5 Lua 脚本不含 XADD 的源码断言。
+ * 成功扣减并投递消息、库存不足、重复下单、明确失败补偿、投递结果未知转待对账、懒预热重试、
+ * 时间窗/不存在校验，以及 S5 Lua 脚本不含 XADD 的源码断言。
  */
 class SeckillServiceTest {
 
@@ -74,7 +74,7 @@ class SeckillServiceTest {
         when(metaService.getMeta(9001L)).thenReturn(activeMeta(9001L));
         when(idWorker.nextId("order")).thenReturn(555001L);
         when(rt.execute(any(RedisScript.class), anyList(), any(), any())).thenReturn(0L);
-        when(publisher.publish(any(SeckillOrderMessage.class))).thenReturn(true);
+        when(publisher.publish(any(SeckillOrderMessage.class))).thenReturn(DeliveryOutcome.DELIVERED);
 
         Result<Long> result = service.seckill(9001L, 1010L);
 
@@ -122,7 +122,7 @@ class SeckillServiceTest {
         when(metaService.getMeta(9001L)).thenReturn(activeMeta(9001L));
         when(idWorker.nextId("order")).thenReturn(555004L);
         when(rt.execute(any(RedisScript.class), anyList(), any(), any())).thenReturn(0L, 1L);
-        when(publisher.publish(any(SeckillOrderMessage.class))).thenReturn(false);
+        when(publisher.publish(any(SeckillOrderMessage.class))).thenReturn(DeliveryOutcome.FAILED);
 
         Result<Long> result = service.seckill(9001L, 1010L);
 
@@ -143,13 +143,37 @@ class SeckillServiceTest {
         when(idWorker.nextId("order")).thenReturn(555005L);
         when(rt.execute(any(RedisScript.class), anyList(), any(), any())).thenReturn(-1L, 0L);
         when(valueOps.setIfAbsent("seckill:stock:9001", "10")).thenReturn(true);
-        when(publisher.publish(any(SeckillOrderMessage.class))).thenReturn(true);
+        when(publisher.publish(any(SeckillOrderMessage.class))).thenReturn(DeliveryOutcome.DELIVERED);
 
         Result<Long> result = service.seckill(9001L, 1010L);
 
         assertTrue(result.getSuccess());
         verify(valueOps).setIfAbsent("seckill:stock:9001", "10");
         verify(rt, times(2)).execute(any(RedisScript.class), anyList(), any(), any());
+    }
+
+    @Test
+    void seckillUnknownOutcomeKeepsReservationAndRecordsPendingInsteadOfCompensating() {
+        when(metaService.getMeta(9001L)).thenReturn(activeMeta(9001L));
+        when(idWorker.nextId("order")).thenReturn(555006L);
+        when(rt.execute(any(RedisScript.class), anyList(), any(), any())).thenReturn(0L);
+        when(publisher.publish(any(SeckillOrderMessage.class))).thenReturn(DeliveryOutcome.UNKNOWN);
+
+        Result<Long> result = service.seckill(9001L, 1010L);
+
+        // 超时等“未知”结果：视为已受理并返回 orderId，不能立即回补 Redis（消息可能已入队）
+        assertTrue(result.getSuccess());
+        assertEquals(555006L, result.getData());
+        // 只执行了预扣脚本，没有执行补偿脚本
+        verify(rt, times(1)).execute(any(RedisScript.class), anyList(), any(), any());
+        // 登记待对账记录：seckill:pending:{orderId} = voucherId:userId:createdAtMillis，TTL 1800s
+        ArgumentCaptor<String> valueCaptor = ArgumentCaptor.forClass(String.class);
+        verify(valueOps).set(eq("seckill:pending:555006"), valueCaptor.capture(), eq(1800L), eq(java.util.concurrent.TimeUnit.SECONDS));
+        String[] parts = valueCaptor.getValue().split(":");
+        assertEquals(3, parts.length);
+        assertEquals("9001", parts[0]);
+        assertEquals("1010", parts[1]);
+        assertTrue(Long.parseLong(parts[2]) > 0);
     }
 
     @Test

@@ -37,11 +37,20 @@ campus:
   catalog:
     # 秒杀活动元数据（catalog-service 内部接口地址）
     uri: ${CATALOG_SERVICE_URI:http://127.0.0.1:8082}
+  order:
+    # 订单状态查询（order-service 内部接口地址，供投递结果未知的待对账任务使用）
+    uri: ${ORDER_SERVICE_URI:http://127.0.0.1:8083}
   seckill:
     # 活动元数据短缓存 TTL（秒）；改时间窗/标题最多延迟这么久生效
     meta-cache-seconds: ${CAMPUS_SECKILL_META_CACHE_SECONDS:45}
     # 等待 RabbitMQ Publisher Confirm/Return 的最长时间（毫秒）
     confirm-timeout-ms: ${CAMPUS_SECKILL_CONFIRM_TIMEOUT_MS:3000}
+    # Confirm 超时等“投递结果未知”时待对账记录 seckill:pending:{orderId} 的 TTL（秒），默认 30 分钟
+    pending-ttl-seconds: ${CAMPUS_SECKILL_PENDING_TTL_SECONDS:1800}
+    # 待对账记录登记后至少等待多久才允许回补（秒），给 MQ 消费落库留出宽限期
+    pending-grace-seconds: ${CAMPUS_SECKILL_PENDING_GRACE_SECONDS:60}
+    # 待对账任务扫描间隔（毫秒）
+    reconcile-scan-ms: ${CAMPUS_SECKILL_RECONCILE_SCAN_MS:5000}
     # 补偿幂等标记 seckill:compensated:{orderId} 的 TTL（秒），默认 7 天
     compensate-marker-ttl-seconds: ${CAMPUS_SECKILL_COMPENSATE_MARKER_TTL_SECONDS:604800}
     # 验收用故障注入测试端点开关（仅 /internal/** + X-Internal-Token 可访问；生产关闭）

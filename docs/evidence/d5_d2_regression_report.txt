@@ -1,5 +1,5 @@
 Phase D2 verification report
-time: 2026-12-18 14:33:10
+time: 2026-12-18 22:08:19
 gateway: http://127.0.0.1:18080
 user:    http://127.0.0.1:8081
 catalog: http://127.0.0.1:8082
@@ -22,8 +22,8 @@ summary: PASS=38 FAIL=0 SKIP=3 TOTAL=41
 [PASS] T3 商家 A PUT/DELETE /merchant/dishes/4(商家B) 失败且 DB 未变化 :: put_success=False del_success=False unchanged=True
 [PASS] T5 学生 token 调 /merchant/dishes -> 403 :: status=403
 [PASS] T6 商家 token 调 /admin/dishes、/admin/merchants/bind -> 403 :: dishes=403 bind=403
-[PASS] T4 商家 A POST /merchant/dishes 带 shopId=2 被强制覆盖为 shop_id=1 :: id=93 shopId=1
-[PASS] C1-cache-fill 首次 GET /campus/dish/{id} miss 回源并回填 cache:dish:{id}（有 TTL） :: status=200 price=111 cache_exists=True ttl=1993
+[PASS] T4 商家 A POST /merchant/dishes 带 shopId=2 被强制覆盖为 shop_id=1 :: id=104 shopId=1
+[PASS] C1-cache-fill 首次 GET /campus/dish/{id} miss 回源并回填 cache:dish:{id}（有 TTL） :: status=200 price=111 cache_exists=True ttl=2047
 [PASS] C1-cache-hit 再次 GET /campus/dish/{id} 命中缓存，allergens/mealPeriod 转为数组 :: status=200 price=111 allergens=['花生', '芝麻'] mealPeriod=['lunch', 'dinner']
 [PASS] C1-cache-evict 商家 PUT 改价 111->222 后缓存失效：立即读到新价且无旧值残留（延迟双删） :: put_status=200 immediate_price=222 cache_after_delay=absent later_price=222
 [PASS] C1-off-shelf 商家下架菜品后学生 GET /campus/dish/{id} 返回不存在或已下架 :: status=200 body={"success":false,"errorMsg":"菜品不存在或已下架","data":null,"total":null}

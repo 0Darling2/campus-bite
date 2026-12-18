@@ -29,7 +29,7 @@
 4. **租户隔离 fail-closed**：MyBatis-Plus 租户插件在无租户上下文时拒绝访问租户表；网关清洗并注入身份头，下游校验网关密钥与内部 token，商家只能看到自己档口数据。
 5. **缓存一致性**：菜品详情逻辑过期缓存、空值防穿透、商家修改后的延迟双删；管理端看板短 TTL 缓存 + `refresh` 强制回源。
 6. **BFF 部分降级**：admin-service 并行聚合三域统计，单域超时/异常时返回 `degraded=true` 与 `unavailable`，不伪造 0、不缓存降级结果。
-7. **三端闭环 + 自动化验证**：Vue 3 学生 H5 / 商家 / 管理员前端；109 个单元测试、D1–D5 网关验收 128 项 PASS、Playwright 浏览器 E2E、Docker Compose 10 容器实测。
+7. **三端闭环 + 自动化验证**：Vue 3 学生 H5 / 商家 / 管理员前端；133 个单元测试、D1–D5 网关验收 128 项 PASS、Playwright 浏览器 E2E、Docker Compose 10 容器实测。
 
 ---
 
@@ -105,7 +105,8 @@ flowchart TB
 
 - 全局过滤器顺序：`RequestId` → CORS → Token 鉴权（Redis `login:token:*`）→ 角色预检 → 身份头清洗/注入 → 限流 → 路由；支持角色 `0 学生 / 1 商家 / 2 管理员`。
 - 限流基于 Redis + Lua 滑动窗口（ZSET）：验证码 `5 次/60s/(IP+手机号)`、登录 `10 次/60s/IP`、秒杀 `5 次/1s/用户`、下单 `20 次/60s/用户`；超限返回 429 + `Retry-After`。
-- 统一 `Result` 响应包络与异常处理；dev 环境 `/user/code` 可回显验证码（`CAMPUS_DEV_RETURN_CODE=true`），**生产必须关闭**。
+- 统一 `Result` 响应包络与异常处理；dev 环境 `/user/code` 可回显验证码（`CAMPUS_DEV_RETURN_CODE=true`，方便演示时前端自动回填），**生产必须关闭**；登录成功时用 Lua 原子 compare-and-delete 删除 `login:code:{phone}`，同一验证码不能复用（需重新获取）。
+- 路径规范化：网关三个入口过滤器与 `RoleAuthInterceptor` 统一调用 `RequestPaths.normalize`，拒绝含 `;`（矩阵参数 `/merchant;x/...`）、`.`/`..`、反斜杠、控制字符或编码分隔符的路径并返回 400，防止“网关按原始 URI 判角色、Spring 去矩阵参数后路由到商家接口”的越权；商家菜品管理控制器额外标注 `@RequireRole(1)` 作为纵深防御。
 - `/portal/**` 由网关托管 Vue 3 生产构建；`EdgeWebFilter` 将无扩展名的 history 深链内部转发到 `/portal/index.html`，`/`、`/portal/` 302 到 `/portal/index.html`。
 
 ### 2. 用户与目录服务（D2）
@@ -142,7 +143,10 @@ POST /voucher-order/seckill/{id}
   → RedisIdWorker 生成 orderId
   → seckill.lua 原子预检（一人一单 + 库存扣减）
   → 发送 campus.order / seckill.order.create
-      （Publisher Confirm + mandatory Return，超时 3s；失败执行 seckill_compensate.lua 回滚）
+      （Publisher Confirm + mandatory Return，超时 3s：
+        明确失败 nack/Return/发送异常 → seckill_compensate.lua 回滚 Redis，返回“系统繁忙”；
+        Confirm 超时/等待中断 → 结果未知，保留预扣并写 seckill:pending:{orderId}，返回 orderId，
+        由 SeckillPendingReconciler 宽限 60s 后向 order-service 查单：已落库则清记录，确认不存在才回补）
   → order-service 消费：手工 ACK，幂等落 tb_order(channel=2) + 明细
   → 发布 catalog.seckill.deduct
   → catalog-service 消费：主键幂等表 tb_seckill_deduction + 条件 UPDATE 扣 DB 库存
@@ -152,7 +156,8 @@ POST /voucher-order/seckill/{id}
 - 消费失败进入 `order.seckill.create.dlq` / `catalog.seckill.deduct.dlq` 重试；手工 ACK 避免消息丢失；重复投递同一 orderId 仅落一单、扣一次库存。
 - 旧单体 `VoucherOrderController`、`SeckillVoucherListener` 已删除，`tb_voucher_order` 停写；“我的订单”统一读 `tb_order`；legacy 旧秒杀入口返回 404。
 - 内部故障注入端点默认关闭（`CAMPUS_SECKILL_TEST_ENDPOINT_ENABLED=true` 仅验收时开启），需 `X-Internal-Token` 直连，经网关 404。
-- **边界**：秒杀单取消不在当前 MVP；极端窗口（补偿 Lua 自身失败、DLQ 再次失败、DB 库存为 0 进入 DLQ 后的 Redis/DB 漂移）不宣称强一致，需要告警/人工核对。
+- **可靠投递判定**：`DeliveryOutcome` 区分 `DELIVERED / FAILED / UNKNOWN`；只有确认失败才立即回补 Redis，Confirm 超时等未知结果不立即回滚，而是走待对账（`SeckillPendingReconciler` + `OrderStatusClient` 调 `/internal/order/{orderId}/exists`），避免“消息已入队 + Redis 已回补”导致消息随后落单造成超卖/重复抢。
+- **边界**：秒杀单取消不在当前 MVP；极端窗口（补偿 Lua 自身失败、待对账补偿失败、DLQ 再次失败、DB 库存为 0 进入 DLQ 后的 Redis/DB 漂移）不宣称强一致，需要告警/人工核对。
 - 验收：`scripts/verify_d4.py` 共 **19 PASS / 0 FAIL / 0 SKIP**。
 
 ### 5. 管理端 BFF 与全链观测（D5）
@@ -193,7 +198,7 @@ POST /voucher-order/seckill/{id}
 
 | 项目 | 结果 | 证据 |
 |---|---|---|
-| 全量单测 `mvn -o test` | **109 用例，0 失败，3 跳过**（common 13 / gateway 11 / user 8 / catalog 24 / order 20 / seckill 9 / admin 4 / legacy 20，其中 legacy 3 个旧手动脚本 `@Disabled`） | `docs/evidence/d5_mvn_test.log` |
+| 全量单测 `mvn test`（JDK8） | **133 用例，0 失败，3 跳过**（common 24 / gateway 11 / user 9 / catalog 24 / order 20 / seckill 21 / admin 4 / legacy 20，其中 legacy 3 个旧手动脚本 `@Disabled`） | `docs/evidence/d5_mvn_test.log` |
 | D1 网关/鉴权/限流/安全回归 | **36 PASS / 0 FAIL / 2 SKIP** | `docs/evidence/d5_d1_regression_report.txt` |
 | D2 用户/目录/租户/缓存回归 | **38 PASS / 0 FAIL / 3 SKIP** | `docs/evidence/d5_d2_regression_report.txt` |
 | D3 订单 + RabbitMQ 延迟队列回归（`--mq`） | **27 PASS / 0 FAIL / 2 SKIP** | `docs/evidence/d5_d3_regression_report.txt` |
@@ -382,7 +387,7 @@ docker compose --profile app build
 | 网关 | `GATEWAY_PORT`（默认 8080）、`*_SERVICE_URI`、`LEGACY_URI`、`CAMPUS_GATEWAY_TOKEN`、`CAMPUS_DEV_RETURN_CODE`（dev 默认 true，生产设 false） |
 | 公共/数据源 | `DB_HOST`、`DB_PORT`、`DB_PASSWORD`、`REDIS_HOST`、`REDIS_PORT`、`RABBITMQ_HOST/PORT/USER/PASSWORD`、`CAMPUS_INTERNAL_TOKEN` |
 | order | `CAMPUS_MQ_ENABLED`、`CAMPUS_ORDER_TIMEOUT_SECONDS`（默认 900）、`CAMPUS_ORDER_TIMEOUT_SCAN_MS`、`CAMPUS_ORDER_RECONCILE_SECONDS`、`CAMPUS_ORDER_DELAY_TTL_MS`（默认 900000）、`CAMPUS_ORDER_SCHEDULER_ENABLED` |
-| seckill | `CATALOG_SERVICE_URI`、`CAMPUS_SECKILL_META_CACHE_SECONDS`（默认 45）、`CAMPUS_SECKILL_CONFIRM_TIMEOUT_MS`（默认 3000）、`CAMPUS_SECKILL_TEST_ENDPOINT_ENABLED`（默认 false） |
+| seckill | `CATALOG_SERVICE_URI`、`ORDER_SERVICE_URI`（默认 `http://127.0.0.1:8083`，待对账查询订单是否存在）、`CAMPUS_SECKILL_META_CACHE_SECONDS`（默认 45）、`CAMPUS_SECKILL_CONFIRM_TIMEOUT_MS`（默认 3000）、`CAMPUS_SECKILL_PENDING_TTL_SECONDS`（默认 1800）、`CAMPUS_SECKILL_PENDING_GRACE_SECONDS`（默认 60）、`CAMPUS_SECKILL_RECONCILE_SCAN_MS`（默认 5000）、`CAMPUS_SECKILL_TEST_ENDPOINT_ENABLED`（默认 false） |
 | admin | `USER_SERVICE_URI`、`CATALOG_SERVICE_URI`、`ORDER_SERVICE_URI`、`CAMPUS_ADMIN_OVERVIEW_CACHE_SECONDS`（默认 10）、`CAMPUS_ADMIN_STATS_CONNECT_TIMEOUT_MS`（默认 400）、`CAMPUS_ADMIN_STATS_READ_TIMEOUT_MS`（默认 1200） |
 | Nacos | starter 已接入但默认关闭（`NACOS_ENABLED=false` 静态 URI 路由）；开启后可将路由 URI 改为 `lb://campus-xxx-service` |
 
@@ -433,7 +438,7 @@ campus-bite/
 ### 已知能力边界（面试时如实说明）
 
 - 秒杀单取消不在当前 MVP（取消/超时取消/拒单只作用于普通单 `channel=1`）；
-- 秒杀极端窗口（Redis 已扣但 DLQ 仍失败、补偿 Lua 失败、DB 库存为 0 进 DLQ 后 Redis/DB 漂移）不做强一致宣称，需要告警/人工核对；
+- 秒杀极端窗口（Redis 已扣但 DLQ 仍失败、补偿 Lua/待对账补偿失败、DB 库存为 0 进 DLQ 后 Redis/DB 漂移）不做强一致宣称，需要告警/人工核对；
 - 未实现 `tb_order_outbox` 本地消息表；D3 对账未做“catalog 有 RESERVED 但订单不存在”的孤儿扫描；跨服务宕机注入由 Mock 单测覆盖，在线脚本未做真实停服注入；
 - admin overview 缓存为单实例进程内缓存，多实例不共享；
 - dev 验证码回显默认开启，生产必须关闭；E2E 为冒烟级而非全量回归。
@@ -459,4 +464,4 @@ campus-bite/
 3. **订单 Saga + 对账**：预占/提交/释放、状态机、MQ 延迟队列超时取消、定时兜底、`status=0` 对账；普通下单与秒杀统一落 `tb_order`。
 4. **租户隔离 fail-closed**：MyBatis-Plus 租户插件 + 网关身份头清洗注入 + 下游网关密钥校验，三层防线。
 5. **BFF 聚合与降级**：并行聚合、超时控制、部分降级不伪造 0、不缓存降级结果、`refresh` 强制回源。
-6. **全链可观测与可复现验收**：RequestId 网关透传 + MDC + 响应头；109 单测、D1–D5 脚本、E2E、压测与 Docker 实测证据齐全，GitHub Actions 自动跑单测与前端构建。
+6. **全链可观测与可复现验收**：RequestId 网关透传 + MDC + 响应头；133 单测、D1–D5 脚本、E2E、压测与 Docker 实测证据齐全，GitHub Actions 自动跑单测与前端构建。

@@ -29,7 +29,9 @@ import java.util.concurrent.TimeUnit;
  *   <li>每发一条消息生成一个 {@link CorrelationData}，并用唯一 correlationId=orderId 登记到 pendingMap；</li>
  *   <li>ConfirmCallback（ack/nack）与 ReturnCallback（路由失败）都通过 CountDownLatch 唤醒发送线程；</li>
  *   <li>Return 会先于 Confirm 到达（mandatory 消息不可路由时），此时标记 returned 并立即唤醒；</li>
- *   <li>发送同步异常直接返回失败；等待超时也按失败处理（记 ERROR，由上层补偿）；</li>
+ *   <li>发送同步异常、broker nack、Return 属于“确定失败”，返回 FAILED，由上层立即补偿 Redis；</li>
+ *   <li>等待 Confirm 超时/等待线程被中断属于“结果未知”，返回 UNKNOWN：消息可能已进入队列，
+ *       上层不得立即回滚，而是登记待对账记录，由定时任务向 order-service 确认订单是否落库后再决定；</li>
  *   <li>真正补偿动作由 SeckillService.compensateSeckill 执行，本类只负责可靠投递判定。</li>
  * </ul>
  */
@@ -88,22 +90,24 @@ public class SeckillMessagePublisher {
     /**
      * 发布秒杀落单消息并等待投递结果。
      *
-     * @return true 表示 broker Confirm ack 且没有 Return；false 表示发送异常/nack/Return/超时/故障注入
+     * @return DELIVERED 表示 broker Confirm ack 且没有 Return；FAILED 表示发送前异常/故障注入或 broker 明确
+     *         nack/Return（消息确定未入队，可立即补偿）；UNKNOWN 表示等待 Confirm 超时/线程中断
+     *         （消息可能已入队，必须走待对账，禁止立即回滚预扣）
      */
-    public boolean publish(SeckillOrderMessage msg) {
+    public DeliveryOutcome publish(SeckillOrderMessage msg) {
         if (msg == null || msg.getOrderId() == null) {
-            return false;
+            return DeliveryOutcome.FAILED;
         }
         String correlationId = String.valueOf(msg.getOrderId());
         // 故障注入开关（S3）：模拟发送失败，不真正发到 broker
         if (faultSwitch != null && faultSwitch.isSendFailureEnabled()) {
             log.warn("故障注入打开：模拟秒杀消息发送失败 orderId={}（将触发 Redis 补偿）", msg.getOrderId());
-            return false;
+            return DeliveryOutcome.FAILED;
         }
         RabbitTemplate template = rabbitTemplateProvider.getIfAvailable();
         if (template == null) {
             log.error("RabbitTemplate 不可用，秒杀消息发送失败 orderId={}", msg.getOrderId());
-            return false;
+            return DeliveryOutcome.FAILED;
         }
 
         PendingConfirm pending = new PendingConfirm();
@@ -118,30 +122,34 @@ public class SeckillMessagePublisher {
                         return m;
                     }, correlationData);
         } catch (Exception e) {
-            // 连接失败/序列化失败等同步异常：立刻返回失败，由上层补偿 Redis
+            // 连接失败/序列化失败等同步异常：消息尚未发出，确定失败，由上层补偿 Redis
             pendingMap.remove(correlationId);
             log.error("发送秒杀落单消息异常 orderId={}: {}", msg.getOrderId(), e.toString());
-            return false;
+            return DeliveryOutcome.FAILED;
         }
 
         try {
             boolean completed = pending.latch.await(confirmTimeoutMs, TimeUnit.MILLISECONDS);
             if (!completed) {
-                log.error("等待秒杀消息 Confirm 超时 orderId={} timeoutMs={}", msg.getOrderId(), confirmTimeoutMs);
-                return false;
+                // 超时只说明“未及时收到确认”，不能断言消息未入队：可能连接抖动/网络延迟，
+                // 消息稍后仍会被 broker 接收并投递给消费者，所以按 UNKNOWN 交给上层对账处理。
+                log.error("等待秒杀消息 Confirm 超时，投递结果未知 orderId={} timeoutMs={}",
+                        msg.getOrderId(), confirmTimeoutMs);
+                return DeliveryOutcome.UNKNOWN;
             }
             boolean ok = Boolean.TRUE.equals(pending.acked) && !pending.returned;
             if (!ok) {
-                log.error("秒杀消息投递失败 orderId={} acked={} returned={} cause={}",
+                log.error("秒杀消息投递失败（nack/Return） orderId={} acked={} returned={} cause={}",
                         msg.getOrderId(), pending.acked, pending.returned, pending.cause);
-            } else {
-                log.info("秒杀消息已确认投递 orderId={}", msg.getOrderId());
+                return DeliveryOutcome.FAILED;
             }
-            return ok;
+            log.info("秒杀消息已确认投递 orderId={}", msg.getOrderId());
+            return DeliveryOutcome.DELIVERED;
         } catch (InterruptedException e) {
+            // 等待被中断同样无法判断消息是否已入队：恢复中断标记，按未知处理，不能立即回滚
             Thread.currentThread().interrupt();
-            log.error("等待秒杀消息 Confirm 被中断 orderId={}", msg.getOrderId());
-            return false;
+            log.error("等待秒杀消息 Confirm 被中断，投递结果未知 orderId={}", msg.getOrderId());
+            return DeliveryOutcome.UNKNOWN;
         } finally {
             pendingMap.remove(correlationId);
         }

@@ -2,6 +2,7 @@ package com.hmdp.seckill;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
  * 秒杀预检域服务启动类（Phase D4，默认端口 8084）。
@@ -11,6 +12,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * 订单落库由 order-service 消费消息完成，DB 库存扣减由 catalog-service 消费事件完成。
  */
 @SpringBootApplication(scanBasePackages = {"com.hmdp.seckill", "com.hmdp.common.web"})
+@EnableScheduling
 public class SeckillServiceApplication {
 
     public static void main(String[] args) {

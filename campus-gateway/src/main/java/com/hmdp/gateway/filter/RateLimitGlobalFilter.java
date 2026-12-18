@@ -1,6 +1,7 @@
 package com.hmdp.gateway.filter;
 
 import com.hmdp.common.auth.AuthHeaders;
+import com.hmdp.common.web.RequestPaths;
 import com.hmdp.gateway.config.RateLimitProperties;
 import com.hmdp.gateway.support.GatewayResponseWriter;
 import com.hmdp.gateway.support.RateLimitRule;
@@ -59,7 +60,10 @@ public class RateLimitGlobalFilter implements GlobalFilter, Ordered {
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         ServerHttpRequest request = exchange.getRequest();
-        String path = request.getURI().getPath();
+        String path = RequestPaths.normalize(request.getURI().getRawPath());
+        if (path == null) {
+            return GatewayResponseWriter.writeError(exchange, HttpStatus.BAD_REQUEST, "非法请求路径");
+        }
         String phone = request.getQueryParams().getFirst("phone");
         String userId = request.getHeaders().getFirst(AuthHeaders.USER_ID);
         String ip = clientIp(request);

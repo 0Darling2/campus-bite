@@ -13,6 +13,7 @@ import org.mockito.Mockito;
 import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
+import org.springframework.data.redis.core.script.RedisScript;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.Map;
@@ -77,7 +78,7 @@ class UserServiceImplTest {
 
     @Test
     void loginRejectsWrongCode() {
-        when(valueOps.get("login:code:13800138002")).thenReturn("111111");
+        when(redisTemplate.execute(any(RedisScript.class), anyList(), any())).thenReturn(0L);
         LoginFormDTO form = new LoginFormDTO();
         form.setPhone("13800138002");
         form.setCode("222222");
@@ -85,11 +86,39 @@ class UserServiceImplTest {
         assertFalse(result.getSuccess());
         assertEquals("验证码不一致，请重新输入", result.getErrorMsg());
         verifyNoInteractions(hashOps);
+        verifyNoInteractions(userMapper);
+    }
+
+    @Test
+    void loginConsumesCodeAtomicallyAndRejectsReuse() {
+        // 第一次校验匹配并删除成功返回 1，第二次同一验证码已被删除返回 0
+        when(redisTemplate.execute(any(RedisScript.class), anyList(), any())).thenReturn(1L, 0L);
+        User user = new User();
+        user.setId(1010L);
+        user.setPhone("13900000002");
+        user.setNickName("学生A");
+        user.setIcon("");
+        user.setRole(0);
+        when(userMapper.selectOne(any(Wrapper.class))).thenReturn(user);
+
+        LoginFormDTO form = new LoginFormDTO();
+        form.setPhone("13900000002");
+        form.setCode("123456");
+        assertTrue(userService.login(form).getSuccess());
+
+        Result<String> second = userService.login(form);
+        assertFalse(second.getSuccess());
+        assertEquals("验证码不一致，请重新输入", second.getErrorMsg());
+        // 校验脚本参数必须是验证码 key 与用户输入的验证码，不能是其它 key
+        verify(redisTemplate, times(2)).execute(any(RedisScript.class),
+                argThat(keys -> keys != null && keys.size() == 1
+                        && "login:code:13900000002".equals(keys.get(0))),
+                eq("123456"));
     }
 
     @Test
     void loginWritesTokenHashWithRoleAndShopId() {
-        when(valueOps.get("login:code:13900000001")).thenReturn("123456");
+        when(redisTemplate.execute(any(RedisScript.class), anyList(), any())).thenReturn(1L);
         User merchant = new User();
         merchant.setId(1012L);
         merchant.setPhone("13900000001");
@@ -118,7 +147,7 @@ class UserServiceImplTest {
 
     @Test
     void loginAutoRegistersStudentWhenPhoneNotExists() {
-        when(valueOps.get("login:code:13600000001")).thenReturn("654321");
+        when(redisTemplate.execute(any(RedisScript.class), anyList(), any())).thenReturn(1L);
         when(userMapper.selectOne(any(Wrapper.class))).thenReturn(null);
         when(userMapper.insert(any(User.class))).thenAnswer(invocation -> {
             User u = invocation.getArgument(0);

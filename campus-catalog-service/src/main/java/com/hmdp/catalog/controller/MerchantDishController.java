@@ -3,6 +3,7 @@ package com.hmdp.catalog.controller;
 import com.hmdp.catalog.entity.Dish;
 import com.hmdp.catalog.service.DishService;
 import com.hmdp.common.api.Result;
+import com.hmdp.common.auth.RequireRole;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 @RequestMapping("/merchant/dishes")
+@RequireRole(1)
 public class MerchantDishController {
 
     private final DishService dishService;

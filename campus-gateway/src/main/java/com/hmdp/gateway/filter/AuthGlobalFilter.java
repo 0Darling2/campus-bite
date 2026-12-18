@@ -1,6 +1,7 @@
 package com.hmdp.gateway.filter;
 
 import com.hmdp.common.auth.AuthHeaders;
+import com.hmdp.common.web.RequestPaths;
 import com.hmdp.gateway.support.AuthRules;
 import com.hmdp.gateway.support.GatewayResponseWriter;
 import com.hmdp.gateway.support.UserIdentity;
@@ -51,7 +52,10 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         ServerHttpRequest request = exchange.getRequest();
-        String path = request.getURI().getPath();
+        String path = RequestPaths.normalize(request.getURI().getRawPath());
+        if (path == null) {
+            return GatewayResponseWriter.writeError(exchange, HttpStatus.BAD_REQUEST, "非法请求路径");
+        }
         HttpMethod method = request.getMethod();
 
         // 内部接口绝不从网关暴露

@@ -1,5 +1,6 @@
 package com.hmdp.gateway.filter;
 
+import com.hmdp.common.web.RequestPaths;
 import com.hmdp.gateway.support.AuthRules;
 import com.hmdp.gateway.support.GatewayResponseWriter;
 import org.springframework.core.Ordered;
@@ -32,7 +33,12 @@ public class EdgeWebFilter implements WebFilter {
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {
         ServerHttpRequest request = exchange.getRequest();
-        String path = request.getURI().getPath();
+        // 最外层先做路径规范化：含矩阵参数/编码分隔符/点段的路径直接 400，
+        // 保证后续按路径的判定（内部接口拦截、角色预检、限流）看到同一个规范路径。
+        String path = RequestPaths.normalize(request.getURI().getRawPath());
+        if (path == null) {
+            return GatewayResponseWriter.writeError(exchange, HttpStatus.BAD_REQUEST, "非法请求路径");
+        }
         if (AuthRules.isInternalPath(path)) {
             return GatewayResponseWriter.writeError(exchange, HttpStatus.NOT_FOUND, "接口不存在");
         }

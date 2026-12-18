@@ -16,10 +16,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.connection.BitFieldSubCommands;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -49,6 +51,21 @@ public class UserServiceImpl implements UserService {
     private static final String LOGIN_CODE_KEY = "login:code:";
     private static final String LOGIN_USER_KEY = "login:token:";
     private static final String USER_SIGN_KEY = "sign:";
+
+    /**
+     * 验证码校验与删除的原子脚本：GET 与 DEL 分两步会被并发登录请求同时读到同一验证码，
+     * 导致一个验证码换出多个 token；用 Lua 在 Redis 单线程内完成“比较成功才删除”，
+     * 保证同一验证码最多被消费一次。返回值 1=校验通过并删除，0=不存在或不匹配。
+     */
+    private static final DefaultRedisScript<Long> VERIFY_AND_DELETE_CODE_SCRIPT;
+
+    static {
+        VERIFY_AND_DELETE_CODE_SCRIPT = new DefaultRedisScript<>();
+        VERIFY_AND_DELETE_CODE_SCRIPT.setScriptText(
+                "if redis.call('get', KEYS[1]) == ARGV[1] then "
+                        + "return redis.call('del', KEYS[1]) else return 0 end");
+        VERIFY_AND_DELETE_CODE_SCRIPT.setResultType(Long.class);
+    }
 
     private final UserMapper userMapper;
     private final UserInfoMapper userInfoMapper;
@@ -91,9 +108,11 @@ public class UserServiceImpl implements UserService {
             return Result.fail("手机号格式错误");
         }
         String phone = form.getPhone();
-        // 1) 校验验证码：必须与 Redis 中保存的一致
-        String cacheCode = stringRedisTemplate.opsForValue().get(LOGIN_CODE_KEY + phone);
-        if (cacheCode == null || !cacheCode.equals(form.getCode())) {
+        // 1) 校验并消费验证码：Lua 原子完成“比较 + 删除”，校验通过即作废，防止同一验证码重复登录
+        String code = StrUtil.blankToDefault(form.getCode(), "");
+        Long consumed = stringRedisTemplate.execute(VERIFY_AND_DELETE_CODE_SCRIPT,
+                Collections.singletonList(LOGIN_CODE_KEY + phone), code);
+        if (consumed == null || consumed != 1L) {
             return Result.fail("验证码不一致，请重新输入");
         }
         // 2) 按手机号查用户；不存在则自动注册（自动注册永远只产生 role=0 的学生）
