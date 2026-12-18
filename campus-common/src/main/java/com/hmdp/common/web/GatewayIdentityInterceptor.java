@@ -58,8 +58,8 @@ public class GatewayIdentityInterceptor implements HandlerInterceptor {
             user.setId(userId);
             user.setRole(parseInt(request.getHeader(AuthHeaders.USER_ROLE), 0));
             user.setShopId(parseLong(request.getHeader(AuthHeaders.USER_SHOP_ID)));
-            user.setNickName(request.getHeader(AuthHeaders.USER_NAME));
-            user.setIcon(request.getHeader(AuthHeaders.USER_ICON));
+            user.setNickName(AuthHeaders.decodeHeaderValue(request.getHeader(AuthHeaders.USER_NAME)));
+            user.setIcon(AuthHeaders.decodeHeaderValue(request.getHeader(AuthHeaders.USER_ICON)));
             UserHolder.saveUser(user);
         }
         return true;

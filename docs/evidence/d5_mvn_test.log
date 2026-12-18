@@ -35,8 +35,7 @@
 [INFO] skip non existing resourceDirectory F:\develop\–£‘∞ ≥øÃ\campus-bite\campus-common\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ campus-common ---
-[INFO] Changes detected - recompiling the module!
-[INFO] Compiling 3 source files to F:\develop\–£‘∞ ≥øÃ\campus-bite\campus-common\target\test-classes
+[INFO] Nothing to compile - all classes are up to date
 [INFO] 
 [INFO] --- surefire:2.22.2:test (default-test) @ campus-common ---
 [INFO] 
@@ -44,15 +43,15 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.hmdp.common.web.GatewayIdentityInterceptorTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.124 s - in com.hmdp.common.web.GatewayIdentityInterceptorTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.086 s - in com.hmdp.common.web.GatewayIdentityInterceptorTest
 [INFO] Running com.hmdp.common.web.InternalTokenInterceptorTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s - in com.hmdp.common.web.InternalTokenInterceptorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s - in com.hmdp.common.web.InternalTokenInterceptorTest
 [INFO] Running com.hmdp.common.web.RequestIdFilterTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.629 s - in com.hmdp.common.web.RequestIdFilterTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.127 s - in com.hmdp.common.web.RequestIdFilterTest
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] 
 [INFO] ----------------------< com.hmdp:campus-gateway >-----------------------
@@ -63,7 +62,7 @@
 [INFO] --- resources:3.1.0:resources (default-resources) @ campus-gateway ---
 [INFO] Using 'UTF-8' encoding to copy filtered resources.
 [INFO] Copying 1 resource
-[INFO] Copying 2 resources
+[INFO] Copying 28 resources
 [INFO] 
 [INFO] --- compiler:3.8.1:compile (default-compile) @ campus-gateway ---
 [INFO] Nothing to compile - all classes are up to date
@@ -81,9 +80,9 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.hmdp.gateway.support.AuthRulesTest
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s - in com.hmdp.gateway.support.AuthRulesTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.053 s - in com.hmdp.gateway.support.AuthRulesTest
 [INFO] Running com.hmdp.gateway.support.RateLimitRuleTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s - in com.hmdp.gateway.support.RateLimitRuleTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s - in com.hmdp.gateway.support.RateLimitRuleTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -116,19 +115,19 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.hmdp.user.UserServiceImplTest
-22:48:53.028 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@1b28f282] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
-22:48:53.032 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@1b28f282] or target class [class com.hmdp.user.service.UserServiceImpl] to value [false]
-22:48:53.043 [main] INFO com.hmdp.user.service.UserServiceImpl - ∂Ã–≈—È÷§¬Î“—∑¢ÀÕ£®—È÷§¬Î≤ª¬‰»’÷æ£©
-22:48:53.063 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@3deb2326] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
-22:48:53.067 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@21362712] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
-22:48:53.067 [main] INFO com.hmdp.user.service.UserServiceImpl - ∂Ã–≈—È÷§¬Î∑¢ÀÕ≥…π¶£®dev ªÿœ‘£©£∫945741
-22:48:53.070 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@34abdee4] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
-22:48:53.071 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@71a9b4c7] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
-22:48:53.793 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@7bdf6bb7] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
-22:48:53.795 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@1bc53649] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
-22:48:53.797 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@47d93e0d] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
-22:48:53.798 [main] INFO com.hmdp.user.service.UserServiceImpl - logout …æ≥˝µ«¬ºÃ¨ token: true
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.555 s - in com.hmdp.user.UserServiceImplTest
+16:00:07.234 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@489543a6] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
+16:00:07.255 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@489543a6] or target class [class com.hmdp.user.service.UserServiceImpl] to value [false]
+16:00:07.283 [main] INFO com.hmdp.user.service.UserServiceImpl - ∂Ã–≈—È÷§¬Î“—∑¢ÀÕ£®—È÷§¬Î≤ª¬‰»’÷æ£©
+16:00:07.305 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@1bfe3203] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
+16:00:07.310 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@69c93ca4] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
+16:00:07.310 [main] INFO com.hmdp.user.service.UserServiceImpl - ∂Ã–≈—È÷§¬Î∑¢ÀÕ≥…π¶£®dev ªÿœ‘£©£∫363236
+16:00:07.313 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@985696] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
+16:00:07.318 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@77bd7fe7] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
+16:00:07.573 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@1c504e66] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
+16:00:07.575 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@bc4d5e1] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
+16:00:07.579 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'devReturnCode' of type [null] on target object [com.hmdp.user.service.UserServiceImpl@2257fadf] or target class [class com.hmdp.user.service.UserServiceImpl] to value [true]
+16:00:07.580 [main] INFO com.hmdp.user.service.UserServiceImpl - logout …æ≥˝µ«¬ºÃ¨ token: true
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.328 s - in com.hmdp.user.UserServiceImplTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -146,16 +145,14 @@
 [INFO] Copying 1 resource
 [INFO] 
 [INFO] --- compiler:3.8.1:compile (default-compile) @ campus-catalog-service ---
-[INFO] Changes detected - recompiling the module!
-[INFO] Compiling 51 source files to F:\develop\–£‘∞ ≥øÃ\campus-bite\campus-catalog-service\target\classes
+[INFO] Nothing to compile - all classes are up to date
 [INFO] 
 [INFO] --- resources:3.1.0:testResources (default-testResources) @ campus-catalog-service ---
 [INFO] Using 'UTF-8' encoding to copy filtered resources.
 [INFO] skip non existing resourceDirectory F:\develop\–£‘∞ ≥øÃ\campus-bite\campus-catalog-service\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ campus-catalog-service ---
-[INFO] Changes detected - recompiling the module!
-[INFO] Compiling 4 source files to F:\develop\–£‘∞ ≥øÃ\campus-bite\campus-catalog-service\target\test-classes
+[INFO] Nothing to compile - all classes are up to date
 [INFO] 
 [INFO] --- surefire:2.22.2:test (default-test) @ campus-catalog-service ---
 [INFO] 
@@ -163,33 +160,33 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.hmdp.catalog.config.MybatisConfigTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s - in com.hmdp.catalog.config.MybatisConfigTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s - in com.hmdp.catalog.config.MybatisConfigTest
 [INFO] Running com.hmdp.catalog.service.DishCacheServiceTest
-22:49:13.144 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@72a85671] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
-22:49:13.156 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@ab7a938] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
-22:49:13.156 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@ab7a938] or target class [class com.hmdp.catalog.service.DishCacheService] to value [false]
-22:49:13.165 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@4fad94a7] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
-22:49:13.208 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@285d851a] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
-22:49:13.209 [main] WARN com.hmdp.catalog.service.DishCacheService - ∂¡»°≤À∆∑ª∫¥Ê ß∞‹£¨Ωµº∂ªÿ‘¥ DB key=cache:dish:3: java.lang.RuntimeException: redis down
-22:49:13.212 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@4985cbcb] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
-22:49:13.213 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@72f46e16] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
-22:49:13.215 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@3c9168dc] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
-22:49:13.216 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@332a7fce] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.833 s - in com.hmdp.catalog.service.DishCacheServiceTest
+16:00:10.559 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@591fd34d] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
+16:00:10.571 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@5395ea39] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
+16:00:10.572 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@5395ea39] or target class [class com.hmdp.catalog.service.DishCacheService] to value [false]
+16:00:10.579 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@3e9803c2] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
+16:00:10.626 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@38548b19] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
+16:00:10.628 [main] WARN com.hmdp.catalog.service.DishCacheService - ∂¡»°≤À∆∑ª∫¥Ê ß∞‹£¨Ωµº∂ªÿ‘¥ DB key=cache:dish:3: java.lang.RuntimeException: redis down
+16:00:10.632 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@41f35f7c] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
+16:00:10.634 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@42c2f48c] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
+16:00:10.635 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@3005db4a] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
+16:00:10.637 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'enabled' of type [null] on target object [com.hmdp.catalog.service.DishCacheService@425d5d46] or target class [class com.hmdp.catalog.service.DishCacheService] to value [true]
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.976 s - in com.hmdp.catalog.service.DishCacheServiceTest
 [INFO] Running com.hmdp.catalog.service.SeckillDeductionServiceTest
-22:49:13.310 [main] DEBUG org.springframework.transaction.support.TransactionTemplate - Initiating transaction rollback on application exception
+16:00:10.745 [main] DEBUG org.springframework.transaction.support.TransactionTemplate - Initiating transaction rollback on application exception
 com.hmdp.catalog.service.SeckillDeductionService$DeductRejectedException: √Î…± DB ø‚¥Ê≤ª◊„ªÚªÓ∂Ø≤ª¥Ê‘⁄£∫voucherId=9001
 	at com.hmdp.catalog.service.SeckillDeductionService.doDeduct(SeckillDeductionService.java:90)
-	at com.hmdp.catalog.service.SeckillDeductionService.lambda$null$0(SeckillDeductionService.java:62)
+	at com.hmdp.catalog.service.SeckillDeductionService.lambda$deduct$0(SeckillDeductionService.java:62)
 	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
 	at com.hmdp.catalog.service.SeckillDeductionService.lambda$deduct$1(SeckillDeductionService.java:62)
 	at com.hmdp.common.tenant.TenantContext.runAsPlatform(TenantContext.java:47)
 	at com.hmdp.catalog.service.SeckillDeductionService.deduct(SeckillDeductionService.java:61)
 	at com.hmdp.catalog.service.SeckillDeductionServiceTest.deductRejectsWhenDbStockIsZeroAndRollsBack(SeckillDeductionServiceTest.java:80)
-	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
-	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.lang.reflect.Method.invoke(Method.java:498)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
 	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:686)
 	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
 	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
@@ -217,7 +214,7 @@ com.hmdp.catalog.service.SeckillDeductionService$DeductRejectedException: √Î…± D
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
-	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
@@ -227,7 +224,7 @@ com.hmdp.catalog.service.SeckillDeductionService$DeductRejectedException: √Î…± D
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
-	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
@@ -251,26 +248,26 @@ com.hmdp.catalog.service.SeckillDeductionService$DeductRejectedException: √Î…± D
 	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
 	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
 	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
-22:49:13.310 [main] ERROR com.hmdp.catalog.service.SeckillDeductionService - √Î…± DB ø‚¥Êø€ºı±ªæ‹æ¯ orderId=7003 voucherId=9001: √Î…± DB ø‚¥Ê≤ª◊„ªÚªÓ∂Ø≤ª¥Ê‘⁄£∫voucherId=9001
-22:49:13.312 [main] INFO com.hmdp.catalog.service.SeckillDeductionService - √Î…± DB ø‚¥Êø€ºı≥…π¶ orderId=7001 voucherId=9001
-22:49:13.314 [main] INFO com.hmdp.catalog.service.SeckillDeductionService - √Î…±ø€ºı√›µ»√¸÷–£¨Ã¯π˝÷ÿ∏¥œ˚œ¢ orderId=7002 voucherId=9001
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.067 s - in com.hmdp.catalog.service.SeckillDeductionServiceTest
+16:00:10.746 [main] ERROR com.hmdp.catalog.service.SeckillDeductionService - √Î…± DB ø‚¥Êø€ºı±ªæ‹æ¯ orderId=7003 voucherId=9001: √Î…± DB ø‚¥Ê≤ª◊„ªÚªÓ∂Ø≤ª¥Ê‘⁄£∫voucherId=9001
+16:00:10.752 [main] INFO com.hmdp.catalog.service.SeckillDeductionService - √Î…± DB ø‚¥Êø€ºı≥…π¶ orderId=7001 voucherId=9001
+16:00:10.754 [main] INFO com.hmdp.catalog.service.SeckillDeductionService - √Î…±ø€ºı√›µ»√¸÷–£¨Ã¯π˝÷ÿ∏¥œ˚œ¢ orderId=7002 voucherId=9001
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.091 s - in com.hmdp.catalog.service.SeckillDeductionServiceTest
 [INFO] Running com.hmdp.catalog.service.StockReservationServiceTest
-22:49:13.363 [main] INFO com.hmdp.catalog.service.StockReservationService -  Õ∑≈‘§’º£∫“— Õ∑≈£¨√›µ»Ã¯π˝ orderId=2002
-22:49:13.369 [main] INFO com.hmdp.catalog.service.StockReservationService -  Õ∑≈‘§’º≥…π¶ orderId=2001 ªÿ≤π≤À∆∑ ˝=1
-22:49:13.374 [main] DEBUG org.springframework.transaction.support.TransactionTemplate - Initiating transaction rollback on application exception
+16:00:10.791 [main] INFO com.hmdp.catalog.service.StockReservationService -  Õ∑≈‘§’º£∫“— Õ∑≈£¨√›µ»Ã¯π˝ orderId=2002
+16:00:10.801 [main] INFO com.hmdp.catalog.service.StockReservationService -  Õ∑≈‘§’º≥…π¶ orderId=2001 ªÿ≤π≤À∆∑ ˝=1
+16:00:10.806 [main] DEBUG org.springframework.transaction.support.TransactionTemplate - Initiating transaction rollback on application exception
 com.hmdp.catalog.service.StockReservationService$ReserveRejectedException: ≤À∆∑°∏≤À∆∑1°πø‚¥Ê≤ª◊„ªÚ“—œ¬º‹
 	at com.hmdp.catalog.service.StockReservationService.doReserve(StockReservationService.java:159)
-	at com.hmdp.catalog.service.StockReservationService.lambda$null$0(StockReservationService.java:72)
+	at com.hmdp.catalog.service.StockReservationService.lambda$reserve$0(StockReservationService.java:72)
 	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
 	at com.hmdp.catalog.service.StockReservationService.lambda$reserve$1(StockReservationService.java:72)
 	at com.hmdp.common.tenant.TenantContext.runAsPlatform(TenantContext.java:47)
 	at com.hmdp.catalog.service.StockReservationService.reserve(StockReservationService.java:72)
 	at com.hmdp.catalog.service.StockReservationServiceTest.reserveRejectsWhenStockDeductAffectsZeroRows(StockReservationServiceTest.java:117)
-	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
-	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.lang.reflect.Method.invoke(Method.java:498)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
 	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:686)
 	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
 	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
@@ -298,7 +295,7 @@ com.hmdp.catalog.service.StockReservationService$ReserveRejectedException: ≤À∆∑°
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
-	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
@@ -308,7 +305,7 @@ com.hmdp.catalog.service.StockReservationService$ReserveRejectedException: ≤À∆∑°
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
-	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
@@ -332,21 +329,21 @@ com.hmdp.catalog.service.StockReservationService$ReserveRejectedException: ≤À∆∑°
 	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
 	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
 	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
-22:49:13.374 [main] INFO com.hmdp.catalog.service.StockReservationService - ø‚¥Ê‘§’º±ªæ‹æ¯ orderId=1003: ≤À∆∑°∏≤À∆∑1°πø‚¥Ê≤ª◊„ªÚ“—œ¬º‹
-22:49:13.376 [main] INFO com.hmdp.catalog.service.StockReservationService -  Õ∑≈‘§’º£∫◊¥Ã¨“—±ª≤¢∑¢–ﬁ∏ƒ£¨Ã¯π˝ªÿ≤π orderId=2003
-22:49:13.378 [main] DEBUG org.springframework.transaction.support.TransactionTemplate - Initiating transaction rollback on application exception
+16:00:10.808 [main] INFO com.hmdp.catalog.service.StockReservationService - ø‚¥Ê‘§’º±ªæ‹æ¯ orderId=1003: ≤À∆∑°∏≤À∆∑1°πø‚¥Ê≤ª◊„ªÚ“—œ¬º‹
+16:00:10.811 [main] INFO com.hmdp.catalog.service.StockReservationService -  Õ∑≈‘§’º£∫◊¥Ã¨“—±ª≤¢∑¢–ﬁ∏ƒ£¨Ã¯π˝ªÿ≤π orderId=2003
+16:00:10.814 [main] DEBUG org.springframework.transaction.support.TransactionTemplate - Initiating transaction rollback on application exception
 com.hmdp.catalog.service.StockReservationService$ReserveRejectedException: ≤À∆∑≤ª Ù”⁄µ±«∞µµø⁄
 	at com.hmdp.catalog.service.StockReservationService.doReserve(StockReservationService.java:147)
-	at com.hmdp.catalog.service.StockReservationService.lambda$null$0(StockReservationService.java:72)
+	at com.hmdp.catalog.service.StockReservationService.lambda$reserve$0(StockReservationService.java:72)
 	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
 	at com.hmdp.catalog.service.StockReservationService.lambda$reserve$1(StockReservationService.java:72)
 	at com.hmdp.common.tenant.TenantContext.runAsPlatform(TenantContext.java:47)
 	at com.hmdp.catalog.service.StockReservationService.reserve(StockReservationService.java:72)
 	at com.hmdp.catalog.service.StockReservationServiceTest.reserveRejectsDishFromAnotherStall(StockReservationServiceTest.java:103)
-	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
-	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.lang.reflect.Method.invoke(Method.java:498)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
 	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:686)
 	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
 	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
@@ -374,7 +371,7 @@ com.hmdp.catalog.service.StockReservationService$ReserveRejectedException: ≤À∆∑≤
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
-	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
@@ -384,7 +381,7 @@ com.hmdp.catalog.service.StockReservationService$ReserveRejectedException: ≤À∆∑≤
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
-	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
@@ -408,21 +405,21 @@ com.hmdp.catalog.service.StockReservationService$ReserveRejectedException: ≤À∆∑≤
 	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
 	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
 	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
-22:49:13.378 [main] INFO com.hmdp.catalog.service.StockReservationService - ø‚¥Ê‘§’º±ªæ‹æ¯ orderId=1002: ≤À∆∑≤ª Ù”⁄µ±«∞µµø⁄
-22:49:13.380 [main] INFO com.hmdp.catalog.service.StockReservationService - ø‚¥Ê‘§’º√›µ»√¸÷– orderId=1004
-22:49:13.385 [main] DEBUG org.springframework.transaction.support.TransactionTemplate - Initiating transaction rollback on application exception
+16:00:10.815 [main] INFO com.hmdp.catalog.service.StockReservationService - ø‚¥Ê‘§’º±ªæ‹æ¯ orderId=1002: ≤À∆∑≤ª Ù”⁄µ±«∞µµø⁄
+16:00:10.817 [main] INFO com.hmdp.catalog.service.StockReservationService - ø‚¥Ê‘§’º√›µ»√¸÷– orderId=1004
+16:00:10.821 [main] DEBUG org.springframework.transaction.support.TransactionTemplate - Initiating transaction rollback on application exception
 com.hmdp.catalog.service.StockReservationService$ReserveRejectedException: ‘§’º“— Õ∑≈£¨≤ªƒ‹÷ÿ∏¥ π”√∏√∂©µ•∫≈
 	at com.hmdp.catalog.service.StockReservationService.doReserve(StockReservationService.java:110)
-	at com.hmdp.catalog.service.StockReservationService.lambda$null$0(StockReservationService.java:72)
+	at com.hmdp.catalog.service.StockReservationService.lambda$reserve$0(StockReservationService.java:72)
 	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
 	at com.hmdp.catalog.service.StockReservationService.lambda$reserve$1(StockReservationService.java:72)
 	at com.hmdp.common.tenant.TenantContext.runAsPlatform(TenantContext.java:47)
 	at com.hmdp.catalog.service.StockReservationService.reserve(StockReservationService.java:72)
 	at com.hmdp.catalog.service.StockReservationServiceTest.reserveRejectsWhenReservationWasReleased(StockReservationServiceTest.java:156)
-	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
-	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.lang.reflect.Method.invoke(Method.java:498)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
 	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:686)
 	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
 	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
@@ -450,7 +447,7 @@ com.hmdp.catalog.service.StockReservationService$ReserveRejectedException: ‘§’º“
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
-	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
@@ -460,7 +457,7 @@ com.hmdp.catalog.service.StockReservationService$ReserveRejectedException: ‘§’º“
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
-	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
@@ -484,8 +481,8 @@ com.hmdp.catalog.service.StockReservationService$ReserveRejectedException: ‘§’º“
 	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
 	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
 	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
-22:49:13.386 [main] INFO com.hmdp.catalog.service.StockReservationService - ø‚¥Ê‘§’º±ªæ‹æ¯ orderId=1005: ‘§’º“— Õ∑≈£¨≤ªƒ‹÷ÿ∏¥ π”√∏√∂©µ•∫≈
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s - in com.hmdp.catalog.service.StockReservationServiceTest
+16:00:10.822 [main] INFO com.hmdp.catalog.service.StockReservationService - ø‚¥Ê‘§’º±ªæ‹æ¯ orderId=1005: ‘§’º“— Õ∑≈£¨≤ªƒ‹÷ÿ∏¥ π”√∏√∂©µ•∫≈
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.064 s - in com.hmdp.catalog.service.StockReservationServiceTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -503,18 +500,14 @@ com.hmdp.catalog.service.StockReservationService$ReserveRejectedException: ‘§’º“
 [INFO] Copying 0 resource
 [INFO] 
 [INFO] --- compiler:3.8.1:compile (default-compile) @ campus-order-service ---
-[INFO] Changes detected - recompiling the module!
-[INFO] Compiling 23 source files to F:\develop\–£‘∞ ≥øÃ\campus-bite\campus-order-service\target\classes
+[INFO] Nothing to compile - all classes are up to date
 [INFO] 
 [INFO] --- resources:3.1.0:testResources (default-testResources) @ campus-order-service ---
 [INFO] Using 'UTF-8' encoding to copy filtered resources.
 [INFO] skip non existing resourceDirectory F:\develop\–£‘∞ ≥øÃ\campus-bite\campus-order-service\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ campus-order-service ---
-[INFO] Changes detected - recompiling the module!
-[INFO] Compiling 3 source files to F:\develop\–£‘∞ ≥øÃ\campus-bite\campus-order-service\target\test-classes
-[INFO] /F:/develop/–£‘∞ ≥øÃ/campus-bite/campus-order-service/src/test/java/com/hmdp/order/OrderServiceTest.java: F:\develop\–£‘∞ ≥øÃ\campus-bite\campus-order-service\src\test\java\com\hmdp\order\OrderServiceTest.java π”√¡ÀŒ¥æ≠ºÏ≤ÈªÚ≤ª∞≤»´µƒ≤Ÿ◊˜°£
-[INFO] /F:/develop/–£‘∞ ≥øÃ/campus-bite/campus-order-service/src/test/java/com/hmdp/order/OrderServiceTest.java: ”–πÿœÍœ∏–≈œ¢, «Î π”√ -Xlint:unchecked ÷ÿ–¬±‡“Î°£
+[INFO] Nothing to compile - all classes are up to date
 [INFO] 
 [INFO] --- surefire:2.22.2:test (default-test) @ campus-order-service ---
 [INFO] 
@@ -522,57 +515,57 @@ com.hmdp.catalog.service.StockReservationService$ReserveRejectedException: ‘§’º“
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.hmdp.order.config.MybatisConfigTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s - in com.hmdp.order.config.MybatisConfigTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.107 s - in com.hmdp.order.config.MybatisConfigTest
 [INFO] Running com.hmdp.order.OrderServiceTest
-22:49:30.581 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@7c541c15] or target class [class com.hmdp.order.service.OrderService] to value [900]
-22:49:30.583 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@7c541c15] or target class [class com.hmdp.order.service.OrderService] to value [60]
-22:49:30.599 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@42f48531] or target class [class com.hmdp.order.service.OrderService] to value [900]
-22:49:30.599 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@42f48531] or target class [class com.hmdp.order.service.OrderService] to value [60]
-22:49:30.604 [main] WARN com.hmdp.order.service.OrderService - ø‚¥Ê‘§’ºΩ·π˚Œ¥÷™£¨∂©µ•±£¡Ù status=0 µ»¥˝∂‘’À orderId=1003: timeout
-22:49:30.606 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@56bca85b] or target class [class com.hmdp.order.service.OrderService] to value [900]
-22:49:30.607 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@56bca85b] or target class [class com.hmdp.order.service.OrderService] to value [60]
-22:49:30.607 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@75d0911a] or target class [class com.hmdp.order.service.OrderService] to value [900]
-22:49:30.607 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@75d0911a] or target class [class com.hmdp.order.service.OrderService] to value [60]
-22:49:30.625 [main] WARN com.hmdp.order.service.OrderService - ∂‘’À≤π»´ status=0 ∂©µ• orderId=1008 amount=300
-22:49:30.628 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@6f8f9349] or target class [class com.hmdp.order.service.OrderService] to value [900]
-22:49:30.629 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@6f8f9349] or target class [class com.hmdp.order.service.OrderService] to value [60]
-22:49:30.630 [main] WARN com.hmdp.order.service.OrderService - ∂‘’À≤È—Ø catalog  ß∞‹£¨Ã¯π˝±æ¬÷ orderId=1010
-22:49:30.632 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@5c3b6c6e] or target class [class com.hmdp.order.service.OrderService] to value [900]
-22:49:30.633 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@5c3b6c6e] or target class [class com.hmdp.order.service.OrderService] to value [60]
-22:49:30.637 [main] WARN com.hmdp.order.service.OrderService - ∂‘’À»°œ˚Œ¥ÕÍ≥…‘§’ºµƒ¡Ÿ ±∂©µ• orderId=1009
-22:49:30.638 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@58ebfd03] or target class [class com.hmdp.order.service.OrderService] to value [900]
-22:49:30.638 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@58ebfd03] or target class [class com.hmdp.order.service.OrderService] to value [60]
-22:49:30.639 [main] INFO com.hmdp.order.service.OrderService - ø‚¥Ê‘§’º±ªæ‹æ¯£¨«Â¿Ì¡Ÿ ±∂©µ• orderId=1002 deleted=1 reason=ø‚¥Ê≤ª◊„
-22:49:30.641 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@1fdfafd2] or target class [class com.hmdp.order.service.OrderService] to value [900]
-22:49:30.641 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@1fdfafd2] or target class [class com.hmdp.order.service.OrderService] to value [60]
-22:49:30.642 [main] INFO com.hmdp.order.service.OrderService - ≥¨ ±◊‘∂Ø»°œ˚∂©µ• orderId=1011
-22:49:30.646 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@7a791b66] or target class [class com.hmdp.order.service.OrderService] to value [900]
-22:49:30.646 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@7a791b66] or target class [class com.hmdp.order.service.OrderService] to value [60]
-22:49:30.649 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@6b9ce1bf] or target class [class com.hmdp.order.service.OrderService] to value [900]
-22:49:30.649 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@6b9ce1bf] or target class [class com.hmdp.order.service.OrderService] to value [60]
-22:49:30.652 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@75ed9710] or target class [class com.hmdp.order.service.OrderService] to value [900]
-22:49:30.652 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@75ed9710] or target class [class com.hmdp.order.service.OrderService] to value [60]
-22:49:30.653 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@435871cb] or target class [class com.hmdp.order.service.OrderService] to value [900]
-22:49:30.653 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@435871cb] or target class [class com.hmdp.order.service.OrderService] to value [60]
-[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.797 s - in com.hmdp.order.OrderServiceTest
+16:00:13.803 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@5d10455d] or target class [class com.hmdp.order.service.OrderService] to value [900]
+16:00:13.806 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@5d10455d] or target class [class com.hmdp.order.service.OrderService] to value [60]
+16:00:13.866 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@3a43d133] or target class [class com.hmdp.order.service.OrderService] to value [900]
+16:00:13.866 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@3a43d133] or target class [class com.hmdp.order.service.OrderService] to value [60]
+16:00:13.870 [main] WARN com.hmdp.order.service.OrderService - ø‚¥Ê‘§’ºΩ·π˚Œ¥÷™£¨∂©µ•±£¡Ù status=0 µ»¥˝∂‘’À orderId=1003: timeout
+16:00:13.874 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@5f8890c2] or target class [class com.hmdp.order.service.OrderService] to value [900]
+16:00:13.875 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@5f8890c2] or target class [class com.hmdp.order.service.OrderService] to value [60]
+16:00:13.877 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@607b2792] or target class [class com.hmdp.order.service.OrderService] to value [900]
+16:00:13.877 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@607b2792] or target class [class com.hmdp.order.service.OrderService] to value [60]
+16:00:13.889 [main] WARN com.hmdp.order.service.OrderService - ∂‘’À≤π»´ status=0 ∂©µ• orderId=1008 amount=300
+16:00:13.892 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@5652f555] or target class [class com.hmdp.order.service.OrderService] to value [900]
+16:00:13.892 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@5652f555] or target class [class com.hmdp.order.service.OrderService] to value [60]
+16:00:13.893 [main] WARN com.hmdp.order.service.OrderService - ∂‘’À≤È—Ø catalog  ß∞‹£¨Ã¯π˝±æ¬÷ orderId=1010
+16:00:13.895 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@38f2e97e] or target class [class com.hmdp.order.service.OrderService] to value [900]
+16:00:13.896 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@38f2e97e] or target class [class com.hmdp.order.service.OrderService] to value [60]
+16:00:13.901 [main] WARN com.hmdp.order.service.OrderService - ∂‘’À»°œ˚Œ¥ÕÍ≥…‘§’ºµƒ¡Ÿ ±∂©µ• orderId=1009
+16:00:13.903 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@30e92cb9] or target class [class com.hmdp.order.service.OrderService] to value [900]
+16:00:13.903 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@30e92cb9] or target class [class com.hmdp.order.service.OrderService] to value [60]
+16:00:13.905 [main] INFO com.hmdp.order.service.OrderService - ø‚¥Ê‘§’º±ªæ‹æ¯£¨«Â¿Ì¡Ÿ ±∂©µ• orderId=1002 deleted=1 reason=ø‚¥Ê≤ª◊„
+16:00:13.907 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@ba1f559] or target class [class com.hmdp.order.service.OrderService] to value [900]
+16:00:13.907 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@ba1f559] or target class [class com.hmdp.order.service.OrderService] to value [60]
+16:00:13.909 [main] INFO com.hmdp.order.service.OrderService - ≥¨ ±◊‘∂Ø»°œ˚∂©µ• orderId=1011
+16:00:13.913 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@63998bf4] or target class [class com.hmdp.order.service.OrderService] to value [900]
+16:00:13.913 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@63998bf4] or target class [class com.hmdp.order.service.OrderService] to value [60]
+16:00:13.917 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@408a247c] or target class [class com.hmdp.order.service.OrderService] to value [900]
+16:00:13.917 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@408a247c] or target class [class com.hmdp.order.service.OrderService] to value [60]
+16:00:13.922 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@2e6ba49a] or target class [class com.hmdp.order.service.OrderService] to value [900]
+16:00:13.922 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@2e6ba49a] or target class [class com.hmdp.order.service.OrderService] to value [60]
+16:00:13.925 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@4ee33af7] or target class [class com.hmdp.order.service.OrderService] to value [900]
+16:00:13.925 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@4ee33af7] or target class [class com.hmdp.order.service.OrderService] to value [60]
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.113 s - in com.hmdp.order.OrderServiceTest
 [INFO] Running com.hmdp.order.SeckillOrderServiceTest
-22:49:30.657 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@609640d5] or target class [class com.hmdp.order.service.OrderService] to value [900]
-22:49:30.657 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@609640d5] or target class [class com.hmdp.order.service.OrderService] to value [60]
-22:49:30.658 [main] INFO com.hmdp.order.service.OrderService - √Î…±∂©µ•“—¥Ê‘⁄£¨√›µ»Ã¯π˝¬‰ø‚ orderId=666002 status=10
-22:49:30.659 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@192d74fb] or target class [class com.hmdp.order.service.OrderService] to value [900]
-22:49:30.659 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@192d74fb] or target class [class com.hmdp.order.service.OrderService] to value [60]
-22:49:30.663 [main] DEBUG org.springframework.transaction.support.TransactionTemplate - Initiating transaction rollback on application exception
+16:00:13.929 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@6b04acb2] or target class [class com.hmdp.order.service.OrderService] to value [900]
+16:00:13.929 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@6b04acb2] or target class [class com.hmdp.order.service.OrderService] to value [60]
+16:00:13.932 [main] INFO com.hmdp.order.service.OrderService - √Î…±∂©µ•“—¥Ê‘⁄£¨√›µ»Ã¯π˝¬‰ø‚ orderId=666002 status=10
+16:00:13.935 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@5f212d84] or target class [class com.hmdp.order.service.OrderService] to value [900]
+16:00:13.935 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@5f212d84] or target class [class com.hmdp.order.service.OrderService] to value [60]
+16:00:13.944 [main] DEBUG org.springframework.transaction.support.TransactionTemplate - Initiating transaction rollback on application exception
 org.springframework.dao.DuplicateKeyException: duplicate
-	at com.hmdp.order.service.OrderService.lambda$null$15(OrderService.java:566)
+	at com.hmdp.order.service.OrderService.lambda$createSeckillOrder$15(OrderService.java:566)
 	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
 	at com.hmdp.order.service.OrderService.lambda$createSeckillOrder$16(OrderService.java:555)
 	at com.hmdp.common.tenant.TenantContext.runAsPlatform(TenantContext.java:47)
 	at com.hmdp.order.service.OrderService.createSeckillOrder(OrderService.java:548)
 	at com.hmdp.order.SeckillOrderServiceTest.concurrentDuplicateKeyIsTreatedAsIdempotentAndRepublishesDeductEvent(SeckillOrderServiceTest.java:104)
-	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
-	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.lang.reflect.Method.invoke(Method.java:498)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
 	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:686)
 	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
 	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
@@ -600,7 +593,7 @@ org.springframework.dao.DuplicateKeyException: duplicate
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
-	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
@@ -610,7 +603,7 @@ org.springframework.dao.DuplicateKeyException: duplicate
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
-	at java.util.ArrayList.forEach(ArrayList.java:1257)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
 	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
 	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
@@ -634,12 +627,12 @@ org.springframework.dao.DuplicateKeyException: duplicate
 	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
 	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
 	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
-22:49:30.664 [main] INFO com.hmdp.order.service.OrderService - √Î…±∂©µ•≤¢∑¢÷ÿ∏¥£¨∞¥√›µ»Ã¯π˝ orderId=666003
-22:49:30.666 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@3dddefd8] or target class [class com.hmdp.order.service.OrderService] to value [900]
-22:49:30.666 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@3dddefd8] or target class [class com.hmdp.order.service.OrderService] to value [60]
-22:49:30.669 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@618c5d94] or target class [class com.hmdp.order.service.OrderService] to value [900]
-22:49:30.670 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@618c5d94] or target class [class com.hmdp.order.service.OrderService] to value [60]
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s - in com.hmdp.order.SeckillOrderServiceTest
+16:00:13.946 [main] INFO com.hmdp.order.service.OrderService - √Î…±∂©µ•≤¢∑¢÷ÿ∏¥£¨∞¥√›µ»Ã¯π˝ orderId=666003
+16:00:13.948 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@40620d8e] or target class [class com.hmdp.order.service.OrderService] to value [900]
+16:00:13.948 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@40620d8e] or target class [class com.hmdp.order.service.OrderService] to value [60]
+16:00:13.957 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'timeoutSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@54acff7d] or target class [class com.hmdp.order.service.OrderService] to value [900]
+16:00:13.957 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'reconcileSeconds' of type [null] on target object [com.hmdp.order.service.OrderService@54acff7d] or target class [class com.hmdp.order.service.OrderService] to value [60]
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s - in com.hmdp.order.SeckillOrderServiceTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -672,21 +665,21 @@ org.springframework.dao.DuplicateKeyException: duplicate
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.hmdp.seckill.service.SeckillServiceTest
-22:49:33.541 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@4b85880b] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
-22:49:33.567 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@32232e55] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
-22:49:33.568 [main] INFO com.hmdp.seckill.service.SeckillService - √Î…±ø‚¥Ê‘§»»ÕÍ≥…£∫π≤ 2 ∏ˆªÓ∂Ø£¨ µº –¥»Î 1 ∏ˆ£®“—¥Ê‘⁄µƒ≤ª∏≤∏«£©
-22:49:33.570 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@1fc0053e] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
-22:49:33.571 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@290b1b2e] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
-22:49:33.594 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@f9b7332] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
-22:49:33.596 [main] WARN com.hmdp.seckill.service.SeckillService - √Î…±∑¢ÀÕ ß∞‹≤π≥•≥…π¶£∫Redis ø‚¥Ê“—ªÿ≤π≤¢“∆≥˝œ¬µ•”√ªß voucherId=9001 userId=1010 orderId=555004
-22:49:33.599 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@6b5176f2] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
-22:49:33.600 [main] INFO com.hmdp.seckill.service.SeckillService - √Î…±ø‚¥Ê¿¡‘§»» voucherId=9001 stock=10 set=true
-22:49:33.600 [main] INFO com.hmdp.seckill.service.SeckillService - √Î…±‘§ø€≥…π¶≤¢“—Õ∂µ›œ˚œ¢ voucherId=9001 userId=1010 orderId=555005
-22:49:33.602 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@ec0c838] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
-22:49:33.603 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@6e46d9f4] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
-22:49:33.606 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@5cc69cfe] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
-22:49:33.606 [main] INFO com.hmdp.seckill.service.SeckillService - √Î…±‘§ø€≥…π¶≤¢“—Õ∂µ›œ˚œ¢ voucherId=9001 userId=1010 orderId=555001
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.923 s - in com.hmdp.seckill.service.SeckillServiceTest
+16:00:16.702 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@511d5d04] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+16:00:16.737 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@5d1e09bc] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+16:00:16.739 [main] INFO com.hmdp.seckill.service.SeckillService - √Î…±ø‚¥Ê‘§»»ÕÍ≥…£∫π≤ 2 ∏ˆªÓ∂Ø£¨ µº –¥»Î 1 ∏ˆ£®“—¥Ê‘⁄µƒ≤ª∏≤∏«£©
+16:00:16.747 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@77ee25f1] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+16:00:16.750 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@6dd93a21] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+16:00:16.754 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@12a160c2] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+16:00:16.757 [main] WARN com.hmdp.seckill.service.SeckillService - √Î…±∑¢ÀÕ ß∞‹≤π≥•≥…π¶£∫Redis ø‚¥Ê“—ªÿ≤π≤¢“∆≥˝œ¬µ•”√ªß voucherId=9001 userId=1010 orderId=555004
+16:00:16.760 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@11841b15] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+16:00:16.761 [main] INFO com.hmdp.seckill.service.SeckillService - √Î…±ø‚¥Ê¿¡‘§»» voucherId=9001 stock=10 set=true
+16:00:16.761 [main] INFO com.hmdp.seckill.service.SeckillService - √Î…±‘§ø€≥…π¶≤¢“—Õ∂µ›œ˚œ¢ voucherId=9001 userId=1010 orderId=555005
+16:00:16.764 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@34523d46] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+16:00:16.766 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@7cedfa63] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+16:00:16.767 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'compensateMarkerTtlSeconds' of type [null] on target object [com.hmdp.seckill.service.SeckillService@3e83c18] or target class [class com.hmdp.seckill.service.SeckillService] to value [604800]
+16:00:16.769 [main] INFO com.hmdp.seckill.service.SeckillService - √Î…±‘§ø€≥…π¶≤¢“—Õ∂µ›œ˚œ¢ voucherId=9001 userId=1010 orderId=555001
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.815 s - in com.hmdp.seckill.service.SeckillServiceTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -719,18 +712,18 @@ org.springframework.dao.DuplicateKeyException: duplicate
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.hmdp.admin.service.OverviewServiceTest
-22:49:35.945 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheSeconds' of type [null] on target object [com.hmdp.admin.service.OverviewService@4816278d] or target class [class com.hmdp.admin.service.OverviewService] to value [10]
-22:49:35.949 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'aggregateTimeoutMs' of type [null] on target object [com.hmdp.admin.service.OverviewService@4816278d] or target class [class com.hmdp.admin.service.OverviewService] to value [1000]
-22:49:35.975 [main] WARN com.hmdp.admin.service.OverviewService - π‹¿Ìø¥∞Âæ€∫œœ¬”Œ ß∞‹ domain=order: ConnectException: refused
-22:49:35.995 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheSeconds' of type [null] on target object [com.hmdp.admin.service.OverviewService@c7ba306] or target class [class com.hmdp.admin.service.OverviewService] to value [10]
-22:49:35.995 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'aggregateTimeoutMs' of type [null] on target object [com.hmdp.admin.service.OverviewService@c7ba306] or target class [class com.hmdp.admin.service.OverviewService] to value [1000]
-22:49:35.996 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'aggregateTimeoutMs' of type [null] on target object [com.hmdp.admin.service.OverviewService@c7ba306] or target class [class com.hmdp.admin.service.OverviewService] to value [150]
-22:49:36.162 [main] WARN com.hmdp.admin.service.OverviewService - π‹¿Ìø¥∞Âæ€∫œœ¬”Œ≥¨ ± domain=user timeoutMs=150
-22:49:36.165 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheSeconds' of type [null] on target object [com.hmdp.admin.service.OverviewService@19c65cdc] or target class [class com.hmdp.admin.service.OverviewService] to value [10]
-22:49:36.165 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'aggregateTimeoutMs' of type [null] on target object [com.hmdp.admin.service.OverviewService@19c65cdc] or target class [class com.hmdp.admin.service.OverviewService] to value [1000]
-22:49:36.192 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheSeconds' of type [null] on target object [com.hmdp.admin.service.OverviewService@7c8c9a05] or target class [class com.hmdp.admin.service.OverviewService] to value [10]
-22:49:36.193 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'aggregateTimeoutMs' of type [null] on target object [com.hmdp.admin.service.OverviewService@7c8c9a05] or target class [class com.hmdp.admin.service.OverviewService] to value [1000]
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.773 s - in com.hmdp.admin.service.OverviewServiceTest
+16:00:19.217 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheSeconds' of type [null] on target object [com.hmdp.admin.service.OverviewService@319988b0] or target class [class com.hmdp.admin.service.OverviewService] to value [10]
+16:00:19.220 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'aggregateTimeoutMs' of type [null] on target object [com.hmdp.admin.service.OverviewService@319988b0] or target class [class com.hmdp.admin.service.OverviewService] to value [1000]
+16:00:19.243 [main] WARN com.hmdp.admin.service.OverviewService - π‹¿Ìø¥∞Âæ€∫œœ¬”Œ ß∞‹ domain=order: ConnectException: refused
+16:00:19.257 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheSeconds' of type [null] on target object [com.hmdp.admin.service.OverviewService@644c78d4] or target class [class com.hmdp.admin.service.OverviewService] to value [10]
+16:00:19.258 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'aggregateTimeoutMs' of type [null] on target object [com.hmdp.admin.service.OverviewService@644c78d4] or target class [class com.hmdp.admin.service.OverviewService] to value [1000]
+16:00:19.258 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'aggregateTimeoutMs' of type [null] on target object [com.hmdp.admin.service.OverviewService@644c78d4] or target class [class com.hmdp.admin.service.OverviewService] to value [150]
+16:00:19.422 [main] WARN com.hmdp.admin.service.OverviewService - π‹¿Ìø¥∞Âæ€∫œœ¬”Œ≥¨ ± domain=user timeoutMs=150
+16:00:19.424 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheSeconds' of type [null] on target object [com.hmdp.admin.service.OverviewService@4089713] or target class [class com.hmdp.admin.service.OverviewService] to value [10]
+16:00:19.424 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'aggregateTimeoutMs' of type [null] on target object [com.hmdp.admin.service.OverviewService@4089713] or target class [class com.hmdp.admin.service.OverviewService] to value [1000]
+16:00:19.436 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheSeconds' of type [null] on target object [com.hmdp.admin.service.OverviewService@64712be] or target class [class com.hmdp.admin.service.OverviewService] to value [10]
+16:00:19.436 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'aggregateTimeoutMs' of type [null] on target object [com.hmdp.admin.service.OverviewService@64712be] or target class [class com.hmdp.admin.service.OverviewService] to value [1000]
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.945 s - in com.hmdp.admin.service.OverviewServiceTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -763,17 +756,17 @@ org.springframework.dao.DuplicateKeyException: duplicate
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.hmdp.config.MybatisConfigTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s - in com.hmdp.config.MybatisConfigTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s - in com.hmdp.config.MybatisConfigTest
 [INFO] Running com.hmdp.config.TenantContextTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s - in com.hmdp.config.TenantContextTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s - in com.hmdp.config.TenantContextTest
 [INFO] Running com.hmdp.HmDianPingApplicationTests
 [WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s - in com.hmdp.HmDianPingApplicationTests
 [INFO] Running com.hmdp.interceptor.RoleAuthInterceptorTest
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.113 s - in com.hmdp.interceptor.RoleAuthInterceptorTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.153 s - in com.hmdp.interceptor.RoleAuthInterceptorTest
 [INFO] Running com.hmdp.ShopCacheTest
 [WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s - in com.hmdp.ShopCacheTest
 [INFO] Running com.hmdp.VoucherOrderControllerTest
-[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s - in com.hmdp.VoucherOrderControllerTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.001 s - in com.hmdp.VoucherOrderControllerTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -783,17 +776,17 @@ org.springframework.dao.DuplicateKeyException: duplicate
 [INFO] Reactor Summary for campus-bite 0.0.1-SNAPSHOT:
 [INFO] 
 [INFO] campus-bite ........................................ SUCCESS [  0.005 s]
-[INFO] campus-common ...................................... SUCCESS [  6.506 s]
-[INFO] campus-gateway ..................................... SUCCESS [  2.549 s]
-[INFO] campus-user-service ................................ SUCCESS [  3.870 s]
-[INFO] campus-catalog-service ............................. SUCCESS [ 19.596 s]
-[INFO] campus-order-service ............................... SUCCESS [ 17.280 s]
-[INFO] campus-seckill-service ............................. SUCCESS [  2.949 s]
-[INFO] campus-admin-service ............................... SUCCESS [  2.578 s]
-[INFO] campus-legacy ...................................... SUCCESS [  2.426 s]
+[INFO] campus-common ...................................... SUCCESS [  4.182 s]
+[INFO] campus-gateway ..................................... SUCCESS [  2.809 s]
+[INFO] campus-user-service ................................ SUCCESS [  3.946 s]
+[INFO] campus-catalog-service ............................. SUCCESS [  3.238 s]
+[INFO] campus-order-service ............................... SUCCESS [  3.144 s]
+[INFO] campus-seckill-service ............................. SUCCESS [  2.806 s]
+[INFO] campus-admin-service ............................... SUCCESS [  2.684 s]
+[INFO] campus-legacy ...................................... SUCCESS [  2.643 s]
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  58.753 s
-[INFO] Finished at: 2026-12-17T22:49:39+08:00
+[INFO] Total time:  26.486 s
+[INFO] Finished at: 2026-12-18T16:00:22+08:00
 [INFO] ------------------------------------------------------------------------

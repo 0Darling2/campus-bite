@@ -131,10 +131,11 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
                 cleaned.remove(AuthHeaders.USER_SHOP_ID);
             }
             if (identity.getNickName() != null) {
-                cleaned.set(AuthHeaders.USER_NAME, identity.getNickName());
+                // HTTP 头只能安全传输 ASCII，中文昵称需编码，由下游 GatewayIdentityInterceptor 还原
+                cleaned.set(AuthHeaders.USER_NAME, AuthHeaders.encodeHeaderValue(identity.getNickName()));
             }
             if (identity.getIcon() != null) {
-                cleaned.set(AuthHeaders.USER_ICON, identity.getIcon());
+                cleaned.set(AuthHeaders.USER_ICON, AuthHeaders.encodeHeaderValue(identity.getIcon()));
             }
         }
         // 无论是否登录，都注入网关共享密钥：下游服务据此确认“请求确实来自网关”，

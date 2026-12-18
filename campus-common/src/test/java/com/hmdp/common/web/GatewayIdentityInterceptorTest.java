@@ -108,4 +108,14 @@ class GatewayIdentityInterceptorTest {
         assertFalse(unconfigured.preHandle(req, resp, new Object()));
         assertEquals(401, resp.getStatus());
     }
+
+    @Test
+    void urlEncodedChineseNickNameIsDecoded() throws Exception {
+        MockHttpServletRequest req = gatewayRequest();
+        req.removeHeader(AuthHeaders.USER_NAME);
+        req.addHeader(AuthHeaders.USER_NAME, AuthHeaders.encodeHeaderValue("平台管理员"));
+        MockHttpServletResponse resp = new MockHttpServletResponse();
+        assertTrue(interceptor.preHandle(req, resp, new Object()));
+        assertEquals("平台管理员", UserHolder.getUser().getNickName());
+    }
 }
